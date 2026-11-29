@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The debug build lives next to the Play one (applicationIdSuffix ".debug"), so it needs a
+      label that tells them apart in the launcher. Only the app name changes: every other string
+      comes from the base locale.
+    -->
+    <string name="app_name" translatable="false">AutoSpot DEV</string>
+</resources>

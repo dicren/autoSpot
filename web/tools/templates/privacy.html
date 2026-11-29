@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+
+    <meta name="theme-color" content="#0E1116">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="AutoSpot">
+    <meta property="og:locale" content="{{ogLocale}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:title" content="{{ogTitle}}">
+    <meta property="og:description" content="{{ogDescription}}">
+    <meta property="og:image" content="https://autospot.dicren.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">{{skip}}</a>
+
+{{header}}
+
+    <main id="content" class="policy">
+      <div class="container container--narrow">
+        <header class="policy__header">
+          <a class="policy__back" href="{{home}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+            {{back}}
+          </a>
+
+          <h1>{{policyTitle}}</h1>
+
+          <div class="policy__meta">
+            <span><strong>{{updatedLabel}}</strong> {{updated}}</span>
+            <span><strong>{{appliesLabel}}</strong> {{applies}}</span>
+          </div>
+
+          <p class="policy__note">{{policyNote}}</p>
+        </header>
+
+        <nav class="policy__toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">{{tocTitle}}</h2>
+          <ol>
+{{toc}}
+          </ol>
+        </nav>
+
+        <div class="policy__body">
+{{body}}
+        </div>
+      </div>
+    </main>
+
+{{footer}}
+  </body>
+</html>

@@ -1,0 +1,1 @@
+Guarda tu plaza automáticamente al desconectar el Bluetooth del coche.

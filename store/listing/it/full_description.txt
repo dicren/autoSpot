@@ -1,0 +1,33 @@
+Non girare più intorno all'isolato.
+
+AutoSpot ricorda dove hai parcheggiato nel momento in cui il Bluetooth dell'auto si scollega. Te ne vai e il posto è già sulla mappa, con il nome della via.
+
+COME FUNZIONA
+1. Associa l'auto una volta, dentro l'app.
+2. Guida, parcheggia, spegni il motore.
+3. Quando la connessione Bluetooth cade, AutoSpot salva il posto esatto.
+
+COSA OTTIENI
+• Il posto sulla mappa, con la via e da quanto tempo hai parcheggiato
+• Un tocco apre Google Maps con il percorso per tornare all'auto
+• La cronologia di tutti i posti, con un calendario per saltare al giorno di due settimane fa
+• Tutti i posti su un'unica mappa, di un'auto o di tutte
+• Statistiche: posti salvati, serie migliore, le ore e i giorni in cui parcheggi di più e i luoghi in cui torni
+• Più veicoli, ognuno con il suo dispositivo Bluetooth
+• Condividi un posto con chi va a riprendere l'auto
+• Una scorciatoia nella schermata Home che porta a «vai alla mia auto»
+• Vie e città compilate da sole, nella tua lingua
+
+I TUOI DATI RESTANO TUOI
+Nessun account, nessuna registrazione, nessuna pubblicità, nessuna analisi. I tuoi veicoli, i posti e gli indirizzi restano sul telefono. Se attivi il backup di Android vengono copiati nel tuo account Google, cifrati dal sistema; noi non li vediamo mai.
+AutoSpot non ha server. Di un posto, l'app invia solo la sua coordinata al servizio di geocodifica del dispositivo per ottenere il nome della via. La mappa, invece, è fornita da Google, come in qualsiasi app di mappe.
+
+PERMESSI E PERCHÉ
+• Posizione: per registrare il posto. «Consenti sempre» è ciò che permette ad AutoSpot di salvare con l'app chiusa.
+• Dispositivi nelle vicinanze (Bluetooth): per accorgersi del momento in cui ti allontani dall'auto.
+• Notifiche: per dirti che un posto è stato salvato, o che il salvataggio non è riuscito.
+
+LINGUE
+Inglese (USA e Regno Unito), spagnolo (Spagna e America Latina), tedesco, francese, italiano, giapponese, coreano, russo e cinese.
+
+AutoSpot è open source: nessun tracker, nessun SDK pubblicitario, niente da registrare.

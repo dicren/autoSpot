@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="a-road-pin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0057E7"/>
+      <stop offset="1" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M340 800 L512 330 L684 800" fill="none" stroke="#FFFFFF" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M420 600 L604 600" fill="none" stroke="#FFFFFF" stroke-width="58" stroke-linecap="round"/>
+      <g transform="translate(422 175.8) scale(1.8)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#FF6B81"/>
+    <circle cx="50" cy="50" r="16.666666666666668" fill="#0057E7"/>
+  </g>
+</svg>

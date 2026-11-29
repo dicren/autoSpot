@@ -1,0 +1,33 @@
+Never circle the car park again.
+
+AutoSpot saves where you parked the moment your car's Bluetooth disconnects. Walk away; the space is already on the map, with its street name.
+
+HOW IT WORKS
+1. Pair your car once, inside the app.
+2. Drive, park, switch off.
+3. When the Bluetooth connection drops, AutoSpot saves the exact space.
+
+WHAT YOU GET
+• The space on the map, with its street and how long ago you parked
+• One tap opens Google Maps with directions back to the car
+• A history of every space, with a calendar to jump to that day two weeks ago
+• Every space on a single map, for one car or for all of them
+• Statistics: spaces saved, best streak, the hours and weekdays you park most, and the places you come back to
+• Several vehicles, each with its own Bluetooth device
+• Share a space with whoever is picking up the car
+• A home screen shortcut straight to "navigate to my car"
+• Street and town names filled in automatically, in your language
+
+YOUR DATA STAYS YOURS
+No account, no sign-up, no ads, no analytics. Your vehicles, spaces and addresses live on your phone. If you turn on Android backup, they are copied to your own Google account, encrypted by the system; we never see them.
+AutoSpot runs no server. For a space, the app only sends its coordinate, to your device's geocoding service so it can return a street name. The map itself is served by Google, as in any map app.
+
+PERMISSIONS, AND WHY
+• Location: to record the space. "Allow all the time" is what lets AutoSpot save with the app closed.
+• Nearby devices (Bluetooth): to notice the moment you disconnect from the car.
+• Notifications: to tell you a space was saved, or that saving failed.
+
+LANGUAGES
+English (US and UK), Spanish (Spain and Latin America), German, French, Italian, Japanese, Korean, Russian and Chinese.
+
+AutoSpot is open source: no trackers, no advertising SDKs, nothing to sign up for.

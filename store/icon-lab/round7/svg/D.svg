@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="r7-D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1116"/>
+      <stop offset="1" stop-color="#242A33"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  
+    <ellipse cx="512" cy="726" rx="124" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <path d="M332 360 L292 720 M692 360 L732 720 M332 360 L472 360 M552 360 L692 360" fill="none" stroke="#C6FF00" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <g transform="translate(412 360) scale(2)">
+    <path d="M50 2C66 2 78 10 82 26L88 50C92 64 94 80 94 98L94 154C94 168 86 176 74 176L26 176C14 176 6 168 6 154L6 98C6 80 8 64 12 50L18 26C22 10 34 2 50 2Z" fill="#4A5A72"/>
+    <rect x="-9" y="36" width="18" height="32" rx="9" fill="#5B6D88"/>
+       <rect x="91" y="36" width="18" height="32" rx="9" fill="#5B6D88"/>
+       <rect x="-9" y="114" width="18" height="32" rx="9" fill="#5B6D88"/>
+       <rect x="91" y="114" width="18" height="32" rx="9" fill="#5B6D88"/>
+    <rect x="-15" y="52" width="18" height="22" rx="9" fill="#4A5A72"/>
+       <rect x="97" y="52" width="18" height="22" rx="9" fill="#4A5A72"/>
+    <rect x="22" y="74" width="56" height="38" rx="12" fill="#5B6D88"/>
+    <path d="M28 42L72 42L80 72L20 72Z" fill="#E6F0FF"/>
+    <path d="M22 112L78 112L74 144L26 144Z" fill="#E6F0FF"/>
+  </g>
+    <g transform="translate(457 198.20000000000002) scale(1.1)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#C6FF00"/>
+    <circle cx="50" cy="50" r="20" fill="#0E1116"/>
+  </g>
+  
+</svg>

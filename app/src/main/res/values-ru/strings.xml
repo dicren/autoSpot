@@ -1,0 +1,194 @@
+<resources>
+    <string name="app_name">AutoSpot</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Место парковки</string>
+    <string name="notification_channel_description">Уведомления при сохранении местоположения автомобиля</string>
+    <string name="notification_title">Сохранение местоположения</string>
+    <string name="notification_text">Сохранение местоположения вашего автомобиля…</string>
+    <string name="notification_save_failed_title">Не удалось сохранить место парковки</string>
+    <string name="notification_save_failed_text">Откройте AutoSpot и сохраните местоположение вручную.</string>
+    <string name="monitor_failed_title">Автосохранение отключено</string>
+    <string name="monitor_failed_text">AutoSpot не удалось запустить монитор Bluetooth. Откройте приложение, чтобы проверить разрешения.</string>
+
+    <!-- Parking Screen -->
+    <string name="marker_title">Ваш автомобиль</string>
+    <string name="parked_at">Припаркован</string>
+    <string name="navigate_button">Навигация в Google Maps</string>
+    <string name="go_to_my_car">К моей машине</string>
+    <string name="go_to_my_location">К моему местоположению</string>
+    <string name="reset_orientation">Сбросить ориентацию</string>
+    <string name="share_location">Поделиться местоположением</string>
+    <string name="exit_overview">Выйти из обзора</string>
+    <string name="show_all_spots">Показать все точки</string>
+    <string name="all_vehicles">Все автомобили</string>
+    <plurals name="saved_spots">
+        <item quantity="one">%d сохранённое место</item>
+        <item quantity="few">%d сохранённых места</item>
+        <item quantity="many">%d сохранённых мест</item>
+        <item quantity="other">%d сохранённых мест</item>
+    </plurals>
+
+    <!-- No Location -->
+    <string name="no_location_title">Нет сохранённого местоположения</string>
+    <string name="no_location_description">Местоположение вашего автомобиля будет сохранено автоматически при отключении от Bluetooth вашего автомобиля.</string>
+    <string name="save_location_button">Сохранить текущее местоположение</string>
+
+    <!-- Vehicle Configuration -->
+    <string name="no_vehicle_configured">Транспортное средство не настроено</string>
+    <string name="vehicles_title">Транспортные средства</string>
+    <string name="add_vehicle">Добавить транспортное средство</string>
+    <string name="edit_vehicle">Редактировать транспортное средство</string>
+    <string name="delete_vehicle">Удалить автомобиль</string>
+    <string name="vehicle_name">Название транспортного средства</string>
+    <string name="vehicle_name_hint">напр. Мой автомобиль</string>
+    <string name="bluetooth_device">Bluetooth-устройство</string>
+    <string name="select_bluetooth_device">Выбрать Bluetooth-устройство</string>
+    <string name="no_paired_devices">Нет сопряжённых устройств. Сначала выполните сопряжение с автомобилем в настройках Bluetooth.</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="no_vehicles">Транспортные средства ещё не настроены</string>
+    <string name="active">Активно</string>
+
+    <!-- Bluetooth Monitor Service -->
+    <string name="bluetooth_monitor_channel_name">Мониторинг Bluetooth</string>
+    <string name="bluetooth_monitor_channel_description">Определяет отключение от Bluetooth вашего автомобиля</string>
+    <string name="bluetooth_monitor_notification_title">AutoSpot</string>
+    <string name="bluetooth_monitor_notification_text">Мониторинг Bluetooth автомобиля</string>
+
+    <!-- History -->
+    <string name="history_title">История</string>
+    <string name="no_history">Нет истории парковок</string>
+    <string name="clear_all">Очистить всё</string>
+    <string name="delete">Удалить</string>
+    <string name="back_to_latest">Вернуться к последнему</string>
+    <string name="view_vehicle_on_map">Показать этот автомобиль на карте</string>
+    <string name="view_all_on_map">Показать все автомобили на карте</string>
+    <string name="clear_group">Удалить группу</string>
+    <string name="clear_group_message">Все сохранённые места этой группы будут удалены (%1$d).</string>
+    <string name="history_calendar_view">Вид календаря</string>
+    <string name="history_list_view">Вид списка</string>
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="no_spots_this_month">В этом месяце нет парковок</string>
+    <string name="no_spots_this_day">В этот день нет парковок</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_loading">Вычисление…</string>
+    <string name="stats_back">Назад</string>
+    <string name="stats_scope_vehicle">Этот автомобиль</string>
+    <string name="stats_scope_all">Все автомобили</string>
+    <string name="stats_empty">Сохранённых мест пока нет. Статистика появится здесь, как только AutoSpot начнёт их сохранять.</string>
+    <string name="stats_total_saved">Сохранено мест</string>
+    <string name="stats_since">С %1$s</string>
+    <string name="stats_this_month">В этом месяце</string>
+    <string name="stats_last_7_days">Последние 7 дней</string>
+    <string name="stats_per_week">В неделю</string>
+    <string name="stats_streak">Лучшая серия (дней)</string>
+    <string name="stats_all_time_note">В сумму входят все когда-либо сохранённые места, даже уже удалённые из истории.</string>
+    <string name="stats_by_hour">По часу дня</string>
+    <string name="stats_by_weekday">По дню недели</string>
+    <string name="stats_heatmap">День недели и час</string>
+    <string name="stats_by_month">Последние 12 месяцев</string>
+    <string name="stats_day_parts">Время суток</string>
+    <string name="stats_morning">Утро</string>
+    <string name="stats_afternoon">День</string>
+    <string name="stats_evening">Вечер</string>
+    <string name="stats_night">Ночь</string>
+    <string name="stats_places">Частые места</string>
+    <string name="stats_places_empty">Адреса ещё определяются.</string>
+    <string name="stats_recent_note">Места рассчитаны по истории.</string>
+    <string name="stats_towns">Города</string>
+    <string name="stats_without_address">Без адреса</string>
+    <string name="stats_repeated">Самая повторяющаяся зона</string>
+    <string name="stats_repeated_note">Места в радиусе 300 м от этой точки, включая соседние улицы.</string>
+    <string name="stats_times">Раз</string>
+    <string name="stats_vehicles">По автомобилю</string>
+    <string name="stats_active_days">Активные дни</string>
+    <string name="stats_distinct_places">Разные места</string>
+    <string name="stats_repeat_rate">Доля повторов</string>
+    <string name="stats_farthest">Самое далёкое место</string>
+    <string name="stats_farthest_note">Расстояние от центра всех ваших мест.</string>
+    <string name="stats_distance_km">%1$s км</string>
+
+
+    <!-- Relative time -->
+    <string name="just_now">Только что</string>
+    <plurals name="minutes_ago">
+        <item quantity="one">%d минуту назад</item>
+        <item quantity="few">%d минуты назад</item>
+        <item quantity="many">%d минут назад</item>
+        <item quantity="other">%d минут назад</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%d час назад</item>
+        <item quantity="few">%d часа назад</item>
+        <item quantity="many">%d часов назад</item>
+        <item quantity="other">%d часов назад</item>
+    </plurals>
+
+    <!-- Shortcut -->
+    <string name="shortcut_label">Найти мой автомобиль</string>
+    <string name="shortcut_long_label">Навигация к моему автомобилю</string>
+    <string name="shortcut_long_label_vehicle">Навигация к %s</string>
+    <string name="no_location_saved">Местоположение не сохранено</string>
+    <string name="maps_not_found">Google Maps не найден</string>
+    <string name="select_vehicle_shortcut">Выбрать транспортное средство для ярлыка</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_back">Назад</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_start">Начать</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в AutoSpot</string>
+    <string name="onboarding_welcome_description">Больше никогда не забывайте, где припаркован ваш автомобиль. Это приложение автоматически сохраняет место парковки.</string>
+    <string name="onboarding_bluetooth_title">Подключите ваш автомобиль</string>
+    <string name="onboarding_bluetooth_description">Добавьте Bluetooth-устройство вашего автомобиля. Приложение определит момент отключения и сохранит местоположение.</string>
+    <string name="onboarding_auto_save_title">Автоматическое сохранение</string>
+    <string name="onboarding_auto_save_description">При отключении от Bluetooth автомобиля приложение автоматически сохраняет место парковки. Никаких ручных действий не требуется.</string>
+    <string name="onboarding_navigate_title">Навигация к автомобилю</string>
+    <string name="onboarding_navigate_description">Нажмите кнопку навигации, чтобы открыть Google Maps с маршрутом к вашему припаркованному автомобилю.</string>
+    <string name="onboarding_history_title">История парковок</string>
+    <string name="onboarding_history_description">Просматривайте все предыдущие места парковки. Нажмите на запись, чтобы увидеть её на карте.</string>
+    <string name="onboarding_share_title">Поделитесь местоположением</string>
+    <string name="onboarding_share_description">Поделитесь местоположением автомобиля с друзьями или семьёй, чтобы они могли найти, где вы припарковались.</string>
+    <string name="onboarding_shortcut_title">Быстрый доступ</string>
+    <string name="onboarding_shortcut_description">Добавьте ярлык на главный экран для мгновенной навигации к автомобилю одним нажатием. Удерживайте значок приложения, чтобы создать его.</string>
+
+    <!-- Permissions -->
+    <string name="permissions_required">Требуются разрешения</string>
+    <string name="permissions_required_description">Включите геолокацию \"Всегда\" с точным местоположением и разрешение Bluetooth.</string>
+    <string name="grant_permissions">Предоставить разрешения</string>
+    <string name="precise_location_required">Требуется точное местоположение</string>
+    <string name="precise_location_required_description">AutoSpot нужен точный доступ к местоположению, чтобы запомнить, где вы припарковались. Разрешите его в настройках.</string>
+    <string name="background_location_title">Разрешить доступ к геоданным всегда</string>
+    <string name="background_location_description">AutoSpot сохраняет место парковки, когда связь с Bluetooth автомобиля прерывается, даже если приложение закрыто. На следующем экране выберите «Разрешить всегда».</string>
+    <string name="continue_label">Продолжить</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="location_permission_missing">Нет разрешения на геолокацию. Разрешите его, чтобы сохранить место парковки.</string>
+
+    <!-- Feedback and dialogs -->
+    <string name="vehicle_duplicate">Это Bluetooth-устройство уже настроено.</string>
+    <string name="vehicle_update_conflict">Другое транспортное средство уже использует это Bluetooth-устройство.</string>
+    <string name="operation_failed">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="delete_vehicle_message">%1$s будет удалён вместе с историей парковок.</string>
+    <string name="clear_all_message">Все сохранённые места для %1$s будут удалены.</string>
+    <string name="bluetooth_permission_required">Разрешите доступ к Bluetooth, чтобы показать сопряжённые устройства.</string>
+    <string name="location_services_disabled">Включите геолокацию, чтобы сохранить место парковки.</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="location_saved">Место парковки сохранено.</string>
+    <string name="location_unavailable">Не удалось определить ваше местоположение.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostic_report_title">В AutoSpot возникла проблема</string>
+    <string name="diagnostic_report_message">При последнем запуске приложение не смогло завершить работу. Отчёт поможет это исправить. Ничего не отправляется без вашего выбора.</string>
+    <string name="diagnostic_report_preview">Вот что будет отправлено</string>
+    <string name="diagnostic_report_privacy">В нём нет вашего местоположения, автомобилей, истории парковок и каких-либо идентификаторов: только ошибка, версии приложения и Android, модель устройства и последние действия приложения.</string>
+    <string name="diagnostic_report_send">Отправить отчёт</string>
+    <string name="diagnostic_report_copy">Копировать</string>
+    <string name="diagnostic_report_discard">Не отправлять</string>
+    <string name="diagnostic_report_subject">Отчёт диагностики AutoSpot</string>
+    <string name="diagnostic_report_copied">Отчёт скопирован в буфер обмена</string>
+    <string name="diagnostic_report_share_failed">Ни одно приложение не смогло отправить отчёт. Он скопирован в буфер обмена.</string>
+</resources>

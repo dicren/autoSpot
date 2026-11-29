@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AutoSpot — Parkplatz automatisch speichern</title>
+    <meta name="description" content="AutoSpot speichert, wo du geparkt hast, sobald die Bluetooth-Verbindung zum Auto endet. Karte, Verlauf, Kalender und Statistik – ohne Konto, ohne Werbung und ohne Analyse. Demnächst bei Google Play.">
+    <link rel="canonical" href="https://autospot.dicren.com/de/">
+    <link rel="alternate" hreflang="es" href="https://autospot.dicren.com/">
+    <link rel="alternate" hreflang="en" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-US" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-GB" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="es-419" href="https://autospot.dicren.com/es-419/">
+    <link rel="alternate" hreflang="de" href="https://autospot.dicren.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://autospot.dicren.com/fr/">
+    <link rel="alternate" hreflang="it" href="https://autospot.dicren.com/it/">
+    <link rel="alternate" hreflang="ja" href="https://autospot.dicren.com/ja/">
+    <link rel="alternate" hreflang="ko" href="https://autospot.dicren.com/ko/">
+    <link rel="alternate" hreflang="ru" href="https://autospot.dicren.com/ru/">
+    <link rel="alternate" hreflang="zh" href="https://autospot.dicren.com/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://autospot.dicren.com/en/">
+
+    <meta name="theme-color" content="#0E1116">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoSpot">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://autospot.dicren.com/de/">
+    <meta property="og:title" content="AutoSpot — Dein Parkplatz speichert sich von selbst">
+    <meta property="og:description" content="Speichert, wo du geparkt hast, wenn die Bluetooth-Verbindung zum Auto endet. Ohne Konto, ohne Werbung und ohne eigenen Server.">
+    <meta property="og:image" content="https://autospot.dicren.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AutoSpot-Logo auf grafitgrauem Hintergrund">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/de/" aria-label="AutoSpot, Startseite">
+          <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+          <span class="wordmark">Auto<span class="accent">Spot</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Hauptnavigation">
+          <a href="/de/#how-it-works">So funktioniert es</a>
+          <a href="/de/#features">Funktionen</a>
+          <a href="/de/#screenshots">Screenshots</a>
+          <a href="/de/#privacy">Datenschutz</a>
+          <a href="/de/#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <details class="lang">
+            <summary aria-label="Sprache"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>DE</span></summary>
+            <ul>
+              <li><a href="/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/es-419/" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li>
+              <li><a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a href="/zh/" hreflang="zh" lang="zh">中文</a></li>
+            </ul>
+          </details>
+          <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+          <a class="soon soon--sm" href="/de/#download"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16-9.5z"/></svg>Demnächst</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Automatisch parken für Android</p>
+            <h1>
+              Parken und vergessen.
+              <span class="accent">Dein Parkplatz speichert sich von selbst.</span>
+            </h1>
+            <p class="lead hero__lead">AutoSpot merkt, wenn die Bluetooth-Verbindung zum Auto endet, und speichert die genaue Position samt Straßennamen. Ohne Knopfdruck, ohne Konto und ohne Server: Die App hat nichts, wo du dich anmelden müsstest.</p>
+
+            <div class="hero__actions">
+              <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+              <p class="soon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l16-9.5z"/>
+                </svg>
+                Demnächst bei Google Play
+              </p>
+              <a class="btn btn--ghost" href="/de/#how-it-works">So funktioniert es</a>
+            </div>
+
+            <p class="hero__note">Android 12 oder neuer · Kein Konto, keine Anmeldung · Open Source</p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="phone">
+              <img
+                src="/assets/img/screens/01-map.webp"
+                width="540" height="1170"
+                alt="Kartenansicht von AutoSpot mit dem gespeicherten Parkplatz in der Calle Mayor in Madrid"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="container">
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Kein Konto</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Keine Werbung</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Keine Analyse</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Open Source</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">So funktioniert es</p>
+            <h2>Drei Schritte, und du suchst nie wieder</h2>
+            <p>Das Signal ist die getrennte Bluetooth-Verbindung zum Auto. Du musst nicht daran denken, die App zu öffnen, und nichts antippen.</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">01</span>
+              <h3>Koppel dein Auto</h3>
+              <p>Einmalig in der App: Bluetooth des Autos auswählen, Namen geben, fertig.</p>
+            </li>
+            <li class="step">
+              <span class="step__num">02</span>
+              <h3>Parken und Motor aus</h3>
+              <p>Das Telefon trennt sich vom Auto. Genau dieser Moment ist das Signal, auf das AutoSpot wartet.</p>
+            </li>
+            <li class="step">
+              <span class="step__num">03</span>
+              <h3>Der Parkplatz ist gespeichert</h3>
+              <p>Die App nimmt die Position, ergänzt die Straße und legt sie mit der Standzeit auf die Karte.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Funktionen</p>
+            <h2>Alles, was du nach dem Parken brauchst</h2>
+            <p>Und nichts Überflüssiges: keine Anmeldung, keine Cloud, kein Abo.</p>
+          </div>
+
+          <ul class="features">
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11-5.5 5.5v-22l5.5 5.5-11 11"/></svg>
+              </span>
+              <h3>Automatisch speichern</h3>
+              <p>Die getrennte Bluetooth-Verbindung ist das Signal. Du parkst, die App erledigt den Rest.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <h3>Mit Straßennamen</h3>
+              <p>„Calle Mayor 28, Madrid“ statt zweier Zahlen. Jeder Parkplatz benennt sich selbst.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h3>Verlauf und Kalender</h3>
+              <p>Alle Parkplätze nach Tagen, mit einem Kalender für jedes Datum.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></svg>
+              </span>
+              <h3>Alle Parkplätze auf einmal</h3>
+              <p>Eine Karte mit allen Parkplätzen, von einem Auto oder von allen.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+              </span>
+              <h3>Statistik</h3>
+              <p>Gespeicherte Plätze, Serie, die Stunden und Wochentage mit den meisten Parkvorgängen und die Orte, an die du zurückkommst.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </span>
+              <h3>Mehrere Autos</h3>
+              <p>Jedes Fahrzeug mit eigenem Bluetooth und Verlauf, und du wechselst mit einem Tipp.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>
+              </span>
+              <h3>Rückweg</h3>
+              <p>Ein Tipp öffnet Google Maps mit der Route zurück zum Auto.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49"/></svg>
+              </span>
+              <h3>Teilen und Verknüpfungen</h3>
+              <p>Schick den Parkplatz an die Person, die das Auto abholt, und leg eine Verknüpfung auf den Startbildschirm.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <h3>In deiner Sprache</h3>
+              <p>Englisch (USA und UK), Spanisch (Spanien und Lateinamerika), Deutsch, Französisch, Italienisch, Japanisch, Koreanisch, Russisch und Chinesisch.</p>
+            </li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat">
+              <p class="stat__value">12</p>
+              <p class="stat__label">Sprachen und Varianten</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">Konten anzulegen</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">Werbung</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">Tracker</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Screenshots</p>
+            <h2>So sieht AutoSpot aus</h2>
+            <p>Echte Aufnahmen der App, mit einem Beispielverlauf in Madrid.</p>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/01-map.webp" width="540" height="1170" loading="lazy"
+                     alt="Karte mit dem gespeicherten Parkplatz und seiner Adresse: Calle Mayor 28, Madrid">
+              </div>
+              <figcaption>
+                <strong>Der Parkplatz auf der Karte</strong>
+                Mit Straße und der Zeit seit dem Parken.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/02-history.webp" width="540" height="1170" loading="lazy"
+                     alt="Verlaufsansicht mit den gespeicherten Parkplätzen nach Datum">
+              </div>
+              <figcaption>
+                <strong>Vollständiger Verlauf</strong>
+                Jeder Parkplatz mit Adresse und Uhrzeit.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/03-calendar.webp" width="540" height="1170" loading="lazy"
+                     alt="Parkkalender mit markierten Tagen">
+              </div>
+              <figcaption>
+                <strong>Kalender</strong>
+                Mit einem Tipp zurück zum Tag vor zwei Wochen.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/04-stats.webp" width="540" height="1170" loading="lazy"
+                     alt="Statistikseite mit Diagrammen nach Stunde, Wochentag und häufigen Orten">
+              </div>
+              <figcaption>
+                <strong>Statistik</strong>
+                Serie, Stoßzeiten und Orte, an die du zurückkehrst.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/05-vehicles.webp" width="540" height="1170" loading="lazy"
+                     alt="Fahrzeugliste mit zwei Autos, jedes mit seinem Bluetooth-Gerät">
+              </div>
+              <figcaption>
+                <strong>Mehrere Autos</strong>
+                Jedes mit eigenem Bluetooth und Verlauf.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/06-onboarding.webp" width="540" height="1170" loading="lazy"
+                     alt="Willkommensbildschirm von AutoSpot">
+              </div>
+              <figcaption>
+                <strong>In einer Minute startklar</strong>
+                Auto auswählen und parken.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacy">
+        <div class="container">
+          <div class="privacy__panel">
+            <div>
+              <p class="eyebrow">Datenschutz</p>
+              <h2>Deine Daten bleiben auf deinem Telefon</h2>
+              <p>AutoSpot hat keinen Server. Es gibt kein Konto, keine Analyse und keine Werbung. Deine Autos, deine Parkplätze und ihre Adressen liegen im privaten Speicher der App; wenn du das Android-Backup aktivierst, gehen sie verschlüsselt an dein eigenes Google-Konto.</p>
+              <ul>
+                <li>
+                  Die einzige Anfrage, die die App pro Parkplatz stellt, ist seine Koordinate – um den Straßennamen vom Geocoder des Geräts zu bekommen.
+                </li>
+                <li>
+                  Die Karten liefert Google, wie in jeder Karten-App.
+                </li>
+                <li>
+                  Wenn etwas schiefgeht, legt die App einen Bericht auf dem Telefon ab und bietet ihn beim nächsten Start an. Nichts wird von allein gesendet.
+                </li>
+              </ul>
+              <p class="privacy__actions">
+                <a class="btn btn--ghost" href="/de/datenschutz/">
+                  Datenschutzerklärung lesen
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </p>
+            </div>
+
+            <div class="privacy__card">
+              <h3>Auf einen Blick</h3>
+              <dl>
+                <div class="privacy__row"><dt>Konten</dt><dd class="no">Nein</dd></div>
+                <div class="privacy__row"><dt>Werbung</dt><dd class="no">Nein</dd></div>
+                <div class="privacy__row"><dt>Analyse</dt><dd class="no">Nein</dd></div>
+                <div class="privacy__row"><dt>Eigener Server</dt><dd class="no">Nein</dd></div>
+                <div class="privacy__row"><dt>Wo die Daten liegen</dt><dd>Auf deinem Telefon</dd></div>
+                <div class="privacy__row"><dt>Wer sie sieht</dt><dd>Nur du</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Häufige Fragen</p>
+            <h2>Was oft gefragt wird</h2>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>Funktioniert es offline?</summary>
+              <div class="faq__body">
+<p>Das Speichern ja: Die Position kommt vom GPS und wird ohne Netz auf dem Telefon gespeichert. Den Straßennamen liefert der Geocoder des Systems, der eine Verbindung braucht; ohne Netz wird der Parkplatz trotzdem mit seinen Koordinaten gespeichert und die Adresse später ergänzt.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Verbraucht es Akku?</summary>
+              <div class="faq__body">
+<p>Es hält das GPS nicht im Hintergrund an: Es hört auf die getrennte Bluetooth-Verbindung zum Auto und fragt in diesem Moment einmal die Position ab. Solange die App offen ist, aktualisiert sich der blaue Punkt wie in jeder Karte.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Welche Berechtigungen braucht es und wofür?</summary>
+              <div class="faq__body">
+<ul><li><strong>Genaue Position:</strong> um den Parkplatz zu speichern und den blauen Punkt zu zeigen.</li><li><strong>Position „Immer erlauben“:</strong> um den Parkplatz auch bei geschlossener App zu speichern.</li><li><strong>Geräte in der Nähe (Bluetooth):</strong> um das gekoppelte Auto zu lesen und die Trennung zu bemerken.</li><li><strong>Benachrichtigungen:</strong> um dir zu sagen, dass der Parkplatz gespeichert wurde oder etwas fehlgeschlagen ist. Wenn du sie ablehnst, läuft die App still weiter.</li></ul><p>Die App fragt nicht nach Mikrofon, Kamera, Kontakten oder Dateien und liest die Werbe-ID nicht.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Werden meine Daten irgendwohin hochgeladen?</summary>
+              <div class="faq__body">
+<p>Nein. Es gibt kein Konto und keinen Server: Autos, Parkplätze, Adressen und Statistik bleiben im privaten Speicher der App. Wenn das Android-Backup aktiv ist, werden sie verschlüsselt in dein eigenes Google-Konto kopiert; wir haben keinen Zugriff darauf.</p><p>Das Einzige, was das Telefon verlässt, ist die Koordinate jedes Parkplatzes, um seinen Straßennamen zu bekommen, und die Karten von Google.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Brauche ich Google Play Services?</summary>
+              <div class="faq__body">
+<p>Ja. Karte und Straßennamen kommen von Google Play Services; auf einem Telefon ohne sie kann die App weder die Karte zeichnen noch Adressen auflösen.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Auf welchen Telefonen läuft es?</summary>
+              <div class="faq__body">
+<p>Auf Android 12 oder neuer, mit Bluetooth. Gedacht fürs Alltagstelefon; auf einem Tablet funktioniert es auch gut.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Ist es Open Source?</summary>
+              <div class="faq__body">
+<p>Ja, unter der MIT-Lizenz. Der Code liegt auf <a href="https://github.com/dicren/autoSpot">github.com/dicren/autoSpot</a>, du kannst also genau nachsehen, was die App mit deinen Daten macht.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="download">
+        <div class="container cta__inner">
+          <p class="eyebrow">Demnächst</p>
+          <h2>Nie wieder um den Block fahren</h2>
+          <p>AutoSpot kommt bald zu Google Play. Bis dahin findest du Code und Neuigkeiten auf GitHub.</p>
+          <div class="cta__actions">
+            <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+            <span class="soon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5v19l16-9.5z"/>
+              </svg>
+              Demnächst bei Google Play
+            </span>
+            <a class="btn btn--ghost" href="https://github.com/dicren/autoSpot">
+              Code auf GitHub ansehen
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">Android 12 oder neuer · Kein Konto · Keine Werbung</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <a class="brand" href="/de/">
+            <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+            <span class="wordmark">Auto<span class="accent">Spot</span></span>
+          </a>
+          <p class="site-footer__tagline">Speichert deinen Parkplatz automatisch, wenn die Bluetooth-Verbindung zum Auto endet.</p>
+        </div>
+
+        <div>
+          <h3>Die App</h3>
+          <ul>
+            <li><a href="/de/#how-it-works">So funktioniert es</a></li>
+            <li><a href="/de/#features">Funktionen</a></li>
+            <li><a href="/de/#screenshots">Screenshots</a></li>
+            <li><a href="/de/#faq">Häufige Fragen</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Mehr</h3>
+          <ul>
+            <li><a href="/de/datenschutz/">Datenschutz</a></li>
+            <li><a href="https://github.com/dicren/autoSpot">GitHub</a></li>
+            <li><a href="https://github.com/dicren/autoSpot/issues">Support und Fehler</a></li>
+            <li><a href="mailto:me@dicren.com">me@dicren.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container site-footer__bottom">
+        <p>© 2026 Dicren · AutoSpot ist freie Software unter der MIT-Lizenz.</p>
+        <p>Diese Website nutzt keine Cookies, keine Analyse und keine Ressourcen von Drittanbietern.</p>
+      </div>
+    </footer>
+  </body>
+</html>

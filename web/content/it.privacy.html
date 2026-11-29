@@ -1,0 +1,394 @@
+<section id="summary">
+  <div class="policy__intro">
+    <p>
+      AutoSpot salva dove hai parcheggiato. Non ha account, né server, né analisi: i tuoi
+      veicoli, la cronologia dei posti e i nomi delle vie vivono nello spazio privato
+      dell'app, sul tuo telefono, e nulla viene inviato a noi. Non c'è nessuna azienda che
+      riceva i tuoi dati, perché dall'altra parte non c'è nessuna azienda.
+    </p>
+  </div>
+</section>
+
+<section id="stored">
+  <h2>Cosa salva l'app sul tuo dispositivo</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Cosa viene salvato</th>
+          <th scope="col">Perché</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Cosa viene salvato">Veicoli: il nome che dai loro e l'indirizzo e il nome Bluetooth del dispositivo associato</td>
+          <td data-label="Perché">Per capire quando ti scolleghi dall'auto</td>
+        </tr>
+        <tr>
+          <td data-label="Cosa viene salvato">Posti: coordinate, data e ora</td>
+          <td data-label="Perché">Questa è la cronologia dei parcheggi</td>
+        </tr>
+        <tr>
+          <td data-label="Cosa viene salvato">Via e città di un posto</td>
+          <td data-label="Perché">Per mostrare «Calle Mayor 12, Madrid» invece di numeri</td>
+        </tr>
+        <tr>
+          <td data-label="Cosa viene salvato">Contatori: posti al giorno e all'ora</td>
+          <td data-label="Perché">La pagina delle statistiche, che mantiene i totali anche se cancelli un posto</td>
+        </tr>
+        <tr>
+          <td data-label="Cosa viene salvato">Impostazioni: presentazione completata e se è stata mostrata la spiegazione di «consenti sempre»</td>
+          <td data-label="Perché">Per non chiederti di nuovo la stessa cosa</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Tutto sta nello spazio privato dell'app, che le altre applicazioni non possono leggere.
+    Entra nel backup di Android descritto più sotto solo se hai attivato i backup.
+  </p>
+</section>
+
+<section id="leaves">
+  <h2>Cosa esce dal tuo dispositivo</h2>
+
+  <p>Questa è la lista completa. Non viene trasmesso nient'altro.</p>
+
+  <ol>
+    <li>
+      <strong>La coordinata di un posto, per dargli un nome.</strong> Per mostrare una via
+      invece di coordinate grezze, l'app invia quella singola coppia di coordinate al
+      servizio di geocodifica del tuo dispositivo, che sulla maggior parte dei telefoni
+      Android è Google Play Services. Succede una volta per posto, in background e dopo che
+      il posto è già salvato; se fallisce (nessuna connessione, geocodificatore non
+      disponibile), il posto conserva le sue coordinate e la richiesta viene ritentata più
+      tardi. Non vengono inviati identificatori, cronologia né altri posti.
+    </li>
+    <li>
+      <strong>Le tessere della mappa, da Google.</strong> La mappa è disegnata con l'SDK di
+      Google Maps. Come in qualsiasi mappa, caricarla dice a Google quale zona è visualizzata
+      e il tuo indirizzo IP. I tuoi posti salvati non vengono inviati: il segnaposto è
+      disegnato sul dispositivo.
+    </li>
+    <li>
+      <strong>La destinazione, quando navighi.</strong> Toccando «vai alla mia auto», le
+      coordinate passano a Google Maps tramite un intent di sistema. Da lì si applica
+      l'informativa sulla privacy di Google Maps.
+    </li>
+    <li>
+      <strong>Un posto, quando lo condividi.</strong> Il pulsante di condivisione apre il
+      pannello di condivisione di Android con un link alla mappa che puoi inviare. Scegli tu
+      l'app e il destinatario; AutoSpot non invia nulla da solo.
+    </li>
+    <li>
+      <strong>Un rapporto di diagnostica, solo se lo invii.</strong> È spiegato in
+      <a href="#reports">Rapporti di errori e arresti anomali</a>.
+    </li>
+  </ol>
+
+  <p>
+    Non c'è altro traffico di rete: né accesso, né sincronizzazione, né telemetria, né
+    pubblicità.
+  </p>
+</section>
+
+<section id="usage">
+  <h2>Come l'app usa quello che salva</h2>
+
+  <ol>
+    <li>Per salvare il posto quando ti scolleghi dal Bluetooth dell'auto, o quando lo chiedi tu.</li>
+    <li>Per mostrare il posto sulla mappa, con la via e il tempo da quando hai parcheggiato.</li>
+    <li>Per aprire il percorso di ritorno all'auto.</li>
+    <li>Per costruire la cronologia, il calendario e le statistiche.</li>
+    <li>Per trovare la tua posizione con il pulsante «dove sono», che non viene salvata.</li>
+  </ol>
+</section>
+
+<section id="permissions">
+  <h2>Autorizzazioni e a cosa serve ciascuna</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Autorizzazione</th>
+          <th scope="col">A cosa serve</th>
+          <th scope="col">Cosa succede se la neghi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Autorizzazione">Posizione precisa (<code>ACCESS_FINE_LOCATION</code>)</td>
+          <td data-label="A cosa serve">Registrare il posto e mostrare il punto blu</td>
+          <td data-label="Cosa succede se la neghi">Non si può salvare nessun posto</td>
+        </tr>
+        <tr>
+          <td data-label="Autorizzazione">Posizione in background (<code>ACCESS_BACKGROUND_LOCATION</code>, «Consenti sempre»)</td>
+          <td data-label="A cosa serve">Salvare il posto allo scollegamento del Bluetooth con l'app chiusa</td>
+          <td data-label="Cosa succede se la neghi">Il salvataggio automatico si ferma; il pulsante manuale funziona ancora con l'app aperta</td>
+        </tr>
+        <tr>
+          <td data-label="Autorizzazione">Dispositivi nelle vicinanze (<code>BLUETOOTH_CONNECT</code>)</td>
+          <td data-label="A cosa serve">Leggere l'auto associata e accorgerti dello scollegamento</td>
+          <td data-label="Cosa succede se la neghi">Non si può configurare il salvataggio automatico</td>
+        </tr>
+        <tr>
+          <td data-label="Autorizzazione">Notifiche (<code>POST_NOTIFICATIONS</code>)</td>
+          <td data-label="A cosa serve">Dirti che un posto è stato salvato o che il salvataggio è fallito</td>
+          <td data-label="Cosa succede se la neghi">L'app funziona; l'avviso è silenzioso</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    L'app non chiede mai microfono, fotocamera, contatti, file o l'ID pubblicitario, e non li
+    legge.
+  </p>
+</section>
+
+<section id="backup">
+  <h2>Backup di Android e cambio di telefono</h2>
+
+  <p>
+    Se attivi il backup di Android, Android copia il database dell'app (veicoli, posti,
+    indirizzi e contatori) e le sue impostazioni nel
+    <strong>tuo account Google</strong>, cifrati dalla piattaforma. AutoSpot non riceve
+    nulla e non ha accesso a quella copia. Lo stesso vale per un trasferimento diretto da
+    telefono a telefono. Puoi disattivare o cancellare il backup dalle impostazioni del tuo
+    account Google.
+  </p>
+
+  <p>
+    I rapporti di diagnostica restano volutamente <strong>fuori</strong> dal backup: un
+    rapporto descrive una singola installazione.
+  </p>
+</section>
+
+<section id="reports">
+  <h2>Rapporti di errori e arresti anomali</h2>
+
+  <p>
+    AutoSpot può produrre un rapporto di diagnostica quando qualcosa fallisce, per poter
+    correggere gli errori. <strong>I rapporti non vengono mai inviati da soli e dietro non
+    c'è nessun servizio di analisi o di segnalazione degli arresti.</strong>
+  </p>
+
+  <ul>
+    <li>
+      <strong>Cosa viene salvato:</strong> quando l'app si chiude per un errore, o intercetta
+      un errore da cui non può riprendersi, scrive un rapporto nel suo spazio privato e lo
+      conserva finché non decidi tu cosa farne.
+    </li>
+    <li>
+      <strong>Quando ti viene chiesto:</strong> la volta successiva che apri l'app, ti mostra
+      il rapporto e ti chiede se vuoi inviarlo.
+    </li>
+    <li>
+      <strong>Cosa contiene:</strong> il tipo di errore, il messaggio e lo stack trace, le
+      versioni dell'app e di Android, il produttore e il modello del dispositivo, la lingua
+      di sistema e le ultime azioni dell'app (per esempio «Bluetooth dell'auto scollegato»,
+      «salvataggio avviato»).
+    </li>
+    <li>
+      <strong>Cosa non contiene mai:</strong> la tua posizione, i tuoi veicoli, i tuoi
+      indirizzi Bluetooth, la cronologia dei posti o nomi di vie, e nessun identificatore tuo
+      o del dispositivo. Prima di mostrartelo, l'app rimuove anche dal testo dell'errore
+      tutto ciò che sembra una coordinata, un indirizzo Bluetooth o un'email.
+    </li>
+    <li>
+      <strong>Come esce:</strong> solo attraverso la tua app di posta, come un messaggio che
+      puoi leggere prima di inviarlo, e solo se tocchi «Invia rapporto». Puoi anche copiarlo
+      o scartarlo; inviare, copiare e scartare cancellano il file.
+    </li>
+    <li>
+      <strong>Nessun caricamento automatico:</strong> l'app non si connette a nessun server
+      nostro per consegnarlo e non include SDK di terzi per arresti o analisi.
+    </li>
+  </ul>
+
+  <p>
+    A parte questo, Google Play raccoglie da sé informazioni su arresti e ANR (applicazioni
+    che non rispondono) dai dispositivi che hanno accettato di inviare a Google dati di
+    utilizzo e diagnostica. Quei dati li tratta Google secondo la sua
+    <a href="https://policies.google.com/privacy">informativa sulla privacy</a>, vengono
+    aggregati nella Play Console e AutoSpot non riceve alcun dato personale.
+  </p>
+</section>
+
+<section id="third-parties">
+  <h2>Servizi di terzi</h2>
+
+  <h3>Google Maps (mappa e navigazione)</h3>
+  <ul>
+    <li>La mappa, il segnaposto e l'azione di navigazione usano l'SDK di Google Maps e l'app Google Maps.</li>
+    <li>Mostrare la mappa dice a Google quale zona c'è sullo schermo e il tuo indirizzo IP; toccare naviga gli invia la destinazione. La cronologia dei tuoi posti non viene mai inviata.</li>
+    <li>Soggetto all'<a href="https://policies.google.com/privacy">informativa sulla privacy di Google</a>.</li>
+  </ul>
+
+  <h3>Geocodifica della piattaforma (ricerca degli indirizzi)</h3>
+  <ul>
+    <li>L'indirizzo di un posto viene dal servizio di geocodifica del tuo dispositivo, Google Play Services sulla maggior parte dei telefoni Android.</li>
+    <li>Ogni richiesta invia solo la latitudine e la longitudine del posto che si sta nominando, una volta per posto; l'indirizzo restituito resta nel tuo database locale.</li>
+    <li>Soggetto all'<a href="https://policies.google.com/privacy">informativa sulla privacy di Google</a>. AutoSpot riceve solo l'indirizzo.</li>
+  </ul>
+
+  <h3>Posizione di Google Play Services</h3>
+  <ul>
+    <li>La posizione viene da <code>FusedLocationProviderClient</code>, che fa parte di Google Play Services.</li>
+    <li>Soggetto all'<a href="https://policies.google.com/privacy">informativa sulla privacy di Google</a>.</li>
+  </ul>
+
+  <p>
+    Non c'è nessun altro SDK di terzi: né rete pubblicitaria, né analisi, né libreria di
+    attribuzione.
+  </p>
+</section>
+
+<section id="sharing">
+  <h2>Condivisione dei dati</h2>
+
+  <p><strong>Non</strong> facciamo nessuna di queste cose:</p>
+
+  <ul>
+    <li>vendere o affittare i tuoi dati;</li>
+    <li>condividerli con inserzionisti o intermediari di dati;</li>
+    <li>trasmetterli a un server nostro, perché non esiste;</li>
+    <li>usarli per analisi, profilazione o tracciamento;</li>
+    <li>caricare rapporti di errori senza chiedertelo.</li>
+  </ul>
+
+  <p>
+    Poiché non riceviamo mai i tuoi dati, non c'è nulla che possiamo esportare, correggere o
+    cancellare a tuo nome. Tutto è nell'app, e l'app ti dà i controlli che seguono.
+  </p>
+</section>
+
+<section id="choices">
+  <h2>Le tue scelte</h2>
+
+  <h3>Vedere e cancellare</h3>
+  <ul>
+    <li>Vedere tutti i posti salvati nella cronologia e sulla mappa.</li>
+    <li>Cancellare un singolo posto dalla cronologia.</li>
+    <li>Cancellare tutta la cronologia di un veicolo («Cancella tutto»). I contatori storici si conservano di proposito; cancellando il veicolo se ne vanno anche loro.</li>
+    <li>Cancellare un veicolo, che cancella anche i suoi posti, i contatori e le impostazioni Bluetooth.</li>
+    <li>Disinstallare l'app per togliere tutto, impostazioni comprese.</li>
+  </ul>
+
+  <h3>Autorizzazioni</h3>
+  <p>
+    Puoi revocare qualsiasi autorizzazione in qualsiasi momento da Impostazioni di Android →
+    App → AutoSpot → Autorizzazioni. Revocare la posizione o il Bluetooth limita l'app come
+    descritto nella tabella sopra; l'app ti dice cosa manca invece di fallire in silenzio.
+  </p>
+
+  <h3>Notifiche</h3>
+  <p>
+    La notifica permanente di «controllo» e gli avvisi di salvataggio o di errore si possono
+    disattivare nelle impostazioni di Android senza che questo influisca sul salvataggio.
+  </p>
+</section>
+
+<section id="play-data-safety">
+  <h2>Dichiarazione sulla sicurezza dei dati del Play Store</h2>
+
+  <p>
+    Per il modulo «Sicurezza dei dati» di Google Play, questa app dichiara
+    <strong>nessun dato raccolto e nessun dato condiviso</strong>, perché nulla arriva a un
+    server gestito dallo sviluppatore e nulla viene venduto o condiviso con terzi. Le due
+    richieste che l'app fa ai servizi Google (le tessere della mappa e la ricerca
+    dell'indirizzo di un posto) le fanno i servizi di Google Play sul dispositivo e sono
+    descritte sopra. L'app non ha un sistema di account, quindi non c'è nessun flusso di
+    cancellazione dell'account da fornire.
+  </p>
+</section>
+
+<section id="children">
+  <h2>Privacy dei minori</h2>
+
+  <p>
+    AutoSpot è uno strumento per guidare e non è rivolta ai minori. Non raccogliamo
+    consapevolmente informazioni dai minori: non ci sono account, né profili, né server dove
+    raccogliere qualcosa.
+  </p>
+</section>
+
+<section id="changes">
+  <h2>Modifiche a questa informativa</h2>
+
+  <p>
+    Se una versione futura cambia quello che l'app fa con i dati — per esempio aggiungendo un
+    servizio di sincronizzazione —, questo documento sarà aggiornato prima che quella
+    versione esca e cambierà la data di «Ultimo aggiornamento» qui sopra.
+  </p>
+</section>
+
+<section id="contact">
+  <h2>Contatti</h2>
+
+  <p>Per qualsiasi domanda su questa informativa o sul trattamento dei dati dell'app:</p>
+  <p><strong>Email:</strong> <a href="mailto:me@dicren.com">me@dicren.com</a></p>
+</section>
+
+<section id="data-summary">
+  <h2>Riepilogo dei dati</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Dato</th>
+          <th scope="col">Lo raccogliamo noi</th>
+          <th scope="col">Dove viene salvato</th>
+          <th scope="col">Viene condiviso</th>
+          <th scope="col">Perché</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Dato">Posizione precisa</td>
+          <td data-label="Lo raccogliamo noi">No</td>
+          <td data-label="Dove viene salvato">Sul tuo dispositivo; nel tuo backup di Android se attivo</td>
+          <td data-label="Viene condiviso">Solo la coordinata del posto che si sta nominando, al geocodificatore della piattaforma; la destinazione, a Google Maps; un posto, se lo condividi</td>
+          <td data-label="Perché">Salvare il posto e nominarne la via</td>
+        </tr>
+        <tr>
+          <td data-label="Dato">Nome e indirizzo Bluetooth del dispositivo</td>
+          <td data-label="Lo raccogliamo noi">No</td>
+          <td data-label="Dove viene salvato">Sul tuo dispositivo; nel tuo backup di Android se attivo</td>
+          <td data-label="Viene condiviso">No</td>
+          <td data-label="Perché">Rilevare lo scollegamento dall'auto</td>
+        </tr>
+        <tr>
+          <td data-label="Dato">Nomi delle vie</td>
+          <td data-label="Lo raccogliamo noi">No</td>
+          <td data-label="Dove viene salvato">Sul tuo dispositivo; nel tuo backup di Android se attivo</td>
+          <td data-label="Viene condiviso">No</td>
+          <td data-label="Perché">Mostrare un indirizzo invece delle coordinate</td>
+        </tr>
+        <tr>
+          <td data-label="Dato">Rapporti di errori</td>
+          <td data-label="Lo raccogliamo noi">No</td>
+          <td data-label="Dove viene salvato">Sul tuo dispositivo finché non lo invii o lo scarti; mai nel backup</td>
+          <td data-label="Viene condiviso">Solo per email, se decidi di inviarlo</td>
+          <td data-label="Perché">Correggere gli errori</td>
+        </tr>
+        <tr>
+          <td data-label="Dato">ID pubblicitario, analisi, contatti, file</td>
+          <td data-label="Lo raccogliamo noi">No</td>
+          <td data-label="Dove viene salvato">—</td>
+          <td data-label="Viene condiviso">—</td>
+          <td data-label="Perché">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>AutoSpot rispetta la tua privacy. I tuoi dati restano sul tuo dispositivo e nel
+    backup del tuo account, mai su un server nostro.</strong>
+  </p>
+</section>

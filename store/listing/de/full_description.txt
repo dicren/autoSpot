@@ -1,0 +1,33 @@
+Nie wieder um den Block fahren.
+
+AutoSpot speichert, wo du geparkt hast, in dem Moment, in dem die Bluetooth-Verbindung zum Auto abbricht. Du gehst weg – und der Parkplatz liegt schon auf der Karte, mit Straßennamen.
+
+SO FUNKTIONIERT ES
+1. Auto einmal in der App koppeln.
+2. Fahren, parken, Motor aus.
+3. Wenn die Bluetooth-Verbindung abbricht, speichert AutoSpot den genauen Platz.
+
+DAS BEKOMMST DU
+• Den Parkplatz auf der Karte, mit Straße und der Zeit seit dem Parken
+• Ein Tipp öffnet Google Maps mit der Route zurück zum Auto
+• Den Verlauf aller Parkplätze, mit Kalender für den Tag vor zwei Wochen
+• Alle Parkplätze auf einer Karte, für ein Auto oder für alle
+• Statistik: gespeicherte Plätze, beste Serie, die Stunden und Wochentage mit den meisten Parkvorgängen und die Orte, an die du zurückkommst
+• Mehrere Fahrzeuge, jedes mit seinem eigenen Bluetooth-Gerät
+• Einen Parkplatz teilen, mit wem auch immer das Auto abholt
+• Eine Verknüpfung auf dem Startbildschirm direkt zu „Zu meinem Auto“
+• Straßen und Orte automatisch ergänzt, in deiner Sprache
+
+DEINE DATEN BLEIBEN DEINE
+Kein Konto, keine Anmeldung, keine Werbung, keine Analyse. Deine Fahrzeuge, Parkplätze und Adressen bleiben auf deinem Telefon. Wenn du das Android-Backup aktivierst, werden sie in dein eigenes Google-Konto kopiert und vom System verschlüsselt; wir sehen sie nie.
+AutoSpot hat keinen Server. Von einem Parkplatz sendet die App nur seine Koordinate an den Geocoder deines Geräts, damit er einen Straßennamen zurückgibt. Die Karte selbst liefert Google, wie in jeder Karten-App.
+
+BERECHTIGUNGEN UND WOZU
+• Standort: um den Platz zu speichern. „Immer erlauben“ ist nötig, damit AutoSpot auch bei geschlossener App speichern kann.
+• Geräte in der Nähe (Bluetooth): um den Moment zu erkennen, in dem du dich vom Auto trennst.
+• Benachrichtigungen: um dir zu sagen, dass ein Platz gespeichert wurde – oder dass es fehlgeschlagen ist.
+
+SPRACHEN
+Englisch (USA und UK), Spanisch (Spanien und Lateinamerika), Deutsch, Französisch, Italienisch, Japanisch, Koreanisch, Russisch und Chinesisch.
+
+AutoSpot ist Open Source: keine Tracker, keine Werbe-SDKs, keine Anmeldung.

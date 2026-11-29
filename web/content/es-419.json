@@ -1,0 +1,278 @@
+{
+  "lang": "es-419",
+  "meta": {
+    "title": "AutoSpot — Guarda tu lugar de estacionamiento automáticamente",
+    "description": "AutoSpot guarda dónde estacionaste en el momento en que se desconecta el Bluetooth del carro. Mapa, historial, calendario y estadísticas, sin cuenta, sin anuncios y sin analítica. Próximamente en Google Play.",
+    "ogTitle": "AutoSpot — Tu lugar se guarda solo",
+    "ogDescription": "Guarda dónde estacionaste al desconectarte del Bluetooth del carro. Sin cuenta, sin anuncios y sin servidor propio.",
+    "ogImageAlt": "Logotipo de AutoSpot sobre fondo grafito"
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "brandAria": "AutoSpot, inicio",
+    "navAria": "Principal",
+    "langAria": "Idioma",
+    "nav": {
+      "how": "Cómo funciona",
+      "features": "Funciones",
+      "screens": "Capturas",
+      "privacy": "Privacidad",
+      "faq": "Preguntas",
+      "faqLong": "Preguntas frecuentes"
+    },
+    "soonShort": "Próximamente",
+    "soonFull": "Próximamente en Google Play",
+    "github": "GitHub",
+    "support": "Soporte e incidencias",
+    "back": "Inicio"
+  },
+  "hero": {
+    "eyebrow": "Estacionamiento automático para Android",
+    "title": "Estaciona y olvídate.",
+    "accent": "Tu lugar se guarda solo.",
+    "lead": "AutoSpot detecta cuándo te desconectas del Bluetooth del carro y guarda la ubicación exacta, con el nombre de la calle. Sin botones, sin cuentas y sin servidor: la app no tiene nada que registrar.",
+    "secondary": "Ver cómo funciona",
+    "note": "Android 12 o superior · Sin cuenta ni registro · Código abierto",
+    "alt": "Pantalla del mapa de AutoSpot con el lugar guardado en la calle Mayor de Madrid"
+  },
+  "trust": [
+    "Sin cuenta",
+    "Sin anuncios",
+    "Sin analítica",
+    "Código abierto"
+  ],
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "title": "Tres pasos y no vuelves a buscarlo",
+    "intro": "La señal es la desconexión del Bluetooth del carro. No hay que acordarse de abrir la app ni de pulsar nada.",
+    "steps": [
+      {
+        "title": "Vincula el carro",
+        "text": "Una sola vez, dentro de la app: elige el Bluetooth del carro, ponle un nombre y listo."
+      },
+      {
+        "title": "Estaciona y apaga el motor",
+        "text": "El teléfono se desconecta del carro. Ese instante es la señal que espera AutoSpot."
+      },
+      {
+        "title": "El lugar queda guardado",
+        "text": "Toma la ubicación, le pone la calle y lo deja en el mapa con el tiempo que lleva ahí."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Funciones",
+    "title": "Todo lo que necesitas después de estacionar",
+    "intro": "Y nada de lo que sobra: ni registro, ni nube, ni suscripción.",
+    "items": [
+      {
+        "icon": "bluetooth",
+        "title": "Guardado automático",
+        "text": "La desconexión del Bluetooth es la señal. Tú estacionas; la app hace el resto."
+      },
+      {
+        "icon": "pin",
+        "title": "Con nombre de calle",
+        "text": "«Calle Mayor 28, Madrid» en vez de dos números. Cada lugar se nombra solo."
+      },
+      {
+        "icon": "calendar",
+        "title": "Historial y calendario",
+        "text": "Todos tus lugares por días, con un calendario para saltar a cualquier fecha."
+      },
+      {
+        "icon": "map",
+        "title": "Todos los lugares a la vez",
+        "text": "Un mapa con todos tus lugares, de un carro o de todos los que tengas."
+      },
+      {
+        "icon": "chart",
+        "title": "Estadísticas",
+        "text": "Lugares guardados, racha, horas y días en que más estacionas, y los sitios a los que vuelves."
+      },
+      {
+        "icon": "car",
+        "title": "Varios carros",
+        "text": "Cada carro con su Bluetooth y su historial, y cambias entre ellos en un toque."
+      },
+      {
+        "icon": "route",
+        "title": "Ruta de regreso",
+        "text": "Un toque abre Google Maps con la ruta de regreso al carro."
+      },
+      {
+        "icon": "share",
+        "title": "Compartir y atajos",
+        "text": "Manda el lugar a quien vaya a recogerlo y pon un acceso directo en la pantalla de inicio."
+      },
+      {
+        "icon": "globe",
+        "title": "En tu idioma",
+        "text": "Inglés (EE. UU. y R. U.), español (España y Latinoamérica), alemán, francés, italiano, japonés, coreano, ruso y chino."
+      }
+    ],
+    "stats": [
+      {
+        "value": "12",
+        "label": "idiomas y variantes"
+      },
+      {
+        "value": "0",
+        "label": "cuentas que crear"
+      },
+      {
+        "value": "0",
+        "label": "anuncios"
+      },
+      {
+        "value": "0",
+        "label": "rastreadores"
+      }
+    ]
+  },
+  "shots": {
+    "eyebrow": "Capturas",
+    "title": "Así se ve AutoSpot",
+    "intro": "Capturas reales de la app, con un historial de ejemplo en Madrid.",
+    "items": [
+      {
+        "file": "01-map",
+        "title": "El lugar, en el mapa",
+        "caption": "Con la calle y el tiempo que hace que estacionaste.",
+        "alt": "Mapa con el lugar guardado y su dirección: Calle Mayor 28, Madrid"
+      },
+      {
+        "file": "02-history",
+        "title": "Historial completo",
+        "caption": "Cada lugar con su dirección y su hora.",
+        "alt": "Hoja de historial con los lugares guardados ordenados por fecha"
+      },
+      {
+        "file": "03-calendar",
+        "title": "Calendario",
+        "caption": "Vuelve de un toque al día de hace dos semanas.",
+        "alt": "Calendario de estacionamientos con los días marcados"
+      },
+      {
+        "file": "04-stats",
+        "title": "Estadísticas",
+        "caption": "Racha, horas pico y sitios a los que vuelves.",
+        "alt": "Página de estadísticas con gráficos por hora, día de la semana y lugares frecuentes"
+      },
+      {
+        "file": "05-vehicles",
+        "title": "Varios carros",
+        "caption": "Cada uno con su Bluetooth y su historial.",
+        "alt": "Lista de carros con dos vehículos, cada uno con su dispositivo Bluetooth"
+      },
+      {
+        "file": "06-onboarding",
+        "title": "En marcha en un minuto",
+        "caption": "Elige el carro y a estacionar.",
+        "alt": "Pantalla de bienvenida de AutoSpot"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacidad",
+    "title": "Tus datos se quedan en tu teléfono",
+    "intro": "AutoSpot no tiene servidor. No hay cuenta que crear, no hay analítica y no hay anuncios. Tus carros, tus lugares y sus direcciones viven en el almacenamiento privado de la app; si activas la copia de seguridad de Android, van a tu propia cuenta de Google, cifradas por el sistema.",
+    "bullets": [
+      "La única petición que hace la app por cada lugar es su coordenada, para pedirle la calle al geocodificador del dispositivo.",
+      "Los mapas los sirve Google, como en cualquier app con mapas.",
+      "Si algo falla, la app guarda un informe en el teléfono y te lo ofrece la próxima vez. Nada se envía solo."
+    ],
+    "cta": "Leer la política de privacidad",
+    "cardTitle": "De un vistazo",
+    "rows": [
+      {
+        "label": "Cuentas",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Anuncios",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Analítica",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Servidor propio",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Dónde viven los datos",
+        "value": "En tu teléfono",
+        "ok": false
+      },
+      {
+        "label": "Quién los ve",
+        "value": "Solo tú",
+        "ok": false
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Lo que suele preguntarse",
+    "items": [
+      {
+        "q": "¿Funciona sin conexión?",
+        "a": "<p>Guardar el lugar, sí: la ubicación se toma del GPS y se escribe en el teléfono sin necesidad de red. El nombre de la calle lo pone el geocodificador del sistema, que sí necesita conexión; si no la hay, el lugar se guarda igual con sus coordenadas y la dirección se rellena más tarde.</p>"
+      },
+      {
+        "q": "¿Gasta batería?",
+        "a": "<p>No mantiene el GPS encendido en segundo plano: escucha la desconexión del Bluetooth del carro y pide una ubicación puntual en ese momento. Mientras la app está abierta, el punto azul del mapa se actualiza como en cualquier mapa.</p>"
+      },
+      {
+        "q": "¿Qué permisos necesita y para qué?",
+        "a": "<ul><li><strong>Ubicación precisa:</strong> para registrar el lugar y mostrar el punto azul.</li><li><strong>Ubicación «todo el tiempo»:</strong> para guardar el lugar aunque la app esté cerrada.</li><li><strong>Dispositivos cercanos (Bluetooth):</strong> para leer el carro vinculado y notar cuándo se desconecta.</li><li><strong>Notificaciones:</strong> para avisarte de que el lugar se ha guardado o de que algo falló. Si las deniegas, la app sigue funcionando en silencio.</li></ul><p>La app no pide micrófono, cámara, contactos ni archivos, y no lee el identificador de publicidad.</p>"
+      },
+      {
+        "q": "¿Mis datos se suben a algún sitio?",
+        "a": "<p>No. No hay cuenta ni servidor: carros, lugares, direcciones y estadísticas se quedan en el almacenamiento privado de la app. Si tienes activada la copia de seguridad de Android, se copian a tu propia cuenta de Google, cifradas por el sistema; nosotros no tenemos acceso a esa copia.</p><p>Lo único que sale del teléfono es la coordenada de cada lugar, para pedirle la calle al geocodificador del dispositivo, y los mapas que sirve Google.</p>"
+      },
+      {
+        "q": "¿Necesito Google Play Services?",
+        "a": "<p>Sí. El mapa y el nombre de las calles vienen de Google Play Services; en un teléfono sin ellos la app no puede dibujar el mapa ni resolver direcciones.</p>"
+      },
+      {
+        "q": "¿En qué teléfonos funciona?",
+        "a": "<p>En Android 12 o superior, con Bluetooth. Está pensada para el teléfono del día a día; también funciona bien en tableta.</p>"
+      },
+      {
+        "q": "¿Es software libre?",
+        "a": "<p>Sí, con licencia MIT. El código está en <a href=\"https://github.com/dicren/autoSpot\">github.com/dicren/autoSpot</a>, así que puedes comprobar exactamente qué hace con tus datos.</p>"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Próximamente",
+    "title": "No vuelvas a dar vueltas a la cuadra",
+    "text": "AutoSpot está a punto de llegar a Google Play. Mientras tanto, el código y las novedades están en GitHub.",
+    "github": "Ver el código en GitHub",
+    "note": "Android 12 o superior · Sin cuenta · Sin anuncios"
+  },
+  "footer": {
+    "tagline": "Guarda tu lugar automáticamente al desconectar el Bluetooth del carro.",
+    "appTitle": "La app",
+    "moreTitle": "Más",
+    "copyright": "© 2026 Dicren · AutoSpot es software libre bajo licencia MIT.",
+    "cookies": "Este sitio no usa cookies, analítica ni recursos de terceros."
+  },
+  "policy": {
+    "title": "Política de privacidad de AutoSpot",
+    "description": "Qué guarda AutoSpot en tu teléfono, qué sale de él y por qué. Sin cuentas, sin servidor, sin analítica y sin anuncios.",
+    "updatedLabel": "Última actualización:",
+    "updated": "28 de noviembre de 2026",
+    "appliesLabel": "Se aplica a:",
+    "applies": "AutoSpot para Android (<code>com.dicren.autospot</code>), todas las versiones.",
+    "note": "Esta es la versión en español de Latinoamérica de la política. La versión de referencia, en inglés, está en el repositorio: <a href=\"https://github.com/dicren/autoSpot/blob/main/PRIVACY_POLICY.md\">PRIVACY_POLICY.md</a>. Si detectas alguna diferencia, escríbenos y la corregimos.",
+    "tocTitle": "Índice"
+  }
+}

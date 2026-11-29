@@ -1,0 +1,187 @@
+<resources>
+    <string name="app_name">AutoSpot</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Parking location</string>
+    <string name="notification_channel_description">Notifications when saving car location</string>
+    <string name="notification_title">Saving location</string>
+    <string name="notification_text">Saving your car location…</string>
+    <string name="notification_save_failed_title">Couldn\'t save your parking space</string>
+    <string name="notification_save_failed_text">Open AutoSpot and save your location manually.</string>
+    <string name="monitor_failed_title">Auto-save is disabled</string>
+    <string name="monitor_failed_text">AutoSpot couldn\'t start the Bluetooth monitor. Open the app to check permissions.</string>
+
+    <!-- Parking Screen -->
+    <string name="marker_title">Your car</string>
+    <string name="parked_at">Parked</string>
+    <string name="navigate_button">Navigate with Google Maps</string>
+    <string name="go_to_my_car">Go to my car</string>
+    <string name="go_to_my_location">Go to my location</string>
+    <string name="reset_orientation">Reset orientation</string>
+    <string name="share_location">Share location</string>
+    <string name="exit_overview">Exit overview</string>
+    <string name="show_all_spots">Show all spaces</string>
+    <string name="all_vehicles">All vehicles</string>
+    <plurals name="saved_spots">
+        <item quantity="one">%d saved space</item>
+        <item quantity="other">%d saved spaces</item>
+    </plurals>
+
+    <!-- No Location -->
+    <string name="no_location_title">No saved location</string>
+    <string name="no_location_description">Your car location will be saved automatically when you disconnect from your car\'s Bluetooth.</string>
+    <string name="save_location_button">Save current location</string>
+
+    <!-- Vehicle Configuration -->
+    <string name="no_vehicle_configured">No vehicle configured</string>
+    <string name="vehicles_title">Vehicles</string>
+    <string name="add_vehicle">Add vehicle</string>
+    <string name="edit_vehicle">Edit vehicle</string>
+    <string name="delete_vehicle">Delete vehicle</string>
+    <string name="vehicle_name">Vehicle name</string>
+    <string name="vehicle_name_hint">e.g. My Car</string>
+    <string name="bluetooth_device">Bluetooth device</string>
+    <string name="select_bluetooth_device">Select Bluetooth device</string>
+    <string name="no_paired_devices">No paired devices. Pair your car first in Bluetooth Settings.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_vehicles">No vehicles configured yet</string>
+    <string name="active">Active</string>
+
+    <!-- Bluetooth Monitor Service -->
+    <string name="bluetooth_monitor_channel_name">Bluetooth monitoring</string>
+    <string name="bluetooth_monitor_channel_description">Detects when you disconnect from your car\'s Bluetooth</string>
+    <string name="bluetooth_monitor_notification_title">AutoSpot</string>
+    <string name="bluetooth_monitor_notification_text">Monitoring car Bluetooth</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="no_history">No parking history</string>
+    <string name="clear_all">Clear all</string>
+    <string name="delete">Delete</string>
+    <string name="back_to_latest">Back to latest</string>
+    <string name="view_vehicle_on_map">View this vehicle on the map</string>
+    <string name="view_all_on_map">View all vehicles on the map</string>
+    <string name="clear_group">Delete group</string>
+    <string name="clear_group_message">Every saved location in this group will be deleted (%1$d).</string>
+    <string name="history_calendar_view">Calendar view</string>
+    <string name="history_list_view">List view</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="no_spots_this_month">No parking spaces this month</string>
+    <string name="no_spots_this_day">No parking spaces on this day</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_loading">Calculating…</string>
+    <string name="stats_back">Back</string>
+    <string name="stats_scope_vehicle">This vehicle</string>
+    <string name="stats_scope_all">All vehicles</string>
+    <string name="stats_empty">No spaces saved yet. Your statistics will appear here once AutoSpot starts saving them.</string>
+    <string name="stats_total_saved">Spaces saved</string>
+    <string name="stats_since">Since %1$s</string>
+    <string name="stats_this_month">This month</string>
+    <string name="stats_last_7_days">Last 7 days</string>
+    <string name="stats_per_week">Per week</string>
+    <string name="stats_streak">Best streak (days)</string>
+    <string name="stats_all_time_note">Totals include every space ever saved, even those already removed from the history.</string>
+    <string name="stats_by_hour">By hour of day</string>
+    <string name="stats_by_weekday">By weekday</string>
+    <string name="stats_heatmap">Weekday and hour</string>
+    <string name="stats_by_month">Last 12 months</string>
+    <string name="stats_day_parts">Time of day</string>
+    <string name="stats_morning">Morning</string>
+    <string name="stats_afternoon">Afternoon</string>
+    <string name="stats_evening">Evening</string>
+    <string name="stats_night">Night</string>
+    <string name="stats_places">Frequent places</string>
+    <string name="stats_places_empty">Addresses are still being resolved.</string>
+    <string name="stats_recent_note">Places come from the history.</string>
+    <string name="stats_towns">Towns</string>
+    <string name="stats_without_address">No address</string>
+    <string name="stats_repeated">Most repeated area</string>
+    <string name="stats_repeated_note">Spaces within 300 m of that point, including nearby streets.</string>
+    <string name="stats_times">Times</string>
+    <string name="stats_vehicles">By vehicle</string>
+    <string name="stats_active_days">Active days</string>
+    <string name="stats_distinct_places">Distinct places</string>
+    <string name="stats_repeat_rate">Repeat rate</string>
+    <string name="stats_farthest">Furthest space</string>
+    <string name="stats_farthest_note">Distance from the centre of your parking spots.</string>
+    <string name="stats_distance_km">%1$s km</string>
+
+    <!-- Relative time -->
+    <string name="just_now">Just now</string>
+    <plurals name="minutes_ago">
+        <item quantity="one">%d minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%d hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+
+    <!-- Shortcut -->
+    <string name="shortcut_label">Find my car</string>
+    <string name="shortcut_long_label">Navigate to my car</string>
+    <string name="shortcut_long_label_vehicle">Navigate to %s</string>
+    <string name="no_location_saved">No location saved</string>
+    <string name="maps_not_found">Google Maps not found</string>
+    <string name="select_vehicle_shortcut">Select vehicle for shortcut</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get Started</string>
+    <string name="onboarding_welcome_title">Welcome to AutoSpot</string>
+    <string name="onboarding_welcome_description">Never forget where you parked your car again. This app automatically saves your parking location.</string>
+    <string name="onboarding_bluetooth_title">Connect Your Vehicle</string>
+    <string name="onboarding_bluetooth_description">Add your car\'s Bluetooth device. The app will detect when you disconnect from it to save your location.</string>
+    <string name="onboarding_auto_save_title">Automatic Location Saving</string>
+    <string name="onboarding_auto_save_description">When you disconnect from your car\'s Bluetooth, the app automatically saves where you parked. No manual action required.</string>
+    <string name="onboarding_navigate_title">Navigate Back to Your Car</string>
+    <string name="onboarding_navigate_description">Tap the navigate button to open Google Maps with directions to your parked car.</string>
+    <string name="onboarding_history_title">Parking History</string>
+    <string name="onboarding_history_description">View all your previous parking locations. Tap any entry to see it on the map.</string>
+    <string name="onboarding_share_title">Share Your Location</string>
+    <string name="onboarding_share_description">Share your parking location with friends or family so they can find where you parked.</string>
+    <string name="onboarding_shortcut_title">Quick Access Shortcut</string>
+    <string name="onboarding_shortcut_description">Add a shortcut to your home screen to instantly navigate to your car with one tap. Long press on the app icon to create it.</string>
+
+    <!-- Permissions -->
+    <string name="permissions_required">Permissions required</string>
+    <string name="permissions_required_description">Enable location set to \"Always\" with precise location, and Bluetooth permission.</string>
+    <string name="grant_permissions">Grant permissions</string>
+    <string name="precise_location_required">Precise location required</string>
+    <string name="precise_location_required_description">AutoSpot needs precise location to remember where you parked. Allow it in Settings.</string>
+    <string name="background_location_title">Allow location all the time</string>
+    <string name="background_location_description">AutoSpot saves your parking space when you disconnect from your car\'s Bluetooth, even with the app closed. On the next screen, choose “Allow all the time”.</string>
+    <string name="continue_label">Continue</string>
+    <string name="not_now">Not now</string>
+    <string name="location_permission_missing">Location permission is missing. Allow it to save your parking space.</string>
+
+    <!-- Feedback and dialogs -->
+    <string name="vehicle_duplicate">That Bluetooth device is already configured.</string>
+    <string name="vehicle_update_conflict">Another vehicle already uses that Bluetooth device.</string>
+    <string name="operation_failed">Something went wrong. Please try again.</string>
+    <string name="delete_vehicle_message">%1$s will be deleted, including its parking history.</string>
+    <string name="clear_all_message">Every saved location for %1$s will be deleted.</string>
+    <string name="bluetooth_permission_required">Allow Bluetooth access to list your paired devices.</string>
+    <string name="location_services_disabled">Turn on location services so your parking space can be saved.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="location_saved">Parking spot saved.</string>
+    <string name="location_unavailable">Couldn\'t get your location.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostic_report_title">AutoSpot ran into a problem</string>
+    <string name="diagnostic_report_message">The last time the app ran, it could not finish what it was doing. Sending a report helps fix it. Nothing is sent unless you choose to.</string>
+    <string name="diagnostic_report_preview">This is exactly what will be sent</string>
+    <string name="diagnostic_report_privacy">It does not include your location, your vehicles, your parking history or any identifier: only the error, the app and Android versions, the device model and the last app actions.</string>
+    <string name="diagnostic_report_send">Send report</string>
+    <string name="diagnostic_report_copy">Copy</string>
+    <string name="diagnostic_report_discard">Don\'t send</string>
+    <string name="diagnostic_report_subject">AutoSpot diagnostic report</string>
+    <string name="diagnostic_report_copied">Report copied to clipboard</string>
+    <string name="diagnostic_report_share_failed">No app could send the report. It was copied to the clipboard instead.</string>
+</resources>

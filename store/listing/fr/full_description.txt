@@ -1,0 +1,33 @@
+Ne tournez plus pour trouver une place.
+
+AutoSpot enregistre où vous vous êtes garé à l'instant où le Bluetooth de la voiture se déconnecte. Vous partez : la place est déjà sur la carte, avec le nom de la rue.
+
+COMMENT ÇA MARCHE
+1. Associez votre voiture une fois, dans l'application.
+2. Roulez, garez-vous, coupez le moteur.
+3. Quand la connexion Bluetooth tombe, AutoSpot enregistre la place exacte.
+
+CE QUE VOUS OBTENEZ
+• La place sur la carte, avec sa rue et le temps depuis lequel vous êtes garé
+• Un appui ouvre Google Maps avec l'itinéraire retour
+• L'historique de toutes les places, avec un calendrier pour revenir au jour d'il y a deux semaines
+• Toutes les places sur une seule carte, pour une voiture ou pour toutes
+• Des statistiques : places enregistrées, meilleure série, les heures et les jours où vous vous garez le plus, et les lieux où vous revenez
+• Plusieurs véhicules, chacun avec son propre appareil Bluetooth
+• Le partage d'une place avec la personne qui récupère la voiture
+• Un raccourci sur l'écran d'accueil vers « aller à ma voiture »
+• Les rues et les villes remplies automatiquement, dans votre langue
+
+VOS DONNÉES RESTENT À VOUS
+Sans compte, sans inscription, sans publicité, sans analyse. Vos véhicules, vos places et leurs adresses restent sur votre téléphone. Si vous activez la sauvegarde Android, elles sont copiées dans votre propre compte Google, chiffrées par le système ; nous ne les voyons jamais.
+AutoSpot n'a aucun serveur. D'une place, l'application n'envoie que sa coordonnée au service de géocodage de votre appareil pour obtenir un nom de rue. La carte, elle, est fournie par Google, comme dans toute application de cartes.
+
+AUTORISATIONS ET POURQUOI
+• Localisation : pour enregistrer la place. « Autoriser tout le temps » permet à AutoSpot d'enregistrer application fermée.
+• Appareils à proximité (Bluetooth) : pour repérer l'instant où vous quittez la voiture.
+• Notifications : pour vous dire qu'une place a été enregistrée, ou que l'enregistrement a échoué.
+
+LANGUES
+Anglais (États-Unis et Royaume-Uni), espagnol (Espagne et Amérique latine), allemand, français, italien, japonais, coréen, russe et chinois.
+
+AutoSpot est open source : aucun traqueur, aucun SDK publicitaire, rien à souscrire.

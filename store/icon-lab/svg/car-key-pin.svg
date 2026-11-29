@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="car-key-pin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0057E7"/>
+      <stop offset="1" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g transform="translate(205 325.7) scale(2.7) rotate(-90 50 69)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#FFFFFF"/>
+    <circle cx="50" cy="50" r="17.037037037037035" fill="#0077FF"/>
+  </g>
+        <rect x="470" y="480" width="260" height="64" rx="32" fill="#FFFFFF"/>
+        <rect x="694" y="520" width="52" height="112" rx="16" fill="#FFFFFF"/>
+        <rect x="764" y="520" width="52" height="82" rx="16" fill="#FFFFFF"/>
+</svg>

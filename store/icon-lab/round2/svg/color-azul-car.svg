@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="color-azul-car">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0057E7"/>
+      <stop offset="1" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g transform="translate(227 505.125) scale(2.375)">
+    <circle cx="64" cy="100" r="22" fill="#FFFFFF"/>
+    <circle cx="184" cy="100" r="22" fill="#FFFFFF"/>
+    <path d="M18 84 L26 56 Q32 38 52 36 L92 34 Q110 34 122 46 L146 68 L208 72 Q228 74 228 86 L228 90 Q228 96 220 96 L28 96 Q18 96 18 90 Z" fill="#FFFFFF"/>
+    <path d="M56 42 L90 40 L100 62 L48 64 Z" fill="#00A3FF"/>
+    <path d="M108 40 L122 48 L134 64 L106 64 Z" fill="#00A3FF"/>
+    <circle cx="64" cy="100" r="9" fill="#00A3FF"/>
+    <circle cx="184" cy="100" r="9" fill="#00A3FF"/>
+  </g><g transform="translate(402 188.2) scale(2.2)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#FF6B81"/>
+    <circle cx="50" cy="50" r="17.27272727272727" fill="#00A3FF"/>
+  </g>
+</svg>

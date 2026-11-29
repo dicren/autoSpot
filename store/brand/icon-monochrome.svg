@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="AutoSpot monochrome">
+  <!-- Single-colour silhouette for Android themed icons. Windows and pin hole
+       are cut out with fill-rule="evenodd"; the system tints the alpha. -->
+  <path d="M352 340 L262 760 M672 340 L762 760 M352 340 L452 340 M572 340 L672 340 M262 760 L352 760 M672 760 L762 760"
+        fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(412 370) scale(2)">
+    <path d="M50 2C66 2 78 10 82 26L88 50C92 64 94 80 94 98L94 154C94 168 86 176 74 176L26 176C14 176 6 168 6 154L6 98C6 80 8 64 12 50L18 26C22 10 34 2 50 2Z M28 42L72 42L80 72L20 72Z M22 112L78 112L74 144L26 144Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+  </g>
+  <g transform="translate(462 212) scale(1)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z M50 28A22 22 0 1 0 50 72A22 22 0 1 0 50 28Z"
+          fill="#FFFFFF" fill-rule="evenodd"/>
+  </g>
+</svg>

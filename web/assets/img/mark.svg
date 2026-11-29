@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AutoSpot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B222B"/>
+      <stop offset="1" stop-color="#080B0F"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="none" stroke="rgba(215,226,245,0.18)"/>
+  <g transform="translate(15 9) scale(0.34)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z M50 28A22 22 0 1 0 50 72A22 22 0 1 0 50 28Z"
+          fill="#C6FF00" fill-rule="evenodd"/>
+  </g>
+</svg>

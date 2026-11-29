@@ -1,0 +1,33 @@
+No vuelvas a dar vueltas a la manzana.
+
+AutoSpot guarda dónde estacionaste en el momento en que se desconecta el Bluetooth del carro. Te alejas y el lugar ya está en el mapa, con el nombre de la calle.
+
+CÓMO FUNCIONA
+1. Vincula tu carro una vez, dentro de la app.
+2. Maneja, estaciona, apaga el motor.
+3. Cuando se corta la conexión Bluetooth, AutoSpot guarda el lugar exacto.
+
+QUÉ TE LLEVAS
+• El lugar en el mapa, con su calle y el tiempo que hace que estacionaste
+• Un toque abre Google Maps con la ruta de regreso al carro
+• El historial de todos los lugares, con calendario para saltar al día de hace dos semanas
+• Todos los lugares en un solo mapa, de un carro o de todos
+• Estadísticas: lugares guardados, mejor racha, las horas y los días en que más estacionas y los sitios a los que vuelves
+• Varios carros, cada uno con su dispositivo Bluetooth
+• Comparte un lugar con quien vaya a recoger el carro
+• Un acceso directo en la pantalla de inicio que lleva a «ir a mi carro»
+• Calles y localidades rellenadas solas, en tu idioma
+
+TUS DATOS SON TUYOS
+Sin cuenta, sin registro, sin anuncios y sin analítica. Tus carros, tus lugares y sus direcciones viven en tu teléfono. Si activas la copia de seguridad de Android, se copian a tu propia cuenta de Google, cifradas por el sistema; nosotros no las vemos nunca.
+AutoSpot no tiene servidor. De un lugar, la app solo envía su coordenada, al servicio de geocodificación de tu dispositivo para que devuelva el nombre de la calle. El mapa lo sirve Google, como en cualquier app de mapas.
+
+PERMISOS Y PARA QUÉ
+• Ubicación: para registrar el lugar. «Permitir todo el tiempo» es lo que deja a AutoSpot guardar con la app cerrada.
+• Dispositivos cercanos (Bluetooth): para detectar el momento en que te desconectas del carro.
+• Notificaciones: para avisarte de que un lugar se guardó, o de que el guardado falló.
+
+IDIOMAS
+Inglés (EE. UU. y R. U.), español (España y Latinoamérica), alemán, francés, italiano, japonés, coreano, ruso y chino.
+
+AutoSpot es código abierto: sin rastreadores, sin SDK de publicidad y sin nada que registrar.

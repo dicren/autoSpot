@@ -1,0 +1,185 @@
+<resources>
+    <string name="app_name">AutoSpot</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">駐車位置</string>
+    <string name="notification_channel_description">車の位置を保存する際の通知</string>
+    <string name="notification_title">位置を保存中</string>
+    <string name="notification_text">車の位置を保存しています…</string>
+    <string name="notification_save_failed_title">駐車位置を保存できませんでした</string>
+    <string name="notification_save_failed_text">AutoSpotを開いて手動で位置を保存してください。</string>
+    <string name="monitor_failed_title">自動保存が無効になっています</string>
+    <string name="monitor_failed_text">AutoSpotはBluetoothモニターを開始できませんでした。アプリを開いて権限を確認してください。</string>
+
+    <!-- Parking Screen -->
+    <string name="marker_title">あなたの車</string>
+    <string name="parked_at">駐車済み</string>
+    <string name="navigate_button">Google Mapsでナビ</string>
+    <string name="go_to_my_car">自分の車へ</string>
+    <string name="go_to_my_location">現在地へ</string>
+    <string name="reset_orientation">向きをリセット</string>
+    <string name="share_location">位置を共有</string>
+    <string name="exit_overview">概要を終了</string>
+    <string name="show_all_spots">すべての地点を表示</string>
+    <string name="all_vehicles">すべての車両</string>
+    <plurals name="saved_spots">
+        <item quantity="other">%d件の保存地点</item>
+    </plurals>
+
+    <!-- No Location -->
+    <string name="no_location_title">保存された位置がありません</string>
+    <string name="no_location_description">車のBluetoothから切断すると、車の位置が自動的に保存されます。</string>
+    <string name="save_location_button">現在地を保存</string>
+
+    <!-- Vehicle Configuration -->
+    <string name="no_vehicle_configured">車両が設定されていません</string>
+    <string name="vehicles_title">車両</string>
+    <string name="add_vehicle">車両を追加</string>
+    <string name="edit_vehicle">車両を編集</string>
+    <string name="delete_vehicle">車を削除</string>
+    <string name="vehicle_name">車両名</string>
+    <string name="vehicle_name_hint">例：マイカー</string>
+    <string name="bluetooth_device">Bluetoothデバイス</string>
+    <string name="select_bluetooth_device">Bluetoothデバイスを選択</string>
+    <string name="no_paired_devices">ペアリングされたデバイスがありません。まずBluetooth設定で車をペアリングしてください。</string>
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="no_vehicles">車両がまだ設定されていません</string>
+    <string name="active">アクティブ</string>
+
+    <!-- Bluetooth Monitor Service -->
+    <string name="bluetooth_monitor_channel_name">Bluetooth監視</string>
+    <string name="bluetooth_monitor_channel_description">車のBluetoothからの切断を検出します</string>
+    <string name="bluetooth_monitor_notification_title">AutoSpot</string>
+    <string name="bluetooth_monitor_notification_text">車のBluetoothを監視中</string>
+
+    <!-- History -->
+    <string name="history_title">履歴</string>
+    <string name="no_history">駐車履歴がありません</string>
+    <string name="clear_all">すべて消去</string>
+    <string name="delete">削除</string>
+    <string name="back_to_latest">最新に戻る</string>
+    <string name="view_vehicle_on_map">この車両を地図に表示</string>
+    <string name="view_all_on_map">すべての車両を地図に表示</string>
+    <string name="clear_group">グループを削除</string>
+    <string name="clear_group_message">このグループの保存地点をすべて削除します（%1$d）。</string>
+    <string name="history_calendar_view">カレンダー表示</string>
+    <string name="history_list_view">リスト表示</string>
+    <string name="previous_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="no_spots_this_month">今月の駐車記録はありません</string>
+    <string name="no_spots_this_day">この日の駐車記録はありません</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">統計</string>
+    <string name="stats_loading">計算中…</string>
+    <string name="stats_back">戻る</string>
+    <string name="stats_scope_vehicle">この車両</string>
+    <string name="stats_scope_all">すべての車両</string>
+    <string name="stats_empty">まだ保存された駐車場所はありません。AutoSpot が保存を始めると、ここに統計が表示されます。</string>
+    <string name="stats_total_saved">保存した駐車場所</string>
+    <string name="stats_since">%1$s から</string>
+    <string name="stats_this_month">今月</string>
+    <string name="stats_last_7_days">過去7日間</string>
+    <string name="stats_per_week">週あたり</string>
+    <string name="stats_streak">最長連続（日）</string>
+    <string name="stats_all_time_note">合計には、履歴から削除済みのものを含め、これまでに保存したすべての駐車場所が含まれます。</string>
+    <string name="stats_by_hour">時間帯別</string>
+    <string name="stats_by_weekday">曜日別</string>
+    <string name="stats_heatmap">曜日と時間</string>
+    <string name="stats_by_month">過去12か月</string>
+    <string name="stats_day_parts">時間帯</string>
+    <string name="stats_morning">朝</string>
+    <string name="stats_afternoon">午後</string>
+    <string name="stats_evening">夕方</string>
+    <string name="stats_night">夜</string>
+    <string name="stats_places">よく行く場所</string>
+    <string name="stats_places_empty">住所を取得中です。</string>
+    <string name="stats_recent_note">場所は履歴から算出しています。</string>
+    <string name="stats_towns">市区町村</string>
+    <string name="stats_without_address">住所なし</string>
+    <string name="stats_repeated">最も繰り返すエリア</string>
+    <string name="stats_repeated_note">その地点から300m以内の駐車場所（近隣の通りを含む）。</string>
+    <string name="stats_times">回</string>
+    <string name="stats_vehicles">車両別</string>
+    <string name="stats_active_days">利用日数</string>
+    <string name="stats_distinct_places">異なる場所</string>
+    <string name="stats_repeat_rate">リピート率</string>
+    <string name="stats_farthest">最も遠い場所</string>
+    <string name="stats_farthest_note">すべての駐車場所の中心からの距離です。</string>
+    <string name="stats_distance_km">%1$s km</string>
+
+
+    <!-- Relative time -->
+    <string name="just_now">たった今</string>
+    <plurals name="minutes_ago">
+        <item quantity="other">%d分前</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="other">%d時間前</item>
+    </plurals>
+
+    <!-- Shortcut -->
+    <string name="shortcut_label">車を探す</string>
+    <string name="shortcut_long_label">車へナビゲート</string>
+    <string name="shortcut_long_label_vehicle">%sへナビゲート</string>
+    <string name="no_location_saved">位置が保存されていません</string>
+    <string name="maps_not_found">Google Mapsが見つかりません</string>
+    <string name="select_vehicle_shortcut">ショートカット用の車両を選択</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_back">戻る</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_start">始める</string>
+    <string name="onboarding_welcome_title">AutoSpotへようこそ</string>
+    <string name="onboarding_welcome_description">もう駐車位置を忘れることはありません。このアプリは駐車位置を自動的に保存します。</string>
+    <string name="onboarding_bluetooth_title">車両を接続</string>
+    <string name="onboarding_bluetooth_description">車のBluetoothデバイスを追加してください。切断を検出して位置を保存します。</string>
+    <string name="onboarding_auto_save_title">自動保存</string>
+    <string name="onboarding_auto_save_description">車のBluetoothから切断すると、アプリが自動的に駐車位置を保存します。手動操作は不要です。</string>
+    <string name="onboarding_navigate_title">車へナビゲート</string>
+    <string name="onboarding_navigate_description">ナビゲーションボタンをタップすると、駐車した車への道順をGoogle Mapsで開きます。</string>
+    <string name="onboarding_history_title">駐車履歴</string>
+    <string name="onboarding_history_description">過去の駐車位置をすべて表示します。エントリーをタップすると地図上で確認できます。</string>
+    <string name="onboarding_share_title">位置を共有</string>
+    <string name="onboarding_share_description">友人や家族と車の位置を共有して、駐車場所を見つけてもらいましょう。</string>
+    <string name="onboarding_shortcut_title">クイックアクセスショートカット</string>
+    <string name="onboarding_shortcut_description">ホーム画面にショートカットを追加して、ワンタップで車へナビゲートできます。アプリアイコンを長押しして作成してください。</string>
+
+    <!-- Permissions -->
+    <string name="permissions_required">権限が必要です</string>
+    <string name="permissions_required_description">位置情報を「常に許可」で正確な位置情報を有効にし、Bluetooth権限を許可してください。</string>
+    <string name="grant_permissions">権限を付与</string>
+    <string name="precise_location_required">正確な位置情報が必要です</string>
+    <string name="precise_location_required_description">駐車した場所を記録するには、正確な位置情報が必要です。設定で許可してください。</string>
+    <string name="background_location_title">位置情報を常に許可</string>
+    <string name="background_location_description">アプリを閉じていても、車のBluetoothとの接続が切れたときに駐車場所を保存します。次の画面で「常に許可」を選択してください。</string>
+    <string name="continue_label">続ける</string>
+    <string name="not_now">後で</string>
+    <string name="location_permission_missing">位置情報の権限がありません。駐車場所を保存するには許可してください。</string>
+
+    <!-- Feedback and dialogs -->
+    <string name="vehicle_duplicate">このBluetooth機器はすでに設定されています。</string>
+    <string name="vehicle_update_conflict">別の車がこのBluetooth機器を使用しています。</string>
+    <string name="operation_failed">問題が発生しました。もう一度お試しください。</string>
+    <string name="delete_vehicle_message">%1$sを削除します。駐車履歴も削除されます。</string>
+    <string name="clear_all_message">%1$sの保存済みの位置がすべて削除されます。</string>
+    <string name="bluetooth_permission_required">ペア設定済みの機器を表示するにはBluetoothへのアクセスを許可してください。</string>
+    <string name="location_services_disabled">駐車位置を保存するには位置情報サービスをオンにしてください。</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="location_saved">駐車位置を保存しました。</string>
+    <string name="location_unavailable">現在地を取得できませんでした。</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostic_report_title">AutoSpot で問題が発生しました</string>
+    <string name="diagnostic_report_message">前回の起動時に、アプリは処理を完了できませんでした。レポートを送信すると修正に役立ちます。選択しない限り何も送信されません。</string>
+    <string name="diagnostic_report_preview">送信される内容は次のとおりです</string>
+    <string name="diagnostic_report_privacy">位置情報、車両、駐車履歴、識別子は含まれません。含まれるのはエラー、アプリと Android のバージョン、端末モデル、直近のアプリの動作のみです。</string>
+    <string name="diagnostic_report_send">レポートを送信</string>
+    <string name="diagnostic_report_copy">コピー</string>
+    <string name="diagnostic_report_discard">送信しない</string>
+    <string name="diagnostic_report_subject">AutoSpot 診断レポート</string>
+    <string name="diagnostic_report_copied">レポートをクリップボードにコピーしました</string>
+    <string name="diagnostic_report_share_failed">レポートを送信できるアプリがありませんでした。代わりにクリップボードにコピーしました。</string>
+</resources>

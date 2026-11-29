@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+
+    <meta name="theme-color" content="#0E1116">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoSpot">
+    <meta property="og:locale" content="{{ogLocale}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:title" content="{{ogTitle}}">
+    <meta property="og:description" content="{{ogDescription}}">
+    <meta property="og:image" content="https://autospot.dicren.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ogImageAlt}}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">{{skip}}</a>
+
+{{header}}
+
+    <main id="content">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">{{heroEyebrow}}</p>
+            <h1>
+              {{heroTitle}}
+              <span class="accent">{{heroAccent}}</span>
+            </h1>
+            <p class="lead hero__lead">{{heroLead}}</p>
+
+            <div class="hero__actions">
+              <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+              <p class="soon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l16-9.5z"/>
+                </svg>
+                {{soonFull}}
+              </p>
+              <a class="btn btn--ghost" href="{{home}}#how-it-works">{{heroSecondary}}</a>
+            </div>
+
+            <p class="hero__note">{{heroNote}}</p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="phone">
+              <img
+                src="/assets/img/screens/01-map.webp"
+                width="540" height="1170"
+                alt="{{heroAlt}}"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="container">
+          <ul>
+{{trust}}
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">{{howEyebrow}}</p>
+            <h2>{{howTitle}}</h2>
+            <p>{{howIntro}}</p>
+          </div>
+
+          <ol class="steps">
+{{steps}}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">{{featuresEyebrow}}</p>
+            <h2>{{featuresTitle}}</h2>
+            <p>{{featuresIntro}}</p>
+          </div>
+
+          <ul class="features">
+{{features}}
+          </ul>
+
+          <div class="stats">
+{{stats}}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">{{shotsEyebrow}}</p>
+            <h2>{{shotsTitle}}</h2>
+            <p>{{shotsIntro}}</p>
+          </div>
+
+          <div class="gallery">
+{{shots}}
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacy">
+        <div class="container">
+          <div class="privacy__panel">
+            <div>
+              <p class="eyebrow">{{privacyEyebrow}}</p>
+              <h2>{{privacyTitle}}</h2>
+              <p>{{privacyIntro}}</p>
+              <ul>
+{{privacyBullets}}
+              </ul>
+              <p class="privacy__actions">
+                <a class="btn btn--ghost" href="{{privacyHref}}">
+                  {{privacyCta}}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </p>
+            </div>
+
+            <div class="privacy__card">
+              <h3>{{privacyCardTitle}}</h3>
+              <dl>
+{{privacyRows}}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">{{faqEyebrow}}</p>
+            <h2>{{faqTitle}}</h2>
+          </div>
+
+          <div class="faq">
+{{faq}}
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="download">
+        <div class="container cta__inner">
+          <p class="eyebrow">{{ctaEyebrow}}</p>
+          <h2>{{ctaTitle}}</h2>
+          <p>{{ctaText}}</p>
+          <div class="cta__actions">
+            <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+            <span class="soon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5v19l16-9.5z"/>
+              </svg>
+              {{soonFull}}
+            </span>
+            <a class="btn btn--ghost" href="https://github.com/dicren/autoSpot">
+              {{ctaGithub}}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">{{ctaNote}}</p>
+        </div>
+      </section>
+    </main>
+
+{{footer}}
+  </body>
+</html>

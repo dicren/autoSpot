@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-label="AutoSpot feature graphic">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1116"/>
+      <stop offset="1" stop-color="#242A33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#C6FF00" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#C6FF00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- Graphite surface and a soft lime halo behind the mark. -->
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <ellipse cx="745" cy="250" rx="270" ry="230" fill="url(#glow)"/>
+
+  <!-- AutoSpot mark: C, scaled and placed inside the safe area. -->
+  <g transform="translate(438 -37) scale(0.6)">
+    <ellipse cx="512" cy="736" rx="124" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <path d="M352 340 L262 760 M672 340 L762 760 M352 340 L452 340 M572 340 L672 340 M262 760 L352 760 M672 760 L762 760"
+          fill="none" stroke="#C6FF00" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(412 370) scale(2)">
+      <path d="M50 2C66 2 78 10 82 26L88 50C92 64 94 80 94 98L94 154C94 168 86 176 74 176L26 176C14 176 6 168 6 154L6 98C6 80 8 64 12 50L18 26C22 10 34 2 50 2Z" fill="#6B7F9C"/>
+      <rect x="4" y="40" width="14" height="30" rx="7" fill="#576B85"/>
+      <rect x="82" y="40" width="14" height="30" rx="7" fill="#576B85"/>
+      <rect x="4" y="114" width="14" height="30" rx="7" fill="#576B85"/>
+      <rect x="82" y="114" width="14" height="30" rx="7" fill="#576B85"/>
+      <rect x="22" y="74" width="56" height="38" rx="12" fill="#7C90AD"/>
+      <path d="M28 42L72 42L80 72L20 72Z" fill="#FFFFFF"/>
+      <path d="M22 112L78 112L74 144L26 144Z" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(462 212) scale(1)">
+      <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z M50 28A22 22 0 1 0 50 72A22 22 0 1 0 50 28Z"
+            fill="#C6FF00" fill-rule="evenodd"/>
+    </g>
+  </g>
+
+  <!-- Copy: kept inside the central safe area. -->
+  <text x="110" y="200" font-family="Noto Sans, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, sans-serif" font-size="86" font-weight="700" letter-spacing="-2">
+    <tspan fill="#FFFFFF">Auto</tspan><tspan fill="#C6FF00">Spot</tspan>
+  </text>
+  <text x="114" y="252" font-family="Noto Sans, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#D7E2F5">No vuelvas a dar vueltas al estacionamiento.</text>
+  <text x="114" y="292" font-family="Noto Sans, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#8FA0BE" letter-spacing="0.4">Guarda tu lugar automáticamente</text>
+  <rect x="114" y="316" width="112" height="5" rx="2.5" fill="#C6FF00"/>
+</svg>

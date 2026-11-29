@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpot · ronda 4 · triple</title>
+<style>
+  :root { --bg:#080b12; --panel:#101725; --panel-2:#0c1320; --line:#1d2a40; --text:#e9f0ff; --muted:#94a4c2; --blue:#4da3ff; --coral:#ff6b81; --lime:#c6ff00; --green:#47d7a0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(900px 500px at 15% -10%, #12326b 0%, transparent 60%), radial-gradient(700px 400px at 90% 0%, #0a2a4d 0%, transparent 55%), var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); }
+  .wrap { width:min(1360px, calc(100% - 40px)); margin:0 auto; }
+  header.hero { padding:46px 0 10px; }
+  .back { display:inline-flex; gap:8px; align-items:center; color:var(--muted); text-decoration:none; font-size:13px; margin-bottom:24px; }
+  .back:hover { color:var(--text); }
+  .kicker { color:var(--lime); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+  h1 { font-size:clamp(34px,5vw,62px); line-height:.98; letter-spacing:-.035em; margin:14px 0 16px; max-width:1000px; }
+  h1 em { font-style:normal; color:var(--lime); }
+  .lede { color:var(--muted); font-size:18px; max-width:860px; }
+  .hero-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .pill { border:1px solid var(--line); background:rgba(16,23,37,.7); border-radius:999px; padding:8px 13px; font-size:13px; color:var(--muted); }
+  .pill b { color:var(--text); }
+  .section { padding:30px 0 8px; }
+  .section h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
+  .section-note { color:var(--muted); max-width:860px; margin:-4px 0 16px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; padding-bottom:12px; }
+  .card { border:1px solid var(--line); background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%); border-radius:20px; padding:14px; display:flex; flex-direction:column; }
+  .card:hover { border-color:#2d4a76; }
+  .card-top { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .chip { font-size:11px; letter-spacing:.03em; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .chip-triple { color:#0b1400; background:var(--lime); border-color:var(--lime); font-weight:700; }
+  .preview-wrap { display:flex; gap:10px; align-items:flex-end; margin-bottom:12px; }
+  .preview { width:132px; height:132px; border-radius:28px; overflow:hidden; flex:none; background:#0a1220; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .preview img { width:100%; height:100%; display:block; }
+  .sizes { display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .sizes div { display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); font-size:11px; }
+  .sizes div:first-child img { width:96px; height:96px; border-radius:20px; }
+  .sizes div:last-child img { width:48px; height:48px; border-radius:11px; }
+  h3 { margin:2px 0 4px; font-size:16px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); margin:0 0 10px; font-size:13px; }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
+  .tags span { font-size:11px; color:#8fb0e0; background:#12213a; border-radius:6px; padding:2px 6px; }
+  details { margin-top:auto; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; color:var(--blue); font-size:13px; }
+  details p { color:#c6d5ee; font-size:13px; margin:10px 0 0; }
+  .note { border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#0d1626; }
+  .note strong { display:block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:2px; }
+  .note.risk strong { color:var(--coral); }
+  .score-row { display:grid; gap:6px; margin-top:10px; }
+  .score-head { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+  .score-head b { color:var(--text); }
+  .bar { height:6px; background:#14233a; border-radius:999px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--lime),var(--coral)); border-radius:999px; }
+  .matrix { border:1px solid var(--line); border-radius:20px; padding:18px; background:var(--panel-2); overflow-x:auto; }
+  .matrix-row { display:grid; grid-template-columns:130px repeat(4, minmax(140px, 1fr)); gap:10px; align-items:center; margin-bottom:10px; }
+  .matrix-label { color:var(--muted); font-size:13px; }
+  .matrix-cell { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .matrix-cell img { width:96px; height:96px; border-radius:20px; }
+  .matrix-cell span { font-size:11px; color:var(--muted); }
+  .contrast { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+  .contrast b { color:var(--text); }
+  footer { border-top:1px solid var(--line); color:var(--muted); padding:24px 0 60px; font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <a class="back" href="ronda-3.html">← Ronda 3: perspectiva + grafito</a>
+    <div class="kicker">AutoSpot · ronda 4</div>
+    <h1>Triple, simétrica, <em>centrada</em>.</h1>
+    <p class="lede">Tres plazas, coche en la central y pin en esa misma plaza. He ajustado la profundidad para que la plaza no se coma al coche y he probado el coche oscuro con ventanas claras.</p>
+    <div class="hero-actions">
+      <span class="pill"><b>12</b> variantes</span>
+      <span class="pill"><b>7</b> coches</span>
+      <span class="pill"><b>4</b> acentos</span>
+      <span class="pill">Matriz 7 × 4</span>
+      <a class="pill" href="index.html" style="text-decoration:none;color:var(--blue);border-color:#2d4a76">Laboratorio completo →</a>
+      <a class="pill" href="ronda-5.html" style="text-decoration:none;color:var(--blue);border-color:#2d4a76">Ronda 5: azul grafito →</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>Proporción plaza / coche</h2>
+    <p class="section-note">El coche mide 288 px de largo. La plaza compacta mide 320 (90 % ocupado), la media 360 (80 %) y la aireada 400 (72 %). La media es la que mejor equilibra coche y plaza.</p>
+    <div class="grid">
+      
+  <article class="card" id="r4-triple-compact">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-compact-512.png" alt="Triple compacta" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-compact-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-compact-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Triple compacta</h3>
+    <p class="tagline">La plaza justa: el coche llena el hueco.</p>
+    <div class="tags"><span>triple</span><span>compacta</span><span>coche 90%</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Tres plazas simétricas, coche en la central y pin en esa misma plaza. La profundidad es de 320 px y el coche mide 288: ocupa el 90 %.</p>
+      <p class="note"><strong>Por qué</strong> Al acortar la plaza, el coche llena el hueco y la escena deja de parecer un pasillo. Es la versión más 'aparcada'.</p>
+      <p class="note risk"><strong>Riesgo</strong> El coche casi toca la línea de fondo. A 48 px el conjunto se aprieta y las líneas se pegan al coche.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-media">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-media-512.png" alt="Triple media" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-media-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-media-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Triple media</h3>
+    <p class="tagline">El equilibrio entre coche y plaza.</p>
+    <div class="tags"><span>triple</span><span>media</span><span>coche 80%</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>La misma triple con 360 px de profundidad. El coche ocupa el 80 % y quedan 36 px de aire arriba y abajo.</p>
+      <p class="note"><strong>Por qué</strong> Es la proporción más natural: el coche está dentro, pero no encajado. La plaza respira sin alargarse.</p>
+      <p class="note risk"><strong>Riesgo</strong> Si el coche es más pequeño, la plaza vuelve a parecer larga. La proporción depende del tamaño del coche.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-airy">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-airy-512.png" alt="Triple aireada" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-airy-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-airy-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Triple aireada</h3>
+    <p class="tagline">Más plaza que coche.</p>
+    <div class="tags"><span>triple</span><span>aireada</span><span>coche 72%</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Profundidad de 400 px: el coche ocupa el 72 % y la plaza gana aire. Es la versión que el usuario quería evitar si se pasa de larga.</p>
+      <p class="note"><strong>Por qué</strong> Sirve para comparar: aquí se ve cuándo la plaza empieza a ganarle terreno al coche.</p>
+      <p class="note risk"><strong>Riesgo</strong> El coche se empequeñece y la plaza vuelve a leerse como un pasillo. Es el límite superior.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+    </details>
+  </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Coche oscuro</h2>
+    <p class="section-note">El coche carbón con ventanas claras se integra en el asfalto, pero las partes se leen. El grafito medio y el bicolor son las alternativas con más volumen; el azul y el blanco con ventanas lima son los extremos.</p>
+    <div class="grid">
+      
+  <article class="card" id="r4-triple-carbon">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-carbon-512.png" alt="Coche carbón" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-carbon-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-carbon-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche carbón</h3>
+    <p class="tagline">Oscuro con ventanas claras.</p>
+    <div class="tags"><span>triple</span><span>carbón</span><span>ventanas claras</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>El coche del centro es carbón (#3A414B) con ventanas gris claro. Las líneas y el pin son lima.</p>
+      <p class="note"><strong>Por qué</strong> Las ventanas claras dibujan la cabina y las ruedas; el coche se integra en el asfalto sin desaparecer.</p>
+      <p class="note risk"><strong>Riesgo</strong> El contraste coche/fondo es bajo. A 48 px el coche puede leerse como un hueco.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-medio">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-medio-512.png" alt="Coche grafito medio" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-medio-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-medio-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche grafito medio</h3>
+    <p class="tagline">El punto entre el blanco y el carbón.</p>
+    <div class="tags"><span>triple</span><span>grafito medio</span><span>equilibrio</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Carrocería gris media (#6B7686) y ventanas casi blancas. Es el coche oscuro que no se pierde.</p>
+      <p class="note"><strong>Por qué</strong> Tiene suficiente contraste con el fondo para leerse a 48 px, y suficiente oscuridad para no romper el grafito.</p>
+      <p class="note risk"><strong>Riesgo</strong> Pierde un poco de la fuerza del carbón. Es el más 'seguro' de los oscuros.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-bicolor">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-bicolor-512.png" alt="Coche bicolor" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-bicolor-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-bicolor-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche bicolor</h3>
+    <p class="tagline">Carrocería oscura, techo claro.</p>
+    <div class="tags"><span>triple</span><span>bicolor</span><span>volumen</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Coche con carrocería #2F353D y techo #4A5563; las ventanas son gris claro. El techo más claro separa la cabina del resto.</p>
+      <p class="note"><strong>Por qué</strong> Es la versión más 'volumétrica': el techo claro hace que el coche se lea como un objeto, no como una silueta.</p>
+      <p class="note risk"><strong>Riesgo</strong> Dos tonos más el acento. A 48 px el techo claro puede parecer una ventana más.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-azul">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-azul-512.png" alt="Coche azul grafito" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-azul-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-azul-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche azul grafito</h3>
+    <p class="tagline">El puente con el azul de marca.</p>
+    <div class="tags"><span>triple</span><span>azul</span><span>puente</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Coche azul grisáceo (#4A5A72) con ventanas azul claro. Las líneas siguen en lima.</p>
+      <p class="note"><strong>Por qué</strong> Mantiene el grafito, pero el coche tiene un tinte azul que conecta con la identidad actual.</p>
+      <p class="note risk"><strong>Riesgo</strong> El azul y el lima pueden pelearse. Es el menos 'monocromo' de la familia.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-calido">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-calido-512.png" alt="Coche cálido" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-calido-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-calido-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche cálido</h3>
+    <p class="tagline">Gris marrón para un grafito menos frío.</p>
+    <div class="tags"><span>triple</span><span>cálido</span><span>ámbar</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Carrocería #4A4038 y ventanas crema. Pensado para convivir con un acento ámbar.</p>
+      <p class="note"><strong>Por qué</strong> El grafito deja de ser azulado y se vuelve más cálido, casi de garaje antiguo.</p>
+      <p class="note risk"><strong>Riesgo</strong> Con lima puede quedar sucio. Funciona mejor con ámbar o coral.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-blanco-lima">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-blanco-lima-512.png" alt="Blanco con ventanas lima" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-blanco-lima-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-blanco-lima-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Blanco con ventanas lima</h3>
+    <p class="tagline">El acento dentro del coche.</p>
+    <div class="tags"><span>triple</span><span>blanco</span><span>ventanas lima</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>Coche blanco con ventanas lima. El color no está en las líneas ni en el pin, sino en la cabina.</p>
+      <p class="note"><strong>Por qué</strong> Es una forma distinta de meter el lima: el coche se convierte en la fuente de color.</p>
+      <p class="note risk"><strong>Riesgo</strong> El pin lima sobre el coche blanco compite con las ventanas. Demasiados acentos.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+    </details>
+  </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Dónde va el pin</h2>
+    <p class="section-note">Tres formas de marcar la misma plaza: por encima del coche, sobre el techo o en la entrada. La primera es la más clara; la segunda, la más integrada; la tercera, la más literal.</p>
+    <div class="grid">
+      
+  <article class="card" id="r4-triple-pin-above">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-pin-above-512.png" alt="Pin sobre el coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-pin-above-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-pin-above-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin sobre el coche</h3>
+    <p class="tagline">La marca flota justo encima.</p>
+    <div class="tags"><span>triple</span><span>pin arriba</span><span>eje</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>El pin se coloca centrado sobre el coche, con la punta a 8 px del techo. Es la colocación de referencia: el pin y el coche comparten el eje de la plaza central.</p>
+      <p class="note"><strong>Por qué</strong> Es la lectura más directa: la plaza, el coche y la marca en el mismo eje. La simetría de la triple hace el resto.</p>
+      <p class="note risk"><strong>Riesgo</strong> El pin añade altura y deja la plaza más vacía por abajo. A 48 px el pin es un punto sobre el coche.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-pin-roof">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-pin-roof-512.png" alt="Pin en el techo" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-pin-roof-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-pin-roof-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin en el techo</h3>
+    <p class="tagline">La marca va dentro del coche.</p>
+    <div class="tags"><span>triple</span><span>pin techo</span><span>integrado</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>El pin se apoya en el techo del coche, dentro de la plaza central. Ya no flota por encima de la escena.</p>
+      <p class="note"><strong>Por qué</strong> El pin pertenece al coche y a la plaza al mismo tiempo. Es la versión más integrada.</p>
+      <p class="note risk"><strong>Riesgo</strong> El pin tapa parte del coche. A 48 px se convierte en un punto sobre la carrocería.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </details>
+  </article>
+  <article class="card" id="r4-triple-pin-front">
+    <div class="card-top"><span class="chip chip-triple">Triple</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round4/png/r4-triple-pin-front-512.png" alt="Pin en la entrada" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="round4/png/r4-triple-pin-front-96.png" alt=""><span>96</span></div>
+        <div><img src="round4/png/r4-triple-pin-front-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin en la entrada</h3>
+    <p class="tagline">La marca está delante del coche.</p>
+    <div class="tags"><span>triple</span><span>pin entrada</span><span>acceso</span></div>
+    <details>
+      <summary>Por qué funciona / riesgo</summary>
+      <p>El pin se coloca en la entrada de la plaza, delante del parachoques. Marca la plaza desde el acceso.</p>
+      <p class="note"><strong>Por qué</strong> La lectura es 'esta plaza, este coche'. El pin no tapa la carrocería.</p>
+      <p class="note risk"><strong>Riesgo</strong> El pin tapa la entrada de la plaza y puede confundirse con una barrera.</p>
+      <div class="score-row">
+        <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+    </details>
+  </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Matriz: coche × acento</h2>
+    <p class="section-note">Siete carrocerías y cuatro acentos. Sirve para ver qué combinación mantiene el coche legible sin perder el grafito.</p>
+    <div class="matrix">
+      
+  <div class="matrix-row">
+    <div class="matrix-label">Blanco</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-lima-192.png" alt="Blanco Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-blanco-192.png" alt="Blanco Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-cian-192.png" alt="Blanco Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-ambar-192.png" alt="Blanco Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Carbón</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-carbon-lima-192.png" alt="Carbón Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-carbon-blanco-192.png" alt="Carbón Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-carbon-cian-192.png" alt="Carbón Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-carbon-ambar-192.png" alt="Carbón Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Grafito medio</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-grafito-medio-lima-192.png" alt="Grafito medio Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-grafito-medio-blanco-192.png" alt="Grafito medio Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-grafito-medio-cian-192.png" alt="Grafito medio Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-grafito-medio-ambar-192.png" alt="Grafito medio Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Azul grafito</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-azul-grafito-lima-192.png" alt="Azul grafito Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-azul-grafito-blanco-192.png" alt="Azul grafito Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-azul-grafito-cian-192.png" alt="Azul grafito Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-azul-grafito-ambar-192.png" alt="Azul grafito Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Gris cálido</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-calido-lima-192.png" alt="Gris cálido Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-calido-blanco-192.png" alt="Gris cálido Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-calido-cian-192.png" alt="Gris cálido Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-calido-ambar-192.png" alt="Gris cálido Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Blanco con ventanas lima</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-lima-lima-192.png" alt="Blanco con ventanas lima Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-lima-blanco-192.png" alt="Blanco con ventanas lima Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-lima-cian-192.png" alt="Blanco con ventanas lima Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-blanco-lima-ambar-192.png" alt="Blanco con ventanas lima Ámbar"><span>Ámbar</span></div>
+  </div>
+  <div class="matrix-row">
+    <div class="matrix-label">Bicolor</div>
+    <div class="matrix-cell"><img src="round4/png/r4-matrix-bicolor-lima-192.png" alt="Bicolor Lima"><span>Lima</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-bicolor-blanco-192.png" alt="Bicolor Blanco"><span>Blanco</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-bicolor-cian-192.png" alt="Bicolor Cian"><span>Cian</span></div><div class="matrix-cell"><img src="round4/png/r4-matrix-bicolor-ambar-192.png" alt="Bicolor Ámbar"><span>Ámbar</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Contraste</h2>
+    <div class="contrast">
+      <span>Blanco: coche/fondo <b>16.56:1</b> · ventanas/coche <b>18.91:1</b></span><span>Carbón: coche/fondo <b>1.61:1</b> · ventanas/coche <b>6.62:1</b></span><span>Grafito medio: coche/fondo <b>3.60:1</b> · ventanas/coche <b>4.29:1</b></span><span>Azul grafito: coche/fondo <b>2.36:1</b> · ventanas/coche <b>5.26:1</b></span><span>Gris cálido: coche/fondo <b>1.64:1</b> · ventanas/coche <b>8.31:1</b></span><span>Blanco con ventanas lima: coche/fondo <b>16.56:1</b> · ventanas/coche <b>1.19:1</b></span><span>Bicolor: coche/fondo <b>1.34:1</b> · ventanas/coche <b>9.30:1</b></span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Los SVG están en <code>store/icon-lab/round4/svg/</code> y los PNG en <code>store/icon-lab/round4/png/</code>. Nada de esto toca <code>res/</code> ni el icono publicado.</p>
+    <p>Para regenerar: <code>node store/icon-lab/generate-round4.mjs</code>.</p>
+  </footer>
+</div>
+</body>
+</html>

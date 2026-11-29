@@ -1,0 +1,1 @@
+Saves your parking spot automatically when your car's Bluetooth disconnects.

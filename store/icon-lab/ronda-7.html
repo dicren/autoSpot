@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpot · ronda 7 · estructura</title>
+<style>
+  :root { --bg:#080b12; --panel:#101725; --panel-2:#0c1320; --line:#1d2a40; --text:#e9f0ff; --muted:#94a4c2; --blue:#4da3ff; --coral:#ff6b81; --lime:#c6ff00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(900px 500px at 15% -10%, #12326b 0%, transparent 60%), radial-gradient(700px 400px at 90% 0%, #0a2a4d 0%, transparent 55%), var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blue); }
+  .wrap { width:min(1360px, calc(100% - 40px)); margin:0 auto; }
+  header.hero { padding:46px 0 10px; }
+  .back { display:inline-flex; gap:8px; align-items:center; color:var(--muted); text-decoration:none; font-size:13px; margin-bottom:24px; }
+  .kicker { color:#9fc1ff; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+  h1 { font-size:clamp(34px,5vw,62px); line-height:.98; letter-spacing:-.035em; margin:14px 0 16px; max-width:1000px; }
+  h1 em { font-style:normal; color:#9fc1ff; }
+  .lede { color:var(--muted); font-size:18px; max-width:880px; }
+  .hero-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .pill { border:1px solid var(--line); background:rgba(16,23,37,.7); border-radius:999px; padding:8px 13px; font-size:13px; color:var(--muted); }
+  .section { padding:30px 0 8px; }
+  .section h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
+  .section-note { color:var(--muted); max-width:880px; margin:-4px 0 16px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; padding-bottom:12px; }
+  .card { border:1px solid var(--line); background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%); border-radius:20px; padding:14px; display:flex; flex-direction:column; }
+  .card:hover { border-color:#2d4a76; }
+  .card-top { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .chip { font-size:11px; letter-spacing:.08em; padding:4px 8px; border-radius:999px; border:1px solid #2d4a76; color:#9fc1ff; font-weight:700; }
+  .preview-wrap { display:flex; gap:10px; align-items:flex-end; margin-bottom:12px; }
+  .preview { width:132px; height:132px; border-radius:28px; overflow:hidden; flex:none; background:#0a1220; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+  .preview img { width:100%; height:100%; display:block; }
+  .sizes { display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .sizes div { display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); font-size:11px; }
+  .sizes div:first-child img { width:96px; height:96px; border-radius:20px; }
+  .sizes div:last-child img { width:48px; height:48px; border-radius:11px; }
+  h3 { margin:2px 0 4px; font-size:16px; letter-spacing:-.01em; }
+  .tagline { color:var(--muted); margin:0 0 10px; font-size:13px; }
+  details { margin-top:auto; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; color:var(--blue); font-size:13px; }
+  details p { color:#c6d5ee; font-size:13px; margin:10px 0 0; }
+  .note { border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#0d1626; }
+  .note strong { display:block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#9fc1ff; margin-bottom:2px; }
+  .panel { display:grid; grid-template-columns:1fr; gap:12px; }
+  .panel img { max-width:100%; border-radius:16px; border:1px solid var(--line); }
+  footer { border-top:1px solid var(--line); color:var(--muted); padding:24px 0 60px; font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <a class="back" href="ronda-6.html">← Ronda 6: panel ciego</a>
+    <div class="kicker">AutoSpot · ronda 7</div>
+    <h1>Estructura, <em>no color</em>.</h1>
+    <p class="lede">La ronda 6 dijo que las variantes eran demasiado parecidas y que la U + el pin + el coche se leían como una figura humana. La ronda 7 ataca la silueta: retrovisores, pasos de rueda, tope, perspectiva, coche de perfil, sin U y la combinación J+K.</p>
+    <div class="hero-actions">
+      <span class="pill"><b>12</b> variantes estructurales</span>
+      <span class="pill">Base J + K</span>
+      <span class="pill">Segundo panel ciego</span>
+      <a class="pill" href="ronda-8.html" style="text-decoration:none;color:var(--blue);border-color:#2d4a76">Ronda 8: tres direcciones →</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>Hoja del panel</h2>
+    <p class="section-note">Las tres imágenes que recibe el segundo panel. Etiquetas A–L, sin nombres.</p>
+    <div class="panel">
+      <img src="round7/panel/panel-192.png" alt="Panel 192">
+      <img src="round7/panel/panel-48.png" alt="Panel 48">
+      <img src="round7/panel/panel-mono.png" alt="Panel monocromo">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Variantes</h2>
+    <div class="grid">
+  <article class="card" id="v-A">
+    <div class="card-top"><span class="chip">Variante A</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/A-512.png" alt="Variante A"></div>
+      <div class="sizes">
+        <div><img src="round7/png/A-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/A-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J base</h3>
+    <p class="tagline">Pin 110, hueco 40, líneas 28, coche 200. La base del consenso.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-B">
+    <div class="card-top"><span class="chip">Variante B</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/B-512.png" alt="Variante B"></div>
+      <div class="sizes">
+        <div><img src="round7/png/B-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/B-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + retrovisores</h3>
+    <p class="tagline">Dos aletas laterales para romper el contorno de cápsula.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-C">
+    <div class="card-top"><span class="chip">Variante C</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/C-512.png" alt="Variante C"></div>
+      <div class="sizes">
+        <div><img src="round7/png/C-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/C-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + pasos de rueda</h3>
+    <p class="tagline">Cuatro arcos oscuros que insinúan ruedas sin sacarlas fuera.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-D">
+    <div class="card-top"><span class="chip">Variante D</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/D-512.png" alt="Variante D"></div>
+      <div class="sizes">
+        <div><img src="round7/png/D-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/D-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + retrovisores + arcos</h3>
+    <p class="tagline">Las dos pistas de coche juntas.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-E">
+    <div class="card-top"><span class="chip">Variante E</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/E-512.png" alt="Variante E"></div>
+      <div class="sizes">
+        <div><img src="round7/png/E-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/E-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + tope</h3>
+    <p class="tagline">Barra de tope en el fondo de la plaza; rompe la U y dice parking.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-F">
+    <div class="card-top"><span class="chip">Variante F</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/F-512.png" alt="Variante F"></div>
+      <div class="sizes">
+        <div><img src="round7/png/F-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/F-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + perspectiva</h3>
+    <p class="tagline">Boca 320/500: líneas convergentes en vez de brazos paralelos.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-G">
+    <div class="card-top"><span class="chip">Variante G</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/G-512.png" alt="Variante G"></div>
+      <div class="sizes">
+        <div><img src="round7/png/G-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/G-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + plaza corta</h3>
+    <p class="tagline">Plaza de 380 a 700, coche 160 y pin 100: el coche llena el hueco.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-H">
+    <div class="card-top"><span class="chip">Variante H</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/H-512.png" alt="Variante H"></div>
+      <div class="sizes">
+        <div><img src="round7/png/H-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/H-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche de perfil</h3>
+    <p class="tagline">Coche lateral dentro de la plaza; la lectura de coche más fuerte.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-I">
+    <div class="card-top"><span class="chip">Variante I</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/I-512.png" alt="Variante I"></div>
+      <div class="sizes">
+        <div><img src="round7/png/I-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/I-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Sin U</h3>
+    <p class="tagline">Solo coche y pin, sin líneas de plaza. El control de '¿la U ayuda o estorba?'.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-J">
+    <div class="card-top"><span class="chip">Variante J</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/J-512.png" alt="Variante J"></div>
+      <div class="sizes">
+        <div><img src="round7/png/J-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/J-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + K</h3>
+    <p class="tagline">La combinación: líneas 32, coche 210, pin 110 y hueco 40.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-K">
+    <div class="card-top"><span class="chip">Variante K</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/K-512.png" alt="Variante K"></div>
+      <div class="sizes">
+        <div><img src="round7/png/K-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/K-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + K + coche</h3>
+    <p class="tagline">La combinación J+K con retrovisores y pasos de rueda.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article>
+  <article class="card" id="v-L">
+    <div class="card-top"><span class="chip">Variante L</span></div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="round7/png/L-512.png" alt="Variante L"></div>
+      <div class="sizes">
+        <div><img src="round7/png/L-96.png" alt=""><span>96</span></div>
+        <div><img src="round7/png/L-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>J + ventanas blancas</h3>
+    <p class="tagline">Ventanas #FFFFFF sobre la base J.</p>
+    <details>
+      <summary>Ver ficha</summary>
+      <p class="note"><strong>Cómo leerla</strong> El panel ciego solo ve A–L. Compara esta variante con A: ¿rompe la figura humana? ¿Se lee el coche a 48 px?</p>
+    </details>
+  </article></div>
+  </section>
+
+  <footer>
+    <p>Los SVG están en <code>store/icon-lab/round7/svg/</code> y los PNG en <code>store/icon-lab/round7/png/</code>. Nada de esto toca <code>res/</code> ni el icono publicado.</p>
+    <p>Para regenerar: <code>node store/icon-lab/generate-round7.mjs</code>.</p>
+  </footer>
+</div>
+</body>
+</html>

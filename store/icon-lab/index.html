@@ -1,0 +1,1880 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpot · laboratorio de iconos</title>
+<style>
+  :root {
+    --bg: #080b12;
+    --panel: #101725;
+    --panel-2: #0c1320;
+    --line: #1d2a40;
+    --text: #e9f0ff;
+    --muted: #94a4c2;
+    --blue: #4da3ff;
+    --coral: #ff6b81;
+    --green: #47d7a0;
+    --yellow: #ffd166;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 15% -10%, #12326b 0%, transparent 60%),
+      radial-gradient(700px 400px at 90% 0%, #0a2a4d 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+  .wrap { width: min(1360px, calc(100% - 40px)); margin: 0 auto; }
+  header.hero { padding: 56px 0 24px; }
+  .kicker { color: var(--blue); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+  h1 { font-size: clamp(34px, 5vw, 62px); line-height: .98; letter-spacing: -.035em; margin: 14px 0 16px; max-width: 900px; }
+  h1 em { font-style: normal; color: var(--coral); }
+  .lede { color: var(--muted); font-size: 18px; max-width: 760px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .pill { border: 1px solid var(--line); background: rgba(16,23,37,.7); border-radius: 999px; padding: 8px 13px; font-size: 13px; color: var(--muted); }
+  .pill b { color: var(--text); }
+  .pill-link { color: var(--blue); border-color: #2d4a76; text-decoration: none; }
+  .pill-link:hover { border-color: #4da3ff; }
+
+  .top5 { padding: 22px 0 8px; }
+  .top5 h2, .section-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  .top5-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .top5-card { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 10px; cursor: pointer; text-align: left; color: inherit; }
+  .top5-card:hover { border-color: #2d4a76; }
+  .top5-card img { width: 56px; height: 56px; border-radius: 14px; }
+  .top5-card strong { display: block; font-size: 14px; }
+  .top5-card span { color: var(--muted); font-size: 12px; }
+
+  .current { padding: 10px 0 4px; }
+  .current-card { display: flex; gap: 20px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 16px; }
+  .current-icon { width: 104px; height: 104px; flex: none; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .current-icon img { width: 100%; height: 100%; display: block; }
+  .current-card h3 { margin: 6px 0 4px; font-size: 18px; }
+  .current-card p { margin: 0; color: var(--muted); font-size: 14px; max-width: 900px; }
+  @media (max-width: 640px) { .current-card { align-items: flex-start; } .current-icon { width: 72px; height: 72px; border-radius: 18px; } }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 26px 0 16px; position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--bg) 70%, transparent); }
+  .seg { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 12px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button.active { background: #1b2b46; color: var(--text); }
+  .toggle { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 13px; cursor: pointer; }
+  .toggle.on { color: var(--text); border-color: #2d4a76; background: #14233a; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding-bottom: 40px; }
+  .card { border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; }
+  .card:hover { border-color: #2d4a76; }
+  .card-top { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font-size: 11px; letter-spacing: .03em; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip-fuerte { color: #062015; background: #47d7a0; border-color: #47d7a0; font-weight: 700; }
+  .chip-medio { color: #2a1d00; background: #ffd166; border-color: #ffd166; font-weight: 700; }
+  .chip-exploratorio { color: #2a0d14; background: #ff8fa0; border-color: #ff8fa0; font-weight: 700; }
+  .chip-baseline { color: var(--muted); }
+  .chip-family { color: #bcd2f5; }
+  .preview-wrap { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
+  .preview { width: 132px; height: 132px; border-radius: 28px; overflow: hidden; flex: none; background: #0a1220; position: relative; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .preview img { width: 100%; height: 100%; display: block; }
+  .sizes { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .sizes div { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; }
+  .sizes img { display: block; image-rendering: auto; }
+  .sizes div:first-child img { width: 96px; height: 96px; border-radius: 20px; }
+  .sizes div:last-child img { width: 48px; height: 48px; border-radius: 11px; }
+  h3 { margin: 2px 0 4px; font-size: 16px; letter-spacing: -.01em; }
+  .tagline { color: var(--muted); margin: 0 0 10px; font-size: 13px; min-height: 38px; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tags span { font-size: 11px; color: #8fb0e0; background: #12213a; border-radius: 6px; padding: 2px 6px; }
+  .card-actions { margin-top: auto; }
+  .ghost { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .ghost:hover { border-color: #3a5f95; background: #14233a; }
+
+  body.mask-circle .preview, body.mask-circle .top5-card img { border-radius: 50%; }
+  body.mask-squircle .preview, body.mask-squircle .top5-card img { border-radius: 28%; }
+  body.mask-rounded .preview, body.mask-rounded .top5-card img { border-radius: 18%; }
+  body.safe .preview::after {
+    content: ""; position: absolute; inset: 19.5%; border: 2px dashed rgba(255,255,255,.6); border-radius: 50%; pointer-events: none;
+  }
+
+  .detail { border: 1px solid var(--line); background: #0b1220; color: var(--text); border-radius: 22px; padding: 0; width: min(980px, calc(100% - 28px)); max-height: calc(100vh - 40px); overflow: auto; }
+  .detail::backdrop { background: rgba(2,6,12,.78); backdrop-filter: blur(6px); }
+  .detail-head { display: flex; justify-content: space-between; gap: 16px; padding: 22px 24px 0; }
+  .detail-head h3 { font-size: 26px; margin: 8px 0 2px; }
+  .close { border: 0; background: transparent; color: var(--muted); font-size: 32px; line-height: 1; cursor: pointer; }
+  .detail-body { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; padding: 20px 24px; }
+  @media (max-width: 760px) { .detail-body { grid-template-columns: 1fr; } }
+  .detail-hero { display: flex; flex-direction: column; gap: 16px; }
+  .detail-icon { width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 64px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .detail-icon img { width: 100%; height: 100%; display: block; }
+  .masks { display: flex; gap: 12px; flex-wrap: wrap; }
+  .masks > div { display: flex; flex-direction: column; gap: 5px; }
+  .mask-label { font-size: 11px; color: var(--muted); }
+  .mask { width: 92px; height: 92px; overflow: hidden; background: #0a1220; }
+  .mask img { width: 100%; height: 100%; display: block; }
+  .mask-circle img { border-radius: 50%; }
+  .mask-squircle img { border-radius: 28%; }
+  .mask-rounded img { border-radius: 18%; }
+  .detail-copy p { margin-top: 0; }
+  .note { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: #0d1626; }
+  .note strong { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 3px; }
+  .note.risk strong { color: var(--coral); }
+  .note span { color: #c6d5ee; font-size: 14px; }
+  .score-row { display: grid; gap: 8px; margin: 16px 0; }
+  .score-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .score-head b { color: var(--text); }
+  .bar { height: 7px; background: #14233a; border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--coral)); border-radius: 999px; }
+  .dock { margin-top: 18px; display: flex; gap: 14px; align-items: center; justify-content: center; padding: 16px; border-radius: 24px; background: rgba(10,18,32,.8); border: 1px solid var(--line); }
+  .dock img { width: 54px; height: 54px; border-radius: 13px; }
+  .fake-app { width: 54px; height: 54px; border-radius: 13px; background: #1a2740; opacity: .55; }
+  .fine { color: var(--muted); font-size: 11px; text-align: center; margin: 8px 0 0; }
+  .detail-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 0 24px 22px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 0 60px; font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) { .card, .top5-card { transition: border-color .18s ease, transform .18s ease; } .card:hover { transform: translateY(-2px); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">AutoSpot · exploración de marca</div>
+    <h1>27 iconos para <em>no volver a buscar</em> el coche.</h1>
+    <p class="lede">Todo está dibujado en SVG, sin modelos de imagen. La pregunta no es cuál es más bonito a 512 px, sino cuál sigue contando la historia a 48 px, con máscara circular y en un launcher lleno de apps.</p>
+    <div class="hero-actions">
+      <span class="pill"><b>27</b> conceptos</span>
+      <span class="pill"><b>6</b> candidatos fuertes</span>
+      <span class="pill">SVG + PNG 512/192/96/48</span>
+      <span class="pill">Sin coste de IA</span>
+      <a class="pill pill-link" href="ronda-2.html">Ronda 2: perfil, plaza y color →</a>
+      <a class="pill pill-link" href="ronda-3.html">Ronda 3: perspectiva + grafito →</a>
+      <a class="pill pill-link" href="ronda-4.html">Ronda 4: triple →</a>
+      <a class="pill pill-link" href="ronda-5.html">Ronda 5: azul grafito →</a>
+      <a class="pill pill-link" href="ronda-6.html">Ronda 6: panel ciego →</a>
+      <a class="pill pill-link" href="ronda-7.html">Ronda 7: estructura →</a>
+      <a class="pill pill-link" href="ronda-8.html">Ronda 8: tres direcciones →</a>
+      <a class="pill pill-link" href="ronda-9.html">Ronda 9: ruedas metidas →</a>
+      <a class="pill pill-link" href="ronda-10.html">Ronda 10: plaza cerrada →</a>
+      <a class="pill pill-link" href="final.html">Finalistas: coche anterior →</a>
+    </div>
+  </header>
+
+  <section class="top5">
+    <h2>Mi preselección</h2>
+    <div class="top5-grid">
+      <button class="top5-card" data-open="pin-car-negative"><img src="png/pin-car-negative-96.png" alt=""><span><strong>Pin con coche en negativo</strong><span>El pin es el símbolo; el coche, el hueco.</span></span></button><button class="top5-card" data-open="pin-parking"><img src="png/pin-parking-96.png" alt=""><span><strong>Pin con P</strong><span>La P de parking dentro del pin.</span></span></button><button class="top5-card" data-open="pin-keyhole"><img src="png/pin-keyhole-96.png" alt=""><span><strong>Pin con bocallave</strong><span>La ubicación que abre tu coche.</span></span></button><button class="top5-card" data-open="car-top-pin"><img src="png/car-top-pin-96.png" alt=""><span><strong>Coche con pin encima</strong><span>El coche aparcado, señalado por el pin.</span></span></button><button class="top5-card" data-open="car-side-pin"><img src="png/car-side-pin-96.png" alt=""><span><strong>Coche de perfil con pin</strong><span>El coche de siempre, el pin de siempre.</span></span></button><button class="top5-card" data-open="route-pins"><img src="png/route-pins-96.png" alt=""><span><strong>Ruta hasta el coche</strong><span>El camino de vuelta, en una sola línea.</span></span></button>
+    </div>
+  </section>
+
+  <section class="current">
+    <div class="current-card">
+      <div class="current-icon"><img src="png/icono-actual-512.png" alt="Icono actual de AutoSpot"></div>
+      <div>
+        <span class="chip chip-baseline">Punto de partida</span>
+        <h3>El icono que hay hoy</h3>
+        <p>El coche blanco con el pin rosa sobre el degradado azul. La idea es buena, pero el foreground adaptativo es opaco (rompe los iconos temáticos), el coche se sale de la zona segura y el degradado está duplicado en las dos capas. Los 27 conceptos de abajo parten de esa misma historia, sin esos tres problemas.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Filtrar por familia">
+      <button class="active" data-filter="all">Todos</button>
+      <button data-filter="pin">Pin</button>
+      <button data-filter="coche">Coche</button>
+      <button data-filter="mapa">Mapa</button>
+      <button data-filter="abstracto">Abstracto</button>
+    </div>
+    <div class="seg" role="group" aria-label="Máscara">
+      <button class="active" data-mask="none">Cuadrado</button>
+      <button data-mask="circle">Círculo</button>
+      <button data-mask="squircle">Squircle</button>
+      <button data-mask="rounded">Redondeado</button>
+    </div>
+    <button class="toggle" id="safe-toggle">Zona segura</button>
+  </div>
+
+  <section class="grid" id="grid">
+    
+  <article class="card" data-family="pin" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-car-negative-512.png" alt="Pin con coche en negativo" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-car-negative-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-car-negative-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin con coche en negativo</h3>
+    <p class="tagline">El pin es el símbolo; el coche, el hueco.</p>
+    <div class="tags"><span>pin</span><span>coche</span><span>negativo</span><span>2 colores</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-car-negative">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-hole-car-512.png" alt="Coche dentro del agujero" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-hole-car-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-hole-car-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche dentro del agujero</h3>
+    <p class="tagline">El punto clásico del pin, convertido en coche.</p>
+    <div class="tags"><span>pin</span><span>coche</span><span>detalle</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-hole-car">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-car-fusion-512.png" alt="Pin-coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-car-fusion-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-car-fusion-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin-coche</h3>
+    <p class="tagline">La punta del pin es el morro del coche.</p>
+    <div class="tags"><span>pin</span><span>coche</span><span>fusión</span><span>1 forma</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-car-fusion">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-parking-512.png" alt="Pin con P" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-parking-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-parking-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin con P</h3>
+    <p class="tagline">La P de parking dentro del pin.</p>
+    <div class="tags"><span>pin</span><span>parking</span><span>P</span><span>literal</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-parking">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-check-512.png" alt="Pin guardado" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-check-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-check-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin guardado</h3>
+    <p class="tagline">La ubicación ya está a salvo.</p>
+    <div class="tags"><span>pin</span><span>check</span><span>resultado</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-check">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-bluetooth-512.png" alt="Pin Bluetooth" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-bluetooth-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-bluetooth-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin Bluetooth</h3>
+    <p class="tagline">Se guarda solo cuando el Bluetooth se apaga.</p>
+    <div class="tags"><span>pin</span><span>bluetooth</span><span>automático</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-bluetooth">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-split-512.png" alt="Pin partido" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-split-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-split-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin partido</h3>
+    <p class="tagline">Dos mitades, dos ideas: coche y mapa.</p>
+    <div class="tags"><span>pin</span><span>color</span><span>split</span><span>marca</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-split">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-keyhole-512.png" alt="Pin con bocallave" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-keyhole-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-keyhole-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin con bocallave</h3>
+    <p class="tagline">La ubicación que abre tu coche.</p>
+    <div class="tags"><span>pin</span><span>bocallave</span><span>llave</span><span>seguridad</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-keyhole">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-steering-512.png" alt="Pin con volante" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-steering-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-steering-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin con volante</h3>
+    <p class="tagline">El volante dentro del pin.</p>
+    <div class="tags"><span>pin</span><span>volante</span><span>coche</span><span>recorte</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-steering">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-top-pin-512.png" alt="Coche con pin encima" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-top-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-top-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche con pin encima</h3>
+    <p class="tagline">El coche aparcado, señalado por el pin.</p>
+    <div class="tags"><span>coche</span><span>pin</span><span>evolución</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-top-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-roof-pin-512.png" alt="Pin en el techo" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-roof-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-roof-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin en el techo</h3>
+    <p class="tagline">El pin va dentro del coche, no encima.</p>
+    <div class="tags"><span>coche</span><span>pin</span><span>negativo</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-roof-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-side-pin-512.png" alt="Coche de perfil con pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-side-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-side-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Coche de perfil con pin</h3>
+    <p class="tagline">El coche de siempre, el pin de siempre.</p>
+    <div class="tags"><span>coche</span><span>perfil</span><span>pin</span><span>clásico</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-side-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-key-pin-512.png" alt="Llave con cabeza de pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-key-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-key-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Llave con cabeza de pin</h3>
+    <p class="tagline">La llave del coche es también el pin.</p>
+    <div class="tags"><span>llave</span><span>pin</span><span>objeto</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-key-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/steering-pin-512.png" alt="Volante con pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/steering-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/steering-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Volante con pin</h3>
+    <p class="tagline">El pin sustituye al radio superior.</p>
+    <div class="tags"><span>volante</span><span>pin</span><span>conducción</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="steering-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-bay-pin-512.png" alt="Plaza de parking" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-bay-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-bay-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Plaza de parking</h3>
+    <p class="tagline">Las líneas de la plaza y el coche dentro.</p>
+    <div class="tags"><span>plaza</span><span>coche</span><span>pin</span><span>escena</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-bay-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="mapa" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Mapa</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/route-pins-512.png" alt="Ruta hasta el coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/route-pins-96.png" alt=""><span>96</span></div>
+        <div><img src="png/route-pins-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Ruta hasta el coche</h3>
+    <p class="tagline">El camino de vuelta, en una sola línea.</p>
+    <div class="tags"><span>ruta</span><span>pin</span><span>volver</span><span>diagonal</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="route-pins">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="mapa" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Mapa</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/map-pin-512.png" alt="Mapa con pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/map-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/map-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Mapa con pin</h3>
+    <p class="tagline">El mapa doblado y el punto marcado.</p>
+    <div class="tags"><span>mapa</span><span>pin</span><span>objeto</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="map-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="mapa" data-variant="fuerte">
+    <div class="card-top">
+      <span class="chip chip-fuerte">Candidato fuerte</span>
+      <span class="chip chip-family">Mapa</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/radar-car-512.png" alt="Radar de coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/radar-car-96.png" alt=""><span>96</span></div>
+        <div><img src="png/radar-car-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Radar de coche</h3>
+    <p class="tagline">La app detecta el coche y lo marca.</p>
+    <div class="tags"><span>radar</span><span>coche</span><span>automático</span><span>anillos</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="radar-car">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="mapa" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Mapa</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/tracks-pin-512.png" alt="Huellas hasta el pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/tracks-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/tracks-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Huellas hasta el pin</h3>
+    <p class="tagline">Sigue el rastro del coche.</p>
+    <div class="tags"><span>huellas</span><span>pin</span><span>narrativa</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="tracks-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="mapa" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Mapa</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/grid-pin-512.png" alt="Pin sobre cuadrícula" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/grid-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/grid-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin sobre cuadrícula</h3>
+    <p class="tagline">El pin sobre el mapa, sin dibujar el mapa.</p>
+    <div class="tags"><span>mapa</span><span>cuadrícula</span><span>pin</span><span>minimal</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="grid-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="abstracto" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Abstracto</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/a-road-pin-512.png" alt="A de AutoSpot" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/a-road-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/a-road-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>A de AutoSpot</h3>
+    <p class="tagline">La inicial dibujada como una carretera.</p>
+    <div class="tags"><span>A</span><span>marca</span><span>carretera</span><span>pin</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="a-road-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="abstracto" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Abstracto</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/badge-car-pin-512.png" alt="Insignia coche + pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/badge-car-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/badge-car-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Insignia coche + pin</h3>
+    <p class="tagline">Un icono dentro de otro icono.</p>
+    <div class="tags"><span>insignia</span><span>badge</span><span>coche</span><span>pin</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="badge-car-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="abstracto" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Abstracto</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/spot-pin-512.png" alt="Diana con pin" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/spot-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/spot-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Diana con pin</h3>
+    <p class="tagline">El punto exacto, marcado.</p>
+    <div class="tags"><span>diana</span><span>pin</span><span>centro</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="spot-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="abstracto" data-variant="medio">
+    <div class="card-top">
+      <span class="chip chip-medio">Explorar</span>
+      <span class="chip chip-family">Abstracto</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/spot-car-512.png" alt="Punto con coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/spot-car-96.png" alt=""><span>96</span></div>
+        <div><img src="png/spot-car-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Punto con coche</h3>
+    <p class="tagline">El spot es el coche.</p>
+    <div class="tags"><span>spot</span><span>coche</span><span>círculo</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="spot-car">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="abstracto" data-variant="exploratorio">
+    <div class="card-top">
+      <span class="chip chip-exploratorio">Exploratorio</span>
+      <span class="chip chip-family">Abstracto</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/bluetooth-waves-pin-512.png" alt="Pin que emite Bluetooth" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/bluetooth-waves-pin-96.png" alt=""><span>96</span></div>
+        <div><img src="png/bluetooth-waves-pin-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin que emite Bluetooth</h3>
+    <p class="tagline">El pin se conecta solo.</p>
+    <div class="tags"><span>pin</span><span>ondas</span><span>bluetooth</span><span>señal</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="bluetooth-waves-pin">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="pin" data-variant="baseline">
+    <div class="card-top">
+      <span class="chip chip-baseline">Referencia</span>
+      <span class="chip chip-family">Pin</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/pin-dot-classic-512.png" alt="Pin clásico" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/pin-dot-classic-96.png" alt=""><span>96</span></div>
+        <div><img src="png/pin-dot-classic-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Pin clásico</h3>
+    <p class="tagline">El punto de mapa de toda la vida.</p>
+    <div class="tags"><span>pin</span><span>clásico</span><span>baseline</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="pin-dot-classic">Ver ficha</button>
+    </div>
+  </article>
+  <article class="card" data-family="coche" data-variant="baseline">
+    <div class="card-top">
+      <span class="chip chip-baseline">Referencia</span>
+      <span class="chip chip-family">Coche</span>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview"><img src="png/car-top-only-512.png" alt="Solo coche" loading="lazy"></div>
+      <div class="sizes">
+        <div><img src="png/car-top-only-96.png" alt=""><span>96</span></div>
+        <div><img src="png/car-top-only-48.png" alt=""><span>48</span></div>
+      </div>
+    </div>
+    <h3>Solo coche</h3>
+    <p class="tagline">Sin pin. ¿Hace falta el mapa?</p>
+    <div class="tags"><span>coche</span><span>baseline</span><span>sin pin</span></div>
+    <div class="card-actions">
+      <button class="ghost" data-open="car-top-only">Ver ficha</button>
+    </div>
+  </article>
+  </section>
+
+  <footer>
+    <p><strong>Cómo leerlo.</strong> La vista grande es 512 px; al lado, 96 y 48 px. 48 px es el tamaño real de un icono en el launcher. Si a 48 no se entiende, no sirve, por bonito que sea el SVG.</p>
+    <p><strong>Zona segura.</strong> El arte está dibujado al 100 % del lienzo para que se vea a 512 px. En el icono adaptativo final habrá que reducirlo a la zona segura de 66 dp (61 %); el botón «Zona segura» dibuja ese límite sobre cada icono.</p>
+    <p>Los SVG están en <code>store/icon-lab/svg/</code> y los PNG en <code>store/icon-lab/png/</code>. Nada de esto toca todavía <code>res/</code> ni el icono publicado.</p>
+  </footer>
+</div>
+
+
+  <dialog id="d-pin-car-negative" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin con coche en negativo</h3>
+        <p class="tagline">El pin es el símbolo; el coche, el hueco.</p>
+      </div>
+      <button class="close" data-close="pin-car-negative" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-car-negative-512.png" alt="Pin con coche en negativo"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-car-negative-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-car-negative-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-car-negative-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Un pin sólido blanco con la silueta de un coche recortada dentro de la cabeza. El hueco deja ver el azul del fondo, así que el coche no compite con el pin: es parte de él.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Un solo contorno exterior muy legible y un segundo símbolo dentro. A 48 px sigues viendo un pin; a 192, un coche.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Si el coche recortado es demasiado pequeño, a 48 px solo se ve una mancha. Hay que mantener el hueco grande y con bordes gruesos.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-car-negative-96.png" alt="Pin con coche en negativo">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-car-negative.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-car-negative">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-hole-car" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Coche dentro del agujero</h3>
+        <p class="tagline">El punto clásico del pin, convertido en coche.</p>
+      </div>
+      <button class="close" data-close="pin-hole-car" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-hole-car-512.png" alt="Coche dentro del agujero"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-hole-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-hole-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-hole-car-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con el agujero circular clásico. Dentro del agujero, un coche pequeño visto desde arriba. El agujero sigue leyéndose como punto de mapa, pero el detalle cuenta qué se guarda.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Mantiene la silueta universal del pin y añade una sorpresa al acercarte.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>A 48 px el coche se convierte en un punto. Es un icono para 192+, no para el launcher.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-hole-car-96.png" alt="Coche dentro del agujero">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-hole-car.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-hole-car">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-car-fusion" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin-coche</h3>
+        <p class="tagline">La punta del pin es el morro del coche.</p>
+      </div>
+      <button class="close" data-close="pin-car-fusion" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-car-fusion-512.png" alt="Pin-coche"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-car-fusion-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-car-fusion-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-car-fusion-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>El pin y el coche comparten un único cuerpo. La punta inferior hace de morro, la cabeza del pin es el habitáculo, y dos ruedas recortadas y una luna completan la lectura de coche.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Máxima economía: una sola forma que se puede leer como pin o como coche según el contexto.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Es el concepto más difícil de equilibrar. Si las ruedas o la luna son muy finas, se pierde la lectura de coche; si son muy grandes, se rompe el pin.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-car-fusion-96.png" alt="Pin-coche">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-car-fusion.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-car-fusion">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-parking" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin con P</h3>
+        <p class="tagline">La P de parking dentro del pin.</p>
+      </div>
+      <button class="close" data-close="pin-parking" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-parking-512.png" alt="Pin con P"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-parking-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-parking-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-parking-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con una P mayúscula recortada en la cabeza. Es la combinación más literal: aparcar + ubicación, sin coche y sin detalles.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>La P es un símbolo universal de aparcamiento y tiene una silueta muy estable a tamaño pequeño.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Puede confundirse con una app de pago de parking o de reserva de plazas. La P no dice 'tu coche'.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-parking-96.png" alt="Pin con P">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-parking.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-parking">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-check" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin guardado</h3>
+        <p class="tagline">La ubicación ya está a salvo.</p>
+      </div>
+      <button class="close" data-close="pin-check" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-check-512.png" alt="Pin guardado"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-check-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-check-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-check-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con un check recortado. Cuenta el resultado ('guardado') en lugar del mecanismo ('coche + GPS').</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Un check es inmediato y positivo. Funciona muy bien en la pantalla de confirmación, no tanto como icono de marca.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Demasiado genérico: podría ser una app de tareas, de hábitos o de favoritos. No dice coche ni parking.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-check-96.png" alt="Pin guardado">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-check.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-check">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-bluetooth" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin Bluetooth</h3>
+        <p class="tagline">Se guarda solo cuando el Bluetooth se apaga.</p>
+      </div>
+      <button class="close" data-close="pin-bluetooth" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-bluetooth-512.png" alt="Pin Bluetooth"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-bluetooth-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-bluetooth-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-bluetooth-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con la runa de Bluetooth recortada. Explica el mecanismo real de la app: la desconexión del coche dispara el guardado.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Diferencia a AutoSpot de cualquier app de parking manual. La runa es reconocible.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Bluetooth es un símbolo técnico y frío. A 48 px la runa se puede leer como una X o una maraña.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-bluetooth-96.png" alt="Pin Bluetooth">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-bluetooth.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-bluetooth">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-split" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin partido</h3>
+        <p class="tagline">Dos mitades, dos ideas: coche y mapa.</p>
+      </div>
+      <button class="close" data-close="pin-split" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-split-512.png" alt="Pin partido"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-split-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-split-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-split-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>El pin se divide en dos mitades de color: blanca y coral. Un punto blanco en el centro mantiene la lectura de ubicación.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Añade color y ritmo sin complicar la silueta. Es el concepto más 'de marca' y el más fácil de animar.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>El corte vertical no significa nada por sí solo. Si no se explica, es decoración.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-split-96.png" alt="Pin partido">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-split.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-split">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-keyhole" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin con bocallave</h3>
+        <p class="tagline">La ubicación que abre tu coche.</p>
+      </div>
+      <button class="close" data-close="pin-keyhole" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-keyhole-512.png" alt="Pin con bocallave"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-keyhole-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-keyhole-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-keyhole-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con una cerradura recortada en la cabeza: un círculo y una ranura. La llave del coche y el punto del mapa se convierten en el mismo símbolo.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>La silueta del pin es inmediata y el bocallave añade una lectura de coche sin dibujar un coche. A 48 px se distinguen las dos formas.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Puede leerse como una app de cerraduras, de seguridad o de alquiler. La ranura tiene que ser ancha o desaparece.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-keyhole-96.png" alt="Pin con bocallave">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-keyhole.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-keyhole">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-steering" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin con volante</h3>
+        <p class="tagline">El volante dentro del pin.</p>
+      </div>
+      <button class="close" data-close="pin-steering" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-steering-512.png" alt="Pin con volante"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-steering-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-steering-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-steering-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con un volante recortado en la cabeza. Es la versión 'conducción' del pin-car-negative, sin coche.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El volante es un símbolo de coche muy reconocible y cabe entero en la cabeza del pin.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Los radios del volante son finos y a 48 px se emborronan. Además, un volante solo puede leerse como 'conducir', no como 'aparcar'.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-steering-96.png" alt="Pin con volante">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-steering.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-steering">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-top-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Coche con pin encima</h3>
+        <p class="tagline">El coche aparcado, señalado por el pin.</p>
+      </div>
+      <button class="close" data-close="car-top-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-top-pin-512.png" alt="Coche con pin encima"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-top-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-top-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-top-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Coche visto desde arriba, simplificado, con un pin coral apoyado en el techo. Es la evolución directa del icono actual, pero con menos piezas y más aire.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Cuenta la historia completa: hay un coche y hay una ubicación. El coral separa el pin del coche blanco.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Dos símbolos apilados. A 48 px el pin y el coche pueden fusionarse en una sola mancha si no hay separación.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-top-pin-96.png" alt="Coche con pin encima">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-top-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-top-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-roof-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Pin en el techo</h3>
+        <p class="tagline">El pin va dentro del coche, no encima.</p>
+      </div>
+      <button class="close" data-close="car-roof-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-roof-pin-512.png" alt="Pin en el techo"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-roof-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-roof-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-roof-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Coche blanco con un pin recortado en el techo. El pin es negativo: deja ver el azul del fondo.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Una sola silueta exterior (el coche) con el símbolo de ubicación dentro. Muy compacto.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>El pin recortado sobre el techo puede parecer una luneta o una mancha. A 48 px el coche manda y el pin casi desaparece.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-roof-pin-96.png" alt="Pin en el techo">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-roof-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-roof-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-side-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Coche de perfil con pin</h3>
+        <p class="tagline">El coche de siempre, el pin de siempre.</p>
+      </div>
+      <button class="close" data-close="car-side-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-side-pin-512.png" alt="Coche de perfil con pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-side-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-side-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-side-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Coche de perfil blanco con un pin coral flotando encima. Es la lectura más rápida de 'coche' + 'ubicación'.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El perfil de coche es el símbolo más reconocible en cualquier tamaño; el pin añade la capa de mapa.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Muy visto. Podría ser cualquier app de coches, seguros, alquiler o taller. No dice 'aparcar'.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-side-pin-96.png" alt="Coche de perfil con pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-side-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-side-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-key-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Llave con cabeza de pin</h3>
+        <p class="tagline">La llave del coche es también el pin.</p>
+      </div>
+      <button class="close" data-close="car-key-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-key-pin-512.png" alt="Llave con cabeza de pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-key-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-key-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-key-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Una llave horizontal cuya cabeza es un pin girado. El paletón y los dientes completan la lectura de llave.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Une 'coche' (llave) y 'ubicación' (pin) en un solo objeto. Es un concepto con historia.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>A 48 px los dientes se pierden y queda una barra con un círculo. Además, la llave puede leerse como 'seguridad' o 'cerradura'.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-key-pin-96.png" alt="Llave con cabeza de pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-key-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-key-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-steering-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Volante con pin</h3>
+        <p class="tagline">El pin sustituye al radio superior.</p>
+      </div>
+      <button class="close" data-close="steering-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/steering-pin-512.png" alt="Volante con pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/steering-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/steering-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/steering-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Volante blanco de tres radios con un pin coral en la parte superior, ocupando el lugar del radio central.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El volante dice 'conducción' sin dibujar un coche; el pin dice 'dónde lo dejaste'.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>El volante es un símbolo de 'conducir', no de 'aparcar'. A 48 px el pin tapa el radio y el volante puede parecer un círculo con puntos.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/steering-pin-96.png" alt="Volante con pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/steering-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="steering-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-bay-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Plaza de parking</h3>
+        <p class="tagline">Las líneas de la plaza y el coche dentro.</p>
+      </div>
+      <button class="close" data-close="car-bay-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-bay-pin-512.png" alt="Plaza de parking"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-bay-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-bay-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-bay-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Una plaza de aparcamiento dibujada con tres trazos en U, un coche dentro y un pin coral arriba. Es la escena completa.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>No hay ambigüedad: es una plaza de parking con un coche. Cuenta el producto entero.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Demasiados elementos para 48 px. Las líneas de la plaza y el coche se ensucian entre sí.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-bay-pin-96.png" alt="Plaza de parking">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-bay-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-bay-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-route-pins" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Mapa</span>
+        <h3>Ruta hasta el coche</h3>
+        <p class="tagline">El camino de vuelta, en una sola línea.</p>
+      </div>
+      <button class="close" data-close="route-pins" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/route-pins-512.png" alt="Ruta hasta el coche"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/route-pins-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/route-pins-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/route-pins-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Una ruta discontinua sale de un punto y termina en un pin coral. Es el gesto de 'volver al coche'.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Cuenta la utilidad principal (volver) con movimiento. La diagonal da energía y evita el aspecto de pin genérico.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>La ruta discontinua se pierde a 48 px. El pin y el punto pueden leerse como dos elementos sin relación.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/route-pins-96.png" alt="Ruta hasta el coche">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/route-pins.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="route-pins">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-map-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Mapa</span>
+        <h3>Mapa con pin</h3>
+        <p class="tagline">El mapa doblado y el punto marcado.</p>
+      </div>
+      <button class="close" data-close="map-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/map-pin-512.png" alt="Mapa con pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/map-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/map-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/map-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Un mapa doblado en tres paneles, blanco, con un pin coral sobre el pliegue central.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El mapa doblado es un objeto físico reconocible, más cálido que una cuadrícula.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>A 48 px el mapa se convierte en una forma irregular y el pin queda flotando. Puede leerse como 'viajes' o 'GPS'.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/map-pin-96.png" alt="Mapa con pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/map-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="map-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-radar-car" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-fuerte">Candidato fuerte</span>
+        <span class="chip chip-family">Mapa</span>
+        <h3>Radar de coche</h3>
+        <p class="tagline">La app detecta el coche y lo marca.</p>
+      </div>
+      <button class="close" data-close="radar-car" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/radar-car-512.png" alt="Radar de coche"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/radar-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/radar-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/radar-car-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Anillos concéntricos que representan la detección, un coche en el centro y un pin coral arriba. Es la versión 'sensor' de AutoSpot.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Comunica el 'automático' mejor que un Bluetooth literal. Los anillos dan profundidad y un centro claro.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Los anillos finos desaparecen a 48 px. Además, un radar puede leerse como 'rastreador' o 'vigilancia', que no es el tono.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/radar-car-96.png" alt="Radar de coche">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/radar-car.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="radar-car">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-tracks-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Mapa</span>
+        <h3>Huellas hasta el pin</h3>
+        <p class="tagline">Sigue el rastro del coche.</p>
+      </div>
+      <button class="close" data-close="tracks-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/tracks-pin-512.png" alt="Huellas hasta el pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/tracks-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/tracks-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/tracks-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Dos huellas de neumático curvadas que terminan en un pin coral. El rastro sugiere el movimiento del coche hasta la plaza.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Es una metáfora física y distinta. Tiene narrativa: alguien llegó y aparcó.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Las huellas pueden parecer arañazos o cables. A 48 px se pierden con seguridad.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/tracks-pin-96.png" alt="Huellas hasta el pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/tracks-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="tracks-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-grid-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Mapa</span>
+        <h3>Pin sobre cuadrícula</h3>
+        <p class="tagline">El pin sobre el mapa, sin dibujar el mapa.</p>
+      </div>
+      <button class="close" data-close="grid-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/grid-pin-512.png" alt="Pin sobre cuadrícula"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/grid-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/grid-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/grid-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Una cuadrícula tenue de mapa y un pin blanco grande en el centro. La cuadrícula se insinúa, no compite.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Muy limpio y muy adaptable: la cuadrícula puede desaparecer en monocromo y el pin sigue funcionando.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Es un pin genérico con textura. No dice coche ni parking; podría ser cualquier app de mapas.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/grid-pin-96.png" alt="Pin sobre cuadrícula">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/grid-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="grid-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-a-road-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Abstracto</span>
+        <h3>A de AutoSpot</h3>
+        <p class="tagline">La inicial dibujada como una carretera.</p>
+      </div>
+      <button class="close" data-close="a-road-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/a-road-pin-512.png" alt="A de AutoSpot"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/a-road-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/a-road-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/a-road-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Una A mayúscula construida con dos trazos gruesos, como una carretera, con un pin coral en el vértice. La marca y el símbolo se funden.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Si funciona, es el icono más 'de marca': no necesita explicar el coche porque la A ya es AutoSpot.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Depende de que el usuario ya conozca el nombre. A 48 px la A y el pin pueden parecer una flecha.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/a-road-pin-96.png" alt="A de AutoSpot">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/a-road-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="a-road-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-badge-car-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Abstracto</span>
+        <h3>Insignia coche + pin</h3>
+        <p class="tagline">Un icono dentro de otro icono.</p>
+      </div>
+      <button class="close" data-close="badge-car-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/badge-car-pin-512.png" alt="Insignia coche + pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/badge-car-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/badge-car-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/badge-car-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Un cuadrado redondeado blanco (la insignia) con un coche y un pin recortados en azul. Es un icono 'sticker', con mucho cuerpo.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>La forma blanca da una base muy sólida y protege el contenido de fondos distractores.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Es un icono con marco: pierde espacio útil y puede parecer una app dentro de otra app. A 48 px el coche y el pin se pelean.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/badge-car-pin-96.png" alt="Insignia coche + pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/badge-car-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="badge-car-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-spot-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Abstracto</span>
+        <h3>Diana con pin</h3>
+        <p class="tagline">El punto exacto, marcado.</p>
+      </div>
+      <button class="close" data-close="spot-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/spot-pin-512.png" alt="Diana con pin"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/spot-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/spot-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/spot-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Tres anillos concéntricos y un pin coral en el centro. El pin es la diana.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El centro está clarísimo. Los anillos añaden un punto de mira y un poco de movimiento.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Puede leerse como 'objetivo' o 'francotirador'. Además, el pin tapa el centro y los anillos quedan decorativos.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/spot-pin-96.png" alt="Diana con pin">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/spot-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="spot-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-spot-car" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-medio">Explorar</span>
+        <span class="chip chip-family">Abstracto</span>
+        <h3>Punto con coche</h3>
+        <p class="tagline">El spot es el coche.</p>
+      </div>
+      <button class="close" data-close="spot-car" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/spot-car-512.png" alt="Punto con coche"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/spot-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/spot-car-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/spot-car-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Un círculo blanco grande con la silueta de un coche recortada y un pin coral en el borde superior.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>El círculo es el 'spot' (plaza, punto) y el coche vive dentro. Muy compacto y con buen contraste.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>A 48 px el coche recortado se convierte en una mancha y el pin parece un rabo.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/spot-car-96.png" alt="Punto con coche">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/spot-car.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="spot-car">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-bluetooth-waves-pin" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-exploratorio">Exploratorio</span>
+        <span class="chip chip-family">Abstracto</span>
+        <h3>Pin que emite Bluetooth</h3>
+        <p class="tagline">El pin se conecta solo.</p>
+      </div>
+      <button class="close" data-close="bluetooth-waves-pin" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/bluetooth-waves-pin-512.png" alt="Pin que emite Bluetooth"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/bluetooth-waves-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/bluetooth-waves-pin-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/bluetooth-waves-pin-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con tres arcos de señal a su derecha, como si emitiera o recibiera Bluetooth.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>Añade el 'automático' sin meter una runa dentro del pin. Los arcos dan movimiento.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Los arcos finos no sobreviven a 48 px y pueden leerse como wifi o como sonido.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>3/5</b></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>4/5</b></div><div class="bar"><i style="width:80%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/bluetooth-waves-pin-96.png" alt="Pin que emite Bluetooth">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/bluetooth-waves-pin.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="bluetooth-waves-pin">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-pin-dot-classic" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-baseline">Referencia</span>
+        <span class="chip chip-family">Pin</span>
+        <h3>Pin clásico</h3>
+        <p class="tagline">El punto de mapa de toda la vida.</p>
+      </div>
+      <button class="close" data-close="pin-dot-classic" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/pin-dot-classic-512.png" alt="Pin clásico"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/pin-dot-classic-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/pin-dot-classic-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/pin-dot-classic-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Pin blanco con agujero circular y un punto coral en el centro. Es la referencia mínima contra la que comparar todo lo demás.</p>
+        <div class="note"><strong>Por qué funciona</strong><span>No hay nada que interpretar: es una ubicación. Funciona a cualquier tamaño.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>No dice coche, ni parking, ni AutoSpot. Es el icono de mil apps.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>1/5</b></div><div class="bar"><i style="width:20%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/pin-dot-classic-96.png" alt="Pin clásico">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/pin-dot-classic.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="pin-dot-classic">Cerrar</button>
+    </div>
+  </dialog>
+  <dialog id="d-car-top-only" class="detail">
+    <div class="detail-head">
+      <div>
+        <span class="chip chip-baseline">Referencia</span>
+        <span class="chip chip-family">Coche</span>
+        <h3>Solo coche</h3>
+        <p class="tagline">Sin pin. ¿Hace falta el mapa?</p>
+      </div>
+      <button class="close" data-close="car-top-only" aria-label="Cerrar">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="png/car-top-only-512.png" alt="Solo coche"></div>
+        <div class="masks">
+          <div><span class="mask-label">Círculo</span><div class="mask mask-circle"><img src="png/car-top-only-512.png" alt=""></div></div>
+          <div><span class="mask-label">Squircle</span><div class="mask mask-squircle"><img src="png/car-top-only-512.png" alt=""></div></div>
+          <div><span class="mask-label">Redondeado</span><div class="mask mask-rounded"><img src="png/car-top-only-512.png" alt=""></div></div>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p>Un coche visto desde arriba, sin ningún símbolo de ubicación. Es el control del experimento: ¿cuánto aporta el pin?</p>
+        <div class="note"><strong>Por qué funciona</strong><span>A 48 px es una silueta limpia y muy reconocible. Si el producto se llamara 'My Car', funcionaría.</span></div>
+        <div class="note risk"><strong>Riesgo</strong><span>Sin pin no hay ubicación. Podría ser una app de coches, de mantenimiento o de alquiler.</span></div>
+        <div class="score-row">
+          <div class="score"><div class="score-head"><span>Legibilidad 48</span><b>5/5</b></div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Originalidad</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+          <div class="score"><div class="score-head"><span>Encaje</span><b>2/5</b></div><div class="bar"><i style="width:40%"></i></div></div>
+        </div>
+        <div class="dock">
+          <span class="fake-app"></span><span class="fake-app"></span><span class="fake-app"></span>
+          <img src="png/car-top-only-96.png" alt="Solo coche">
+          <span class="fake-app"></span>
+        </div>
+        <p class="fine">Vista aproximada en una fila de launcher. El icono real se recorta con la máscara del dispositivo.</p>
+      </div>
+    </div>
+    <div class="detail-foot">
+      <a class="ghost" href="svg/car-top-only.svg" target="_blank" rel="noreferrer">Abrir SVG</a>
+      <button class="ghost" data-close="car-top-only">Cerrar</button>
+    </div>
+  </dialog>
+
+<script>
+  const grid = document.getElementById('grid');
+  const cards = [...grid.querySelectorAll('.card')];
+
+  document.querySelectorAll('[data-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === button));
+      const filter = button.dataset.filter;
+      cards.forEach((card) => {
+        card.style.display = filter === 'all' || card.dataset.family === filter ? '' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-mask]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-mask]').forEach((b) => b.classList.toggle('active', b === button));
+      document.body.classList.remove('mask-circle', 'mask-squircle', 'mask-rounded');
+      if (button.dataset.mask !== 'none') document.body.classList.add('mask-' + button.dataset.mask);
+    });
+  });
+
+  const safe = document.getElementById('safe-toggle');
+  safe.addEventListener('click', () => {
+    safe.classList.toggle('on');
+    document.body.classList.toggle('safe');
+  });
+
+  document.querySelectorAll('[data-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById('d-' + button.dataset.open);
+      if (dialog?.showModal) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll('[data-close]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('d-' + button.dataset.close)?.close();
+    });
+  });
+
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
+</body>
+</html>

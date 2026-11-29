@@ -1,0 +1,75 @@
+name: Website
+
+# autospot.dicren.com is static files served from the OVH VPS, and it carries the privacy
+# policy. Publishing it on every change to `web/` and on every version tag keeps the site (and
+# that policy) in step with the release it belongs to.
+
+on:
+  push:
+    # A tag is an app version: `git push origin v1.2` publishes the site of that version.
+    # Path filters are not evaluated for tag pushes, so this also runs for a release that
+    # only touches the app.
+    branches: [master]
+    tags: ['v*']
+    paths:
+      - 'web/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two deploys over the same directory would fight over `--delete`.
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      # The pages are generated but committed, so this should be a no-op. It runs to
+      # catch content that was edited without rebuilding; the next step then fails.
+      - name: Build the site
+        run: python3 web/tools/build_site.py
+
+      - name: Check that the generated pages are committed
+        run: |
+          if ! git diff --quiet -- web; then
+            git diff --stat -- web
+            echo "web/ is out of date; run python3 web/tools/build_site.py and commit."
+            exit 1
+          fi
+
+      - name: Install the deploy key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/autospot_deploy
+          chmod 600 ~/.ssh/autospot_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # On the VPS the key is locked with rrsync: write-only inside /srv/autospot,
+      # no shell, no reads and nothing outside that directory.
+      - name: Deploy over rsync
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST || 'prod.dicren.com' }}
+          VPS_USER: ${{ vars.VPS_USER || 'dicren' }}
+          VPS_PATH: ${{ vars.VPS_PATH || '/srv/autospot' }}
+        run: |
+          rsync -a --delete \
+            --exclude content --exclude tools --exclude README.md \
+            -e "ssh -i ~/.ssh/autospot_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            web/ "$VPS_USER@$VPS_HOST:$VPS_PATH/"
+
+      - name: Smoke test
+        run: |
+          curl -fsS --max-time 20 https://autospot.dicren.com/ > /dev/null
+          curl -fsS --max-time 20 https://autospot.dicren.com/privacidad/ > /dev/null

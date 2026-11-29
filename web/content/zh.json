@@ -1,0 +1,278 @@
+{
+  "lang": "zh",
+  "meta": {
+    "title": "AutoSpot — 自动保存停车位置",
+    "description": "AutoSpot 会在车辆蓝牙断开的那一刻保存你停车的位置。地图、历史、日历和统计，无需账号、无广告、无数据分析。即将登陆 Google Play。",
+    "ogTitle": "AutoSpot — 车位会自动保存",
+    "ogDescription": "车辆蓝牙断开时保存你停车的位置。无需账号、无广告、没有自己的服务器。",
+    "ogImageAlt": "石墨色背景上的 AutoSpot 标志"
+  },
+  "ui": {
+    "skip": "跳到内容",
+    "brandAria": "AutoSpot，首页",
+    "navAria": "主导航",
+    "langAria": "语言",
+    "nav": {
+      "how": "如何使用",
+      "features": "功能",
+      "screens": "截图",
+      "privacy": "隐私",
+      "faq": "常见问题",
+      "faqLong": "常见问题"
+    },
+    "soonShort": "即将推出",
+    "soonFull": "即将登陆 Google Play",
+    "github": "GitHub",
+    "support": "支持与问题",
+    "back": "首页"
+  },
+  "hero": {
+    "eyebrow": "面向 Android 的自动停车记录",
+    "title": "停车，然后忘掉它。",
+    "accent": "车位会自动保存。",
+    "lead": "AutoSpot 会在车辆蓝牙断开时察觉，并保存准确位置和街道名称。没有按钮，没有账号，也没有服务器：应用里没有任何需要注册的东西。",
+    "secondary": "了解如何使用",
+    "note": "Android 12 或更高版本 · 无需账号和注册 · 开源",
+    "alt": "AutoSpot 地图界面，显示保存在马德里 Calle Mayor 的车位"
+  },
+  "trust": [
+    "无需账号",
+    "无广告",
+    "无分析",
+    "开源"
+  ],
+  "how": {
+    "eyebrow": "如何使用",
+    "title": "三步之后，再也不用找它",
+    "intro": "信号就是车辆蓝牙断开。不用记得打开应用，也不用点任何东西。",
+    "steps": [
+      {
+        "title": "配对车辆",
+        "text": "只需在应用里做一次：选择车辆的蓝牙，起个名字，就完成了。"
+      },
+      {
+        "title": "停车，熄火",
+        "text": "手机与车辆断开连接。那一刻就是 AutoSpot 等待的信号。"
+      },
+      {
+        "title": "车位已保存",
+        "text": "应用获取位置，补上街道，并连同停车时长一起留在地图上。"
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "功能",
+    "title": "停车后你需要的一切",
+    "intro": "没有多余的东西：不用注册，没有云端，没有订阅。",
+    "items": [
+      {
+        "icon": "bluetooth",
+        "title": "自动保存",
+        "text": "蓝牙断开就是信号。你停车，剩下的交给应用。"
+      },
+      {
+        "icon": "pin",
+        "title": "带街道名称",
+        "text": "显示“Calle Mayor 28, Madrid”，而不是两个数字。每个车位都会自己命名。"
+      },
+      {
+        "icon": "calendar",
+        "title": "历史与日历",
+        "text": "所有车位按天排列，用日历跳到任何日期。"
+      },
+      {
+        "icon": "map",
+        "title": "所有车位一图看尽",
+        "text": "一张地图显示所有车位，一辆车或所有车的都行。"
+      },
+      {
+        "icon": "chart",
+        "title": "统计",
+        "text": "保存的车位、连续记录、最常停车的小时和星期，以及你常回去的地方。"
+      },
+      {
+        "icon": "car",
+        "title": "多辆车",
+        "text": "每辆车有自己的蓝牙和历史，一键切换。"
+      },
+      {
+        "icon": "route",
+        "title": "返程路线",
+        "text": "一键打开 Google 地图，显示回到车辆的路线。"
+      },
+      {
+        "icon": "share",
+        "title": "分享与快捷方式",
+        "text": "把车位发给来取车的人，或者在主屏幕放一个快捷方式。"
+      },
+      {
+        "icon": "globe",
+        "title": "你的语言",
+        "text": "英语（美国和英国）、西班牙语（西班牙和拉丁美洲）、德语、法语、意大利语、日语、韩语、俄语和中文。"
+      }
+    ],
+    "stats": [
+      {
+        "value": "12",
+        "label": "语言和变体"
+      },
+      {
+        "value": "0",
+        "label": "要创建的账号"
+      },
+      {
+        "value": "0",
+        "label": "广告"
+      },
+      {
+        "value": "0",
+        "label": "跟踪器"
+      }
+    ]
+  },
+  "shots": {
+    "eyebrow": "截图",
+    "title": "AutoSpot 长这样",
+    "intro": "应用的真实截图，使用马德里的示例历史。",
+    "items": [
+      {
+        "file": "01-map",
+        "title": "地图上的车位",
+        "caption": "连同街道和停车时长。",
+        "alt": "显示已保存车位及其地址（Calle Mayor 28, Madrid）的地图"
+      },
+      {
+        "file": "02-history",
+        "title": "完整历史",
+        "caption": "每个车位都带地址和时间。",
+        "alt": "按日期排列已保存车位的历史面板"
+      },
+      {
+        "file": "03-calendar",
+        "title": "日历",
+        "caption": "一键回到两周前的那一天。",
+        "alt": "标记了停车日期的日历"
+      },
+      {
+        "file": "04-stats",
+        "title": "统计",
+        "caption": "连续记录、高峰时段和常去的地方。",
+        "alt": "按小时、星期和常去地点绘制图表的统计页面"
+      },
+      {
+        "file": "05-vehicles",
+        "title": "多辆车",
+        "caption": "每辆车都有自己的蓝牙和历史。",
+        "alt": "显示两辆车及各自蓝牙设备的车辆列表"
+      },
+      {
+        "file": "06-onboarding",
+        "title": "一分钟就能开始",
+        "caption": "选好车辆，去停车。",
+        "alt": "AutoSpot 欢迎界面"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "隐私",
+    "title": "你的数据留在手机里",
+    "intro": "AutoSpot 没有服务器。没有要创建的账号，没有分析，也没有广告。车辆、车位和地址保存在应用的私有存储中；如果开启 Android 备份，它们会由系统加密后进入你自己的 Google 账号。",
+    "bullets": [
+      "应用为每个车位发出的唯一请求就是它的坐标，用来向设备的地理编码器索取街道名称。",
+      "地图由 Google 提供，和任何地图应用一样。",
+      "如果出问题，应用会把报告留在手机上，下次再提供给你。不会自动发送任何东西。"
+    ],
+    "cta": "阅读隐私政策",
+    "cardTitle": "一览",
+    "rows": [
+      {
+        "label": "账号",
+        "value": "无",
+        "ok": true
+      },
+      {
+        "label": "广告",
+        "value": "无",
+        "ok": true
+      },
+      {
+        "label": "分析",
+        "value": "无",
+        "ok": true
+      },
+      {
+        "label": "自有服务器",
+        "value": "无",
+        "ok": true
+      },
+      {
+        "label": "数据保存位置",
+        "value": "你的手机",
+        "ok": false
+      },
+      {
+        "label": "谁可以看到",
+        "value": "只有你",
+        "ok": false
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "大家常问的问题",
+    "items": [
+      {
+        "q": "离线能用吗？",
+        "a": "<p>保存车位可以：位置来自 GPS，不需要网络就能写入手机。街道名称由系统地理编码器提供，它需要联网；没有网络时车位仍会连同坐标保存，地址之后再补上。</p>"
+      },
+      {
+        "q": "会耗电吗？",
+        "a": "<p>它不会在后台一直开着 GPS：只是等待车辆蓝牙断开，在那一刻请求一次位置。应用打开时，地图上的蓝点会像任何地图一样更新。</p>"
+      },
+      {
+        "q": "需要哪些权限，为什么？",
+        "a": "<ul><li><strong>精确位置：</strong>记录车位并显示蓝点。</li><li><strong>位置“始终允许”：</strong>应用关闭时也能保存车位。</li><li><strong>附近的设备（蓝牙）：</strong>读取已配对的车辆并发现断开。</li><li><strong>通知：</strong>告诉你车位已保存或出了问题。拒绝后应用仍会安静运行。</li></ul><p>应用不会请求麦克风、相机、联系人或文件，也不会读取广告 ID。</p>"
+      },
+      {
+        "q": "我的数据会被上传吗？",
+        "a": "<p>不会。没有账号也没有服务器：车辆、车位、地址和统计都留在应用的私有存储中。如果开启了 Android 备份，它们会被系统加密后复制到你自己的 Google 账号；我们无法访问那份副本。</p><p>离开手机的只有每个车位的坐标（用来获取街道名称）和 Google 提供的地图。</p>"
+      },
+      {
+        "q": "需要 Google Play 服务吗？",
+        "a": "<p>需要。地图和街道名称来自 Google Play 服务；在没有它的手机上，应用无法绘制地图，也无法解析地址。</p>"
+      },
+      {
+        "q": "支持哪些手机？",
+        "a": "<p>Android 12 或更高版本，带蓝牙。它面向日常手机，在平板上也很好用。</p>"
+      },
+      {
+        "q": "是开源的吗？",
+        "a": "<p>是的，采用 MIT 许可证。代码在 <a href=\"https://github.com/dicren/autoSpot\">github.com/dicren/autoSpot</a>，你可以准确查看它如何处理你的数据。</p>"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "即将推出",
+    "title": "再也不用绕着停车场找车位",
+    "text": "AutoSpot 即将登陆 Google Play。在此之前，代码和消息都在 GitHub。",
+    "github": "在 GitHub 查看代码",
+    "note": "Android 12 或更高版本 · 无需账号 · 无广告"
+  },
+  "footer": {
+    "tagline": "车辆蓝牙断开时自动保存你的停车位置。",
+    "appTitle": "应用",
+    "moreTitle": "更多",
+    "copyright": "© 2026 Dicren · AutoSpot 是 MIT 许可证下的自由软件。",
+    "cookies": "本站不使用 Cookie、分析或第三方资源。"
+  },
+  "policy": {
+    "title": "AutoSpot 隐私政策",
+    "description": "AutoSpot 在手机上保存什么、什么会离开手机以及为什么。没有账号、没有服务器、没有分析、没有广告。",
+    "updatedLabel": "最后更新：",
+    "updated": "2026年11月28日",
+    "appliesLabel": "适用于：",
+    "applies": "AutoSpot for Android（<code>com.dicren.autospot</code>），所有版本。",
+    "note": "这是中文译本。作为基准的英文原文在代码仓库中：<a href=\"https://github.com/dicren/autoSpot/blob/main/PRIVACY_POLICY.md\">PRIVACY_POLICY.md</a>。如果发现差异，请告诉我们，我们会修正。",
+    "tocTitle": "目录"
+  }
+}

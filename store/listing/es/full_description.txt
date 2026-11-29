@@ -1,0 +1,33 @@
+No vuelvas a dar vueltas a la manzana.
+
+AutoSpot guarda dónde has aparcado en el momento en que se desconecta el Bluetooth del coche. Te alejas y la plaza ya está en el mapa, con el nombre de la calle.
+
+CÓMO FUNCIONA
+1. Empareja tu coche una vez, dentro de la app.
+2. Conduce, aparca, apaga el motor.
+3. Cuando cae la conexión Bluetooth, AutoSpot guarda la plaza exacta.
+
+QUÉ TE LLEVAS
+• La plaza en el mapa, con su calle y el tiempo que hace que aparcaste
+• Un toque abre Google Maps con la ruta de vuelta al coche
+• El historial de todas las plazas, con calendario para saltar al día de hace dos semanas
+• Todas las plazas en un solo mapa, de un coche o de todos
+• Estadísticas: plazas guardadas, mejor racha, las horas y los días en que más aparcas y los sitios a los que vuelves
+• Varios coches, cada uno con su dispositivo Bluetooth
+• Comparte una plaza con quien vaya a recoger el coche
+• Un acceso directo en la pantalla de inicio que lleva a «ir a mi coche»
+• Calles y localidades rellenadas solas, en tu idioma
+
+TUS DATOS SON TUYOS
+Sin cuenta, sin registro, sin anuncios y sin analítica. Tus coches, tus plazas y sus direcciones viven en tu teléfono. Si activas la copia de seguridad de Android, se copian a tu propia cuenta de Google, cifradas por el sistema; nosotros no las vemos nunca.
+AutoSpot no tiene servidor. De una plaza, la app solo envía su coordenada, al servicio de geocodificación de tu dispositivo para que devuelva el nombre de la calle. El mapa lo sirve Google, como en cualquier app con mapas.
+
+PERMISOS Y PARA QUÉ
+• Ubicación: para registrar la plaza. «Permitir todo el tiempo» es lo que deja a AutoSpot guardar con la app cerrada.
+• Dispositivos cercanos (Bluetooth): para detectar el momento en que te desconectas del coche.
+• Notificaciones: para avisarte de que una plaza se ha guardado, o de que el guardado falló.
+
+IDIOMAS
+Inglés (EE. UU. y R. U.), español (España y Latinoamérica), alemán, francés, italiano, japonés, coreano, ruso y chino.
+
+AutoSpot es código abierto: sin rastreadores, sin SDK de publicidad y sin nada que registrar.

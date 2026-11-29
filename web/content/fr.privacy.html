@@ -1,0 +1,402 @@
+<section id="summary">
+  <div class="policy__intro">
+    <p>
+      AutoSpot enregistre où vous vous êtes garé. Il n'a ni comptes, ni serveur, ni analyse :
+      vos véhicules, votre historique de places et les noms de rues vivent dans le stockage
+      privé de l'application, sur votre téléphone, et rien ne nous est envoyé. Il n'y a
+      aucune entreprise qui reçoive vos données, parce qu'il n'y a aucune entreprise de
+      l'autre côté.
+    </p>
+  </div>
+</section>
+
+<section id="stored">
+  <h2>Ce que l'application stocke sur votre appareil</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Stocké</th>
+          <th scope="col">Pourquoi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Stocké">Véhicules : le nom que vous leur donnez, et l'adresse et le nom Bluetooth de l'appareil associé</td>
+          <td data-label="Pourquoi">Pour repérer le moment où vous quittez la voiture</td>
+        </tr>
+        <tr>
+          <td data-label="Stocké">Places : coordonnées, date et heure</td>
+          <td data-label="Pourquoi">C'est l'historique des stationnements</td>
+        </tr>
+        <tr>
+          <td data-label="Stocké">La rue et la ville d'une place</td>
+          <td data-label="Pourquoi">Pour afficher « 12 rue Mayor, Madrid » au lieu de chiffres</td>
+        </tr>
+        <tr>
+          <td data-label="Stocké">Compteurs : places par jour et par heure</td>
+          <td data-label="Pourquoi">La page de statistiques, qui garde les totaux même après la suppression d'une place</td>
+        </tr>
+        <tr>
+          <td data-label="Stocké">Vos réglages : présentation terminée et si l'explication « autoriser tout le temps » a été affichée</td>
+          <td data-label="Pourquoi">Pour ne pas vous redemander la même chose</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Tout se trouve dans le stockage privé de l'application, que les autres applications ne
+    peuvent pas lire. Cela n'entre dans la sauvegarde Android décrite plus bas que si vous
+    avez activé les sauvegardes.
+  </p>
+</section>
+
+<section id="leaves">
+  <h2>Ce qui quitte votre appareil</h2>
+
+  <p>Voici la liste complète. Rien d'autre n'est transmis.</p>
+
+  <ol>
+    <li>
+      <strong>La coordonnée d'une place, pour la nommer.</strong> Pour afficher une rue au
+      lieu de coordonnées brutes, l'application envoie cette unique paire de coordonnées au
+      service de géocodage de votre appareil, qui est Google Play Services sur la plupart
+      des téléphones Android. Cela se produit une fois par place, en arrière-plan et après
+      que la place a déjà été enregistrée ; en cas d'échec (pas de connexion, géocodeur
+      indisponible), la place garde ses coordonnées et la requête est réessayée plus tard.
+      Aucun identifiant, aucun historique et aucune autre place ne sont envoyés.
+    </li>
+    <li>
+      <strong>Les tuiles de la carte, par Google.</strong> La carte est dessinée avec le SDK
+      Google Maps. Comme pour toute carte, son chargement indique à Google la zone affichée
+      et votre adresse IP. Vos places enregistrées ne sont pas envoyées : le marqueur est
+      dessiné sur l'appareil.
+    </li>
+    <li>
+      <strong>La destination, quand vous naviguez.</strong> Un appui sur « aller à ma
+      voiture » transmet les coordonnées à Google Maps via un intent du système. À partir de
+      là, la politique de confidentialité de Google Maps s'applique.
+    </li>
+    <li>
+      <strong>Une place, quand vous la partagez.</strong> Le bouton de partage ouvre la
+      feuille de partage d'Android avec un lien de carte que vous pouvez envoyer. Vous
+      choisissez l'application et le destinataire ; AutoSpot n'envoie rien de lui-même.
+    </li>
+    <li>
+      <strong>Un rapport de diagnostic, uniquement si vous l'envoyez.</strong> Expliqué dans
+      <a href="#reports">Rapports d'erreurs et de plantages</a>.
+    </li>
+  </ol>
+
+  <p>
+    Il n'y a aucun autre trafic réseau : ni connexion, ni synchronisation, ni télémétrie, ni
+    publicité.
+  </p>
+</section>
+
+<section id="usage">
+  <h2>Comment l'application utilise ce qu'elle stocke</h2>
+
+  <ol>
+    <li>Pour enregistrer la place quand le Bluetooth de la voiture se déconnecte, ou quand vous le demandez.</li>
+    <li>Pour afficher la place sur la carte, avec sa rue et le temps depuis lequel vous êtes garé.</li>
+    <li>Pour ouvrir l'itinéraire de retour à la voiture.</li>
+    <li>Pour construire l'historique, le calendrier et les statistiques.</li>
+    <li>Pour trouver votre propre position avec le bouton « où suis-je », qui n'est pas enregistrée.</li>
+  </ol>
+</section>
+
+<section id="permissions">
+  <h2>Autorisations, et à quoi sert chacune</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Autorisation</th>
+          <th scope="col">À quoi elle sert</th>
+          <th scope="col">Ce qui se passe si vous la refusez</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Autorisation">Localisation précise (<code>ACCESS_FINE_LOCATION</code>)</td>
+          <td data-label="À quoi elle sert">Enregistrer la place et afficher le point bleu</td>
+          <td data-label="Ce qui se passe si vous la refusez">Aucune place ne peut être enregistrée</td>
+        </tr>
+        <tr>
+          <td data-label="Autorisation">Localisation en arrière-plan (<code>ACCESS_BACKGROUND_LOCATION</code>, « Autoriser tout le temps »)</td>
+          <td data-label="À quoi elle sert">Enregistrer la place à la déconnexion du Bluetooth, application fermée</td>
+          <td data-label="Ce qui se passe si vous la refusez">L'enregistrement automatique s'arrête ; le bouton manuel fonctionne encore application ouverte</td>
+        </tr>
+        <tr>
+          <td data-label="Autorisation">Appareils à proximité (<code>BLUETOOTH_CONNECT</code>)</td>
+          <td data-label="À quoi elle sert">Lire la voiture associée et repérer la déconnexion</td>
+          <td data-label="Ce qui se passe si vous la refusez">L'enregistrement automatique ne peut pas être configuré</td>
+        </tr>
+        <tr>
+          <td data-label="Autorisation">Notifications (<code>POST_NOTIFICATIONS</code>)</td>
+          <td data-label="À quoi elle sert">Vous dire qu'une place a été enregistrée ou que l'enregistrement a échoué</td>
+          <td data-label="Ce qui se passe si vous la refusez">L'application fonctionne ; l'avis est silencieux</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    L'application ne demande jamais le microphone, l'appareil photo, les contacts, les
+    fichiers ni l'identifiant publicitaire, et ne les lit pas.
+  </p>
+</section>
+
+<section id="backup">
+  <h2>Sauvegarde Android et changement de téléphone</h2>
+
+  <p>
+    Si vous activez la sauvegarde Android, Android copie la base de données de l'application
+    (véhicules, places, adresses et compteurs) et ses réglages dans
+    <strong>votre propre compte Google</strong>, chiffrés par la plateforme. AutoSpot ne
+    reçoit rien et n'a aucun accès à cette copie. Il en va de même pour un transfert direct
+    de téléphone à téléphone. Vous pouvez désactiver ou supprimer la sauvegarde dans les
+    réglages de votre compte Google.
+  </p>
+
+  <p>
+    Les rapports de diagnostic sont volontairement <strong>exclus</strong> de la sauvegarde :
+    un rapport décrit une seule installation.
+  </p>
+</section>
+
+<section id="reports">
+  <h2>Rapports d'erreurs et de plantages</h2>
+
+  <p>
+    AutoSpot peut produire un rapport de diagnostic quand quelque chose échoue, afin de
+    corriger les erreurs. <strong>Les rapports ne sont jamais envoyés automatiquement et il
+    n'y a aucun service d'analyse ou de rapport de plantages derrière.</strong>
+  </p>
+
+  <ul>
+    <li>
+      <strong>Ce qui est stocké :</strong> quand l'application plante, ou attrape une erreur
+      dont elle ne peut pas se remettre, elle écrit un rapport dans son stockage privé et le
+      garde jusqu'à ce que vous décidiez quoi en faire.
+    </li>
+    <li>
+      <strong>Quand on vous le demande :</strong> la fois suivante où vous ouvrez
+      l'application, elle vous montre le rapport et vous demande si vous voulez l'envoyer.
+    </li>
+    <li>
+      <strong>Ce qu'il contient :</strong> le type d'erreur, le message et la trace, les
+      versions de l'application et d'Android, le fabricant et le modèle de l'appareil, la
+      langue du système et les dernières actions de l'application (par exemple « Bluetooth
+      de la voiture déconnecté », « enregistrement lancé »).
+    </li>
+    <li>
+      <strong>Ce qu'il ne contient jamais :</strong> votre position, vos véhicules, vos
+      adresses Bluetooth, votre historique de places ou des noms de rues, et aucun
+      identifiant de vous ou de votre appareil. Avant de vous le montrer, l'application
+      retire aussi du texte de l'erreur tout ce qui ressemble à une coordonnée, une adresse
+      Bluetooth ou une adresse e-mail.
+    </li>
+    <li>
+      <strong>Comment il sort :</strong> uniquement par votre propre application de
+      messagerie, comme un message que vous pouvez lire avant de l'envoyer, et seulement si
+      vous touchez « Envoyer le rapport ». Vous pouvez aussi le copier ou le jeter ;
+      envoyer, copier et jeter suppriment le fichier.
+    </li>
+    <li>
+      <strong>Aucun envoi automatique :</strong> l'application ne se connecte à aucun
+      serveur de notre part pour le livrer et n'intègre aucun SDK tiers de plantages ou
+      d'analyse.
+    </li>
+  </ul>
+
+  <p>
+    Par ailleurs, Google Play collecte lui-même des informations sur les plantages et les
+    ANR (applications qui ne répondent pas) des appareils qui ont accepté d'envoyer à Google
+    des données d'utilisation et de diagnostic. Ces données sont traitées par Google selon
+    sa <a href="https://policies.google.com/privacy">politique de confidentialité</a> ; elles
+    sont agrégées dans la Play Console et AutoSpot ne reçoit aucune donnée personnelle.
+  </p>
+</section>
+
+<section id="third-parties">
+  <h2>Services de tiers</h2>
+
+  <h3>Google Maps (carte et navigation)</h3>
+  <ul>
+    <li>La carte, le marqueur et l'action de navigation utilisent le SDK Google Maps et l'application Google Maps.</li>
+    <li>Afficher la carte indique à Google la zone à l'écran et votre adresse IP ; toucher naviguer lui envoie la destination. Votre historique de places n'est jamais envoyé.</li>
+    <li>Soumis à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>.</li>
+  </ul>
+
+  <h3>Géocodage de la plateforme (recherche d'adresses)</h3>
+  <ul>
+    <li>L'adresse d'une place vient du service de géocodage de votre appareil, Google Play Services sur la plupart des téléphones Android.</li>
+    <li>Chaque requête n'envoie que la latitude et la longitude de la place concernée, une fois par place ; l'adresse renvoyée reste dans votre base de données locale.</li>
+    <li>Soumis à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>. AutoSpot ne reçoit que l'adresse.</li>
+  </ul>
+
+  <h3>Localisation de Google Play Services</h3>
+  <ul>
+    <li>La position vient de <code>FusedLocationProviderClient</code>, qui fait partie de Google Play Services.</li>
+    <li>Soumis à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>.</li>
+  </ul>
+
+  <p>
+    Aucun autre SDK tiers n'est inclus : ni régie publicitaire, ni analyse, ni bibliothèque
+    d'attribution.
+  </p>
+</section>
+
+<section id="sharing">
+  <h2>Partage des données</h2>
+
+  <p>Nous ne faisons <strong>aucune</strong> de ces choses :</p>
+
+  <ul>
+    <li>vendre ou louer vos données ;</li>
+    <li>les partager avec des annonceurs ou des courtiers en données ;</li>
+    <li>les transmettre à un serveur de notre part, car il n'en existe aucun ;</li>
+    <li>les utiliser pour de l'analyse, du profilage ou du suivi ;</li>
+    <li>envoyer des rapports d'erreurs sans vous demander.</li>
+  </ul>
+
+  <p>
+    Comme nous ne recevons jamais vos données, il n'y a rien à exporter, corriger ou
+    supprimer en votre nom. Tout est dans l'application, et l'application vous donne les
+    contrôles ci-dessous.
+  </p>
+</section>
+
+<section id="choices">
+  <h2>Vos choix</h2>
+
+  <h3>Voir et supprimer</h3>
+  <ul>
+    <li>Voir toutes les places enregistrées dans l'historique et sur la carte.</li>
+    <li>Supprimer une place depuis l'historique.</li>
+    <li>Vider tout l'historique d'un véhicule (« Tout supprimer »). Les compteurs historiques sont conservés exprès ; supprimer le véhicule les supprime aussi.</li>
+    <li>Supprimer un véhicule, ce qui supprime aussi ses places, ses compteurs et ses réglages Bluetooth.</li>
+    <li>Désinstaller l'application pour tout retirer, réglages compris.</li>
+  </ul>
+
+  <h3>Autorisations</h3>
+  <p>
+    Chaque autorisation peut être révoquée à tout moment dans Paramètres Android →
+    Applications → AutoSpot → Autorisations. Révoquer la localisation ou le Bluetooth limite
+    l'application comme décrit dans le tableau ci-dessus ; l'application vous dit ce qui
+    manque au lieu d'échouer en silence.
+  </p>
+
+  <h3>Notifications</h3>
+  <p>
+    La notification permanente de « surveillance » et les avis d'enregistrement ou d'échec
+    peuvent être désactivés dans les paramètres Android sans affecter l'enregistrement
+    lui-même.
+  </p>
+</section>
+
+<section id="play-data-safety">
+  <h2>Déclaration de sécurité des données du Play Store</h2>
+
+  <p>
+    Pour le formulaire « Sécurité des données » de Google Play, cette application déclare
+    <strong>aucune donnée collectée et aucune donnée partagée</strong>, car rien n'atteint un
+    serveur exploité par le développeur et rien n'est vendu ni partagé avec des tiers. Les
+    deux requêtes que l'application fait à des services Google (les tuiles de la carte et la
+    recherche d'adresse d'une place) sont faites par Google Play Services sur l'appareil et
+    sont décrites ci-dessus. L'application n'a pas de système de comptes : il n'y a donc
+    aucun processus de suppression de compte à fournir.
+  </p>
+</section>
+
+<section id="children">
+  <h2>Confidentialité des enfants</h2>
+
+  <p>
+    AutoSpot est un outil de conduite et ne s'adresse pas aux enfants. Nous ne collectons pas
+    sciemment d'informations auprès d'enfants : il n'y a ni compte, ni profil, ni serveur
+    pour collecter quoi que ce soit.
+  </p>
+</section>
+
+<section id="changes">
+  <h2>Modifications de cette politique</h2>
+
+  <p>
+    Si une future version change ce que l'application fait des données — par exemple en
+    ajoutant un service de synchronisation —, ce document sera mis à jour avant la sortie de
+    cette version et la date de « Dernière mise à jour » ci-dessus changera.
+  </p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+
+  <p>Pour toute question sur cette politique ou sur le traitement des données :</p>
+  <p><strong>E-mail :</strong> <a href="mailto:me@dicren.com">me@dicren.com</a></p>
+</section>
+
+<section id="data-summary">
+  <h2>Résumé des données</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Donnée</th>
+          <th scope="col">Collectée par nous</th>
+          <th scope="col">Où elle est stockée</th>
+          <th scope="col">Partagée</th>
+          <th scope="col">Finalité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Donnée">Localisation précise</td>
+          <td data-label="Collectée par nous">Non</td>
+          <td data-label="Où elle est stockée">Sur votre appareil ; dans votre propre sauvegarde Android si elle est activée</td>
+          <td data-label="Partagée">Seulement la coordonnée de la place concernée, au géocodeur de la plateforme ; la destination, à Google Maps ; une place, si vous la partagez</td>
+          <td data-label="Finalité">Enregistrer la place et nommer sa rue</td>
+        </tr>
+        <tr>
+          <td data-label="Donnée">Nom et adresse Bluetooth de l'appareil</td>
+          <td data-label="Collectée par nous">Non</td>
+          <td data-label="Où elle est stockée">Sur votre appareil ; dans votre propre sauvegarde Android si elle est activée</td>
+          <td data-label="Partagée">Non</td>
+          <td data-label="Finalité">Détecter la déconnexion de la voiture</td>
+        </tr>
+        <tr>
+          <td data-label="Donnée">Noms de rues</td>
+          <td data-label="Collectée par nous">Non</td>
+          <td data-label="Où elle est stockée">Sur votre appareil ; dans votre propre sauvegarde Android si elle est activée</td>
+          <td data-label="Partagée">Non</td>
+          <td data-label="Finalité">Afficher une adresse au lieu de coordonnées</td>
+        </tr>
+        <tr>
+          <td data-label="Donnée">Rapports d'erreurs</td>
+          <td data-label="Collectée par nous">Non</td>
+          <td data-label="Où elle est stockée">Sur votre appareil jusqu'à ce que vous l'envoyiez ou le jetiez ; jamais dans la sauvegarde</td>
+          <td data-label="Partagée">Uniquement par e-mail, si vous choisissez de l'envoyer</td>
+          <td data-label="Finalité">Corriger les erreurs</td>
+        </tr>
+        <tr>
+          <td data-label="Donnée">Identifiant publicitaire, analyse, contacts, fichiers</td>
+          <td data-label="Collectée par nous">Non</td>
+          <td data-label="Où elle est stockée">—</td>
+          <td data-label="Partagée">—</td>
+          <td data-label="Finalité">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>AutoSpot respecte votre vie privée. Vos données restent sur votre appareil et
+    dans la sauvegarde de votre propre compte, jamais sur un serveur de notre part.</strong>
+  </p>
+</section>

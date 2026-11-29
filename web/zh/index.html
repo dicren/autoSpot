@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AutoSpot — 自动保存停车位置</title>
+    <meta name="description" content="AutoSpot 会在车辆蓝牙断开的那一刻保存你停车的位置。地图、历史、日历和统计，无需账号、无广告、无数据分析。即将登陆 Google Play。">
+    <link rel="canonical" href="https://autospot.dicren.com/zh/">
+    <link rel="alternate" hreflang="es" href="https://autospot.dicren.com/">
+    <link rel="alternate" hreflang="en" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-US" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-GB" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="es-419" href="https://autospot.dicren.com/es-419/">
+    <link rel="alternate" hreflang="de" href="https://autospot.dicren.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://autospot.dicren.com/fr/">
+    <link rel="alternate" hreflang="it" href="https://autospot.dicren.com/it/">
+    <link rel="alternate" hreflang="ja" href="https://autospot.dicren.com/ja/">
+    <link rel="alternate" hreflang="ko" href="https://autospot.dicren.com/ko/">
+    <link rel="alternate" hreflang="ru" href="https://autospot.dicren.com/ru/">
+    <link rel="alternate" hreflang="zh" href="https://autospot.dicren.com/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://autospot.dicren.com/en/">
+
+    <meta name="theme-color" content="#0E1116">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoSpot">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://autospot.dicren.com/zh/">
+    <meta property="og:title" content="AutoSpot — 车位会自动保存">
+    <meta property="og:description" content="车辆蓝牙断开时保存你停车的位置。无需账号、无广告、没有自己的服务器。">
+    <meta property="og:image" content="https://autospot.dicren.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="石墨色背景上的 AutoSpot 标志">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">跳到内容</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/zh/" aria-label="AutoSpot，首页">
+          <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+          <span class="wordmark">Auto<span class="accent">Spot</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/zh/#how-it-works">如何使用</a>
+          <a href="/zh/#features">功能</a>
+          <a href="/zh/#screenshots">截图</a>
+          <a href="/zh/#privacy">隐私</a>
+          <a href="/zh/#faq">常见问题</a>
+        </nav>
+
+        <div class="header-actions">
+          <details class="lang">
+            <summary aria-label="语言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ZH</span></summary>
+            <ul>
+              <li><a href="/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/es-419/" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li>
+              <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a href="/zh/" hreflang="zh" lang="zh" aria-current="page">中文</a></li>
+            </ul>
+          </details>
+          <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+          <a class="soon soon--sm" href="/zh/#download"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16-9.5z"/></svg>即将推出</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">面向 Android 的自动停车记录</p>
+            <h1>
+              停车，然后忘掉它。
+              <span class="accent">车位会自动保存。</span>
+            </h1>
+            <p class="lead hero__lead">AutoSpot 会在车辆蓝牙断开时察觉，并保存准确位置和街道名称。没有按钮，没有账号，也没有服务器：应用里没有任何需要注册的东西。</p>
+
+            <div class="hero__actions">
+              <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+              <p class="soon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l16-9.5z"/>
+                </svg>
+                即将登陆 Google Play
+              </p>
+              <a class="btn btn--ghost" href="/zh/#how-it-works">了解如何使用</a>
+            </div>
+
+            <p class="hero__note">Android 12 或更高版本 · 无需账号和注册 · 开源</p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="phone">
+              <img
+                src="/assets/img/screens/01-map.webp"
+                width="540" height="1170"
+                alt="AutoSpot 地图界面，显示保存在马德里 Calle Mayor 的车位"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="container">
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 无需账号</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 无广告</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 无分析</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 开源</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">如何使用</p>
+            <h2>三步之后，再也不用找它</h2>
+            <p>信号就是车辆蓝牙断开。不用记得打开应用，也不用点任何东西。</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">01</span>
+              <h3>配对车辆</h3>
+              <p>只需在应用里做一次：选择车辆的蓝牙，起个名字，就完成了。</p>
+            </li>
+            <li class="step">
+              <span class="step__num">02</span>
+              <h3>停车，熄火</h3>
+              <p>手机与车辆断开连接。那一刻就是 AutoSpot 等待的信号。</p>
+            </li>
+            <li class="step">
+              <span class="step__num">03</span>
+              <h3>车位已保存</h3>
+              <p>应用获取位置，补上街道，并连同停车时长一起留在地图上。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">功能</p>
+            <h2>停车后你需要的一切</h2>
+            <p>没有多余的东西：不用注册，没有云端，没有订阅。</p>
+          </div>
+
+          <ul class="features">
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11-5.5 5.5v-22l5.5 5.5-11 11"/></svg>
+              </span>
+              <h3>自动保存</h3>
+              <p>蓝牙断开就是信号。你停车，剩下的交给应用。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <h3>带街道名称</h3>
+              <p>显示“Calle Mayor 28, Madrid”，而不是两个数字。每个车位都会自己命名。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h3>历史与日历</h3>
+              <p>所有车位按天排列，用日历跳到任何日期。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></svg>
+              </span>
+              <h3>所有车位一图看尽</h3>
+              <p>一张地图显示所有车位，一辆车或所有车的都行。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+              </span>
+              <h3>统计</h3>
+              <p>保存的车位、连续记录、最常停车的小时和星期，以及你常回去的地方。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </span>
+              <h3>多辆车</h3>
+              <p>每辆车有自己的蓝牙和历史，一键切换。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>
+              </span>
+              <h3>返程路线</h3>
+              <p>一键打开 Google 地图，显示回到车辆的路线。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49"/></svg>
+              </span>
+              <h3>分享与快捷方式</h3>
+              <p>把车位发给来取车的人，或者在主屏幕放一个快捷方式。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <h3>你的语言</h3>
+              <p>英语（美国和英国）、西班牙语（西班牙和拉丁美洲）、德语、法语、意大利语、日语、韩语、俄语和中文。</p>
+            </li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat">
+              <p class="stat__value">12</p>
+              <p class="stat__label">语言和变体</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">要创建的账号</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">广告</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">跟踪器</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">截图</p>
+            <h2>AutoSpot 长这样</h2>
+            <p>应用的真实截图，使用马德里的示例历史。</p>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/01-map.webp" width="540" height="1170" loading="lazy"
+                     alt="显示已保存车位及其地址（Calle Mayor 28, Madrid）的地图">
+              </div>
+              <figcaption>
+                <strong>地图上的车位</strong>
+                连同街道和停车时长。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/02-history.webp" width="540" height="1170" loading="lazy"
+                     alt="按日期排列已保存车位的历史面板">
+              </div>
+              <figcaption>
+                <strong>完整历史</strong>
+                每个车位都带地址和时间。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/03-calendar.webp" width="540" height="1170" loading="lazy"
+                     alt="标记了停车日期的日历">
+              </div>
+              <figcaption>
+                <strong>日历</strong>
+                一键回到两周前的那一天。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/04-stats.webp" width="540" height="1170" loading="lazy"
+                     alt="按小时、星期和常去地点绘制图表的统计页面">
+              </div>
+              <figcaption>
+                <strong>统计</strong>
+                连续记录、高峰时段和常去的地方。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/05-vehicles.webp" width="540" height="1170" loading="lazy"
+                     alt="显示两辆车及各自蓝牙设备的车辆列表">
+              </div>
+              <figcaption>
+                <strong>多辆车</strong>
+                每辆车都有自己的蓝牙和历史。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/06-onboarding.webp" width="540" height="1170" loading="lazy"
+                     alt="AutoSpot 欢迎界面">
+              </div>
+              <figcaption>
+                <strong>一分钟就能开始</strong>
+                选好车辆，去停车。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacy">
+        <div class="container">
+          <div class="privacy__panel">
+            <div>
+              <p class="eyebrow">隐私</p>
+              <h2>你的数据留在手机里</h2>
+              <p>AutoSpot 没有服务器。没有要创建的账号，没有分析，也没有广告。车辆、车位和地址保存在应用的私有存储中；如果开启 Android 备份，它们会由系统加密后进入你自己的 Google 账号。</p>
+              <ul>
+                <li>
+                  应用为每个车位发出的唯一请求就是它的坐标，用来向设备的地理编码器索取街道名称。
+                </li>
+                <li>
+                  地图由 Google 提供，和任何地图应用一样。
+                </li>
+                <li>
+                  如果出问题，应用会把报告留在手机上，下次再提供给你。不会自动发送任何东西。
+                </li>
+              </ul>
+              <p class="privacy__actions">
+                <a class="btn btn--ghost" href="/zh/privacy/">
+                  阅读隐私政策
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </p>
+            </div>
+
+            <div class="privacy__card">
+              <h3>一览</h3>
+              <dl>
+                <div class="privacy__row"><dt>账号</dt><dd class="no">无</dd></div>
+                <div class="privacy__row"><dt>广告</dt><dd class="no">无</dd></div>
+                <div class="privacy__row"><dt>分析</dt><dd class="no">无</dd></div>
+                <div class="privacy__row"><dt>自有服务器</dt><dd class="no">无</dd></div>
+                <div class="privacy__row"><dt>数据保存位置</dt><dd>你的手机</dd></div>
+                <div class="privacy__row"><dt>谁可以看到</dt><dd>只有你</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">常见问题</p>
+            <h2>大家常问的问题</h2>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>离线能用吗？</summary>
+              <div class="faq__body">
+<p>保存车位可以：位置来自 GPS，不需要网络就能写入手机。街道名称由系统地理编码器提供，它需要联网；没有网络时车位仍会连同坐标保存，地址之后再补上。</p>
+              </div>
+            </details>
+            <details>
+              <summary>会耗电吗？</summary>
+              <div class="faq__body">
+<p>它不会在后台一直开着 GPS：只是等待车辆蓝牙断开，在那一刻请求一次位置。应用打开时，地图上的蓝点会像任何地图一样更新。</p>
+              </div>
+            </details>
+            <details>
+              <summary>需要哪些权限，为什么？</summary>
+              <div class="faq__body">
+<ul><li><strong>精确位置：</strong>记录车位并显示蓝点。</li><li><strong>位置“始终允许”：</strong>应用关闭时也能保存车位。</li><li><strong>附近的设备（蓝牙）：</strong>读取已配对的车辆并发现断开。</li><li><strong>通知：</strong>告诉你车位已保存或出了问题。拒绝后应用仍会安静运行。</li></ul><p>应用不会请求麦克风、相机、联系人或文件，也不会读取广告 ID。</p>
+              </div>
+            </details>
+            <details>
+              <summary>我的数据会被上传吗？</summary>
+              <div class="faq__body">
+<p>不会。没有账号也没有服务器：车辆、车位、地址和统计都留在应用的私有存储中。如果开启了 Android 备份，它们会被系统加密后复制到你自己的 Google 账号；我们无法访问那份副本。</p><p>离开手机的只有每个车位的坐标（用来获取街道名称）和 Google 提供的地图。</p>
+              </div>
+            </details>
+            <details>
+              <summary>需要 Google Play 服务吗？</summary>
+              <div class="faq__body">
+<p>需要。地图和街道名称来自 Google Play 服务；在没有它的手机上，应用无法绘制地图，也无法解析地址。</p>
+              </div>
+            </details>
+            <details>
+              <summary>支持哪些手机？</summary>
+              <div class="faq__body">
+<p>Android 12 或更高版本，带蓝牙。它面向日常手机，在平板上也很好用。</p>
+              </div>
+            </details>
+            <details>
+              <summary>是开源的吗？</summary>
+              <div class="faq__body">
+<p>是的，采用 MIT 许可证。代码在 <a href="https://github.com/dicren/autoSpot">github.com/dicren/autoSpot</a>，你可以准确查看它如何处理你的数据。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="download">
+        <div class="container cta__inner">
+          <p class="eyebrow">即将推出</p>
+          <h2>再也不用绕着停车场找车位</h2>
+          <p>AutoSpot 即将登陆 Google Play。在此之前，代码和消息都在 GitHub。</p>
+          <div class="cta__actions">
+            <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+            <span class="soon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5v19l16-9.5z"/>
+              </svg>
+              即将登陆 Google Play
+            </span>
+            <a class="btn btn--ghost" href="https://github.com/dicren/autoSpot">
+              在 GitHub 查看代码
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">Android 12 或更高版本 · 无需账号 · 无广告</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <a class="brand" href="/zh/">
+            <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+            <span class="wordmark">Auto<span class="accent">Spot</span></span>
+          </a>
+          <p class="site-footer__tagline">车辆蓝牙断开时自动保存你的停车位置。</p>
+        </div>
+
+        <div>
+          <h3>应用</h3>
+          <ul>
+            <li><a href="/zh/#how-it-works">如何使用</a></li>
+            <li><a href="/zh/#features">功能</a></li>
+            <li><a href="/zh/#screenshots">截图</a></li>
+            <li><a href="/zh/#faq">常见问题</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>更多</h3>
+          <ul>
+            <li><a href="/zh/privacy/">隐私</a></li>
+            <li><a href="https://github.com/dicren/autoSpot">GitHub</a></li>
+            <li><a href="https://github.com/dicren/autoSpot/issues">支持与问题</a></li>
+            <li><a href="mailto:me@dicren.com">me@dicren.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container site-footer__bottom">
+        <p>© 2026 Dicren · AutoSpot 是 MIT 许可证下的自由软件。</p>
+        <p>本站不使用 Cookie、分析或第三方资源。</p>
+      </div>
+    </footer>
+  </body>
+</html>

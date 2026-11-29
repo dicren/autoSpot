@@ -1,0 +1,1 @@
+Enregistre votre place automatiquement à la déconnexion du Bluetooth.

@@ -1,0 +1,278 @@
+{
+  "lang": "fr",
+  "meta": {
+    "title": "AutoSpot — Enregistrez votre place de parking automatiquement",
+    "description": "AutoSpot enregistre où vous vous êtes garé à l'instant où le Bluetooth de la voiture se déconnecte. Carte, historique, calendrier et statistiques, sans compte, sans publicité et sans analyse. Bientôt sur Google Play.",
+    "ogTitle": "AutoSpot — Votre place s'enregistre toute seule",
+    "ogDescription": "Enregistre où vous vous êtes garé quand le Bluetooth de la voiture se déconnecte. Sans compte, sans publicité et sans serveur de notre part.",
+    "ogImageAlt": "Logo AutoSpot sur fond graphite"
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "brandAria": "AutoSpot, accueil",
+    "navAria": "Navigation principale",
+    "langAria": "Langue",
+    "nav": {
+      "how": "Comment ça marche",
+      "features": "Fonctionnalités",
+      "screens": "Captures",
+      "privacy": "Confidentialité",
+      "faq": "FAQ",
+      "faqLong": "Questions fréquentes"
+    },
+    "soonShort": "Bientôt",
+    "soonFull": "Bientôt sur Google Play",
+    "github": "GitHub",
+    "support": "Assistance et problèmes",
+    "back": "Accueil"
+  },
+  "hero": {
+    "eyebrow": "Stationnement automatique pour Android",
+    "title": "Garez-vous et oubliez.",
+    "accent": "Votre place s'enregistre toute seule.",
+    "lead": "AutoSpot repère le moment où le Bluetooth de la voiture se déconnecte et enregistre la position exacte, avec le nom de la rue. Sans bouton, sans compte et sans serveur : l'application n'a rien à quoi s'inscrire.",
+    "secondary": "Voir comment ça marche",
+    "note": "Android 12 ou version ultérieure · Sans compte ni inscription · Open source",
+    "alt": "Écran de carte d'AutoSpot avec la place enregistrée dans la Calle Mayor à Madrid"
+  },
+  "trust": [
+    "Sans compte",
+    "Sans publicité",
+    "Sans analyse",
+    "Open source"
+  ],
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "Trois étapes et vous ne la cherchez plus",
+    "intro": "Le signal, c'est la déconnexion du Bluetooth de la voiture. Pas besoin de penser à ouvrir l'application ni de toucher quoi que ce soit.",
+    "steps": [
+      {
+        "title": "Associez votre voiture",
+        "text": "Une fois, dans l'application : choisissez le Bluetooth de la voiture, donnez-lui un nom et c'est tout."
+      },
+      {
+        "title": "Garez-vous et coupez le moteur",
+        "text": "Le téléphone se déconnecte de la voiture. Cet instant est le signal qu'attend AutoSpot."
+      },
+      {
+        "title": "La place est enregistrée",
+        "text": "L'application prend la position, ajoute la rue et la pose sur la carte avec le temps écoulé."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Fonctionnalités",
+    "title": "Tout ce qu'il vous faut après vous être garé",
+    "intro": "Et rien de superflu : ni inscription, ni cloud, ni abonnement.",
+    "items": [
+      {
+        "icon": "bluetooth",
+        "title": "Enregistrement automatique",
+        "text": "La déconnexion Bluetooth est le signal. Vous vous garez, l'application fait le reste."
+      },
+      {
+        "icon": "pin",
+        "title": "Avec le nom de la rue",
+        "text": "« Calle Mayor 28, Madrid » plutôt que deux nombres. Chaque place se nomme toute seule."
+      },
+      {
+        "icon": "calendar",
+        "title": "Historique et calendrier",
+        "text": "Toutes vos places par jour, avec un calendrier pour sauter à n'importe quelle date."
+      },
+      {
+        "icon": "map",
+        "title": "Toutes les places d'un coup",
+        "text": "Une carte avec toutes vos places, d'une voiture ou de toutes."
+      },
+      {
+        "icon": "chart",
+        "title": "Statistiques",
+        "text": "Places enregistrées, série, les heures et les jours où vous vous garez le plus, et les lieux où vous revenez."
+      },
+      {
+        "icon": "car",
+        "title": "Plusieurs voitures",
+        "text": "Chaque véhicule avec son Bluetooth et son historique, et vous passez de l'un à l'autre d'un appui."
+      },
+      {
+        "icon": "route",
+        "title": "Itinéraire retour",
+        "text": "Un appui ouvre Google Maps avec l'itinéraire de retour à la voiture."
+      },
+      {
+        "icon": "share",
+        "title": "Partage et raccourcis",
+        "text": "Envoyez la place à la personne qui récupère la voiture et ajoutez un raccourci sur l'écran d'accueil."
+      },
+      {
+        "icon": "globe",
+        "title": "Dans votre langue",
+        "text": "Anglais (États-Unis et Royaume-Uni), espagnol (Espagne et Amérique latine), allemand, français, italien, japonais, coréen, russe et chinois."
+      }
+    ],
+    "stats": [
+      {
+        "value": "12",
+        "label": "langues et variantes"
+      },
+      {
+        "value": "0",
+        "label": "comptes à créer"
+      },
+      {
+        "value": "0",
+        "label": "publicités"
+      },
+      {
+        "value": "0",
+        "label": "traqueurs"
+      }
+    ]
+  },
+  "shots": {
+    "eyebrow": "Captures",
+    "title": "Voilà à quoi ressemble AutoSpot",
+    "intro": "Captures réelles de l'application, avec un historique d'exemple à Madrid.",
+    "items": [
+      {
+        "file": "01-map",
+        "title": "La place, sur la carte",
+        "caption": "Avec sa rue et le temps depuis lequel vous êtes garé.",
+        "alt": "Carte avec la place enregistrée et son adresse : Calle Mayor 28, Madrid"
+      },
+      {
+        "file": "02-history",
+        "title": "Historique complet",
+        "caption": "Chaque place avec son adresse et son heure.",
+        "alt": "Feuille d'historique avec les places enregistrées triées par date"
+      },
+      {
+        "file": "03-calendar",
+        "title": "Calendrier",
+        "caption": "Revenez d'un appui au jour d'il y a deux semaines.",
+        "alt": "Calendrier de stationnements avec les jours marqués"
+      },
+      {
+        "file": "04-stats",
+        "title": "Statistiques",
+        "caption": "Série, heures de pointe et lieux où vous revenez.",
+        "alt": "Page de statistiques avec des graphiques par heure, jour de la semaine et lieux fréquents"
+      },
+      {
+        "file": "05-vehicles",
+        "title": "Plusieurs voitures",
+        "caption": "Chacune avec son Bluetooth et son historique.",
+        "alt": "Liste de véhicules avec deux voitures, chacune avec son appareil Bluetooth"
+      },
+      {
+        "file": "06-onboarding",
+        "title": "Prêt en une minute",
+        "caption": "Choisissez la voiture et allez vous garer.",
+        "alt": "Écran de bienvenue d'AutoSpot"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Confidentialité",
+    "title": "Vos données restent sur votre téléphone",
+    "intro": "AutoSpot n'a aucun serveur. Il n'y a pas de compte à créer, pas d'analyse et pas de publicité. Vos voitures, vos places et leurs adresses vivent dans le stockage privé de l'application ; si vous activez la sauvegarde Android, elles partent dans votre propre compte Google, chiffrées par le système.",
+    "bullets": [
+      "La seule requête que l'application fait pour chaque place est sa coordonnée, pour demander la rue au géocodeur de l'appareil.",
+      "Les cartes sont fournies par Google, comme dans toute application de cartes.",
+      "Si quelque chose échoue, l'application conserve un rapport sur le téléphone et vous le propose la fois suivante. Rien n'est envoyé tout seul."
+    ],
+    "cta": "Lire la politique de confidentialité",
+    "cardTitle": "En un coup d'œil",
+    "rows": [
+      {
+        "label": "Comptes",
+        "value": "Non",
+        "ok": true
+      },
+      {
+        "label": "Publicité",
+        "value": "Non",
+        "ok": true
+      },
+      {
+        "label": "Analyse",
+        "value": "Non",
+        "ok": true
+      },
+      {
+        "label": "Serveur à nous",
+        "value": "Non",
+        "ok": true
+      },
+      {
+        "label": "Où sont les données",
+        "value": "Sur votre téléphone",
+        "ok": false
+      },
+      {
+        "label": "Qui les voit",
+        "value": "Vous seul",
+        "ok": false
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "title": "Ce qu'on nous demande souvent",
+    "items": [
+      {
+        "q": "Ça fonctionne hors ligne ?",
+        "a": "<p>Enregistrer la place, oui : la position vient du GPS et s'écrit sur le téléphone sans réseau. Le nom de la rue vient du géocodeur du système, qui a besoin d'une connexion ; sans elle, la place est enregistrée avec ses coordonnées et l'adresse est complétée plus tard.</p>"
+      },
+      {
+        "q": "Est-ce que ça consomme la batterie ?",
+        "a": "<p>L'application ne garde pas le GPS allumé en arrière-plan : elle écoute la déconnexion du Bluetooth de la voiture et demande une position ponctuelle à ce moment-là. Tant que l'application est ouverte, le point bleu de la carte se met à jour comme sur n'importe quelle carte.</p>"
+      },
+      {
+        "q": "Quelles autorisations faut-il, et pourquoi ?",
+        "a": "<ul><li><strong>Localisation précise :</strong> pour enregistrer la place et afficher le point bleu.</li><li><strong>Localisation « tout le temps » :</strong> pour enregistrer la place même application fermée.</li><li><strong>Appareils à proximité (Bluetooth) :</strong> pour lire la voiture associée et repérer la déconnexion.</li><li><strong>Notifications :</strong> pour vous dire que la place a été enregistrée ou que quelque chose a échoué. Si vous les refusez, l'application continue en silence.</li></ul><p>L'application ne demande ni microphone, ni appareil photo, ni contacts, ni fichiers, et ne lit pas l'identifiant publicitaire.</p>"
+      },
+      {
+        "q": "Mes données sont-elles envoyées quelque part ?",
+        "a": "<p>Non. Il n'y a ni compte ni serveur : voitures, places, adresses et statistiques restent dans le stockage privé de l'application. Si la sauvegarde Android est activée, elles sont copiées dans votre propre compte Google, chiffrées par le système ; nous n'avons pas accès à cette copie.</p><p>La seule chose qui quitte le téléphone est la coordonnée de chaque place, pour demander sa rue au géocodeur de l'appareil, et les cartes fournies par Google.</p>"
+      },
+      {
+        "q": "Faut-il Google Play Services ?",
+        "a": "<p>Oui. La carte et les noms de rues viennent de Google Play Services ; sur un téléphone sans eux, l'application ne peut ni dessiner la carte ni résoudre les adresses.</p>"
+      },
+      {
+        "q": "Sur quels téléphones ça marche ?",
+        "a": "<p>Android 12 ou version ultérieure, avec Bluetooth. Elle est pensée pour le téléphone du quotidien ; sur tablette, elle fonctionne aussi très bien.</p>"
+      },
+      {
+        "q": "C'est open source ?",
+        "a": "<p>Oui, sous licence MIT. Le code est sur <a href=\"https://github.com/dicren/autoSpot\">github.com/dicren/autoSpot</a>, vous pouvez donc vérifier exactement ce qu'elle fait de vos données.</p>"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Bientôt",
+    "title": "Ne tournez plus pour trouver une place",
+    "text": "AutoSpot arrive bientôt sur Google Play. En attendant, le code et les nouveautés sont sur GitHub.",
+    "github": "Voir le code sur GitHub",
+    "note": "Android 12 ou version ultérieure · Sans compte · Sans publicité"
+  },
+  "footer": {
+    "tagline": "Enregistre votre place automatiquement quand le Bluetooth de la voiture se déconnecte.",
+    "appTitle": "L'application",
+    "moreTitle": "Plus",
+    "copyright": "© 2026 Dicren · AutoSpot est un logiciel libre sous licence MIT.",
+    "cookies": "Ce site n'utilise ni cookies, ni analyse, ni ressources de tiers."
+  },
+  "policy": {
+    "title": "Politique de confidentialité d'AutoSpot",
+    "description": "Ce qu'AutoSpot stocke sur votre téléphone, ce qui en sort et pourquoi. Sans comptes, sans serveur, sans analyse et sans publicité.",
+    "updatedLabel": "Dernière mise à jour :",
+    "updated": "28 novembre 2026",
+    "appliesLabel": "S'applique à :",
+    "applies": "AutoSpot pour Android (<code>com.dicren.autospot</code>), toutes les versions.",
+    "note": "Ceci est la traduction française. Le texte de référence, en anglais, se trouve dans le dépôt : <a href=\"https://github.com/dicren/autoSpot/blob/main/PRIVACY_POLICY.md\">PRIVACY_POLICY.md</a>. Si vous trouvez une différence, écrivez-nous et nous la corrigerons.",
+    "tocTitle": "Sommaire"
+  }
+}

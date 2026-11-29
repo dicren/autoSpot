@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="grid-pin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0057E7"/>
+      <stop offset="1" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M212 212 L212 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 212 L812 212" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M332 212 L332 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 332 L812 332" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M452 212 L452 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 452 L812 452" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M572 212 L572 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 572 L812 572" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M692 212 L692 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 692 L812 692" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M812 212 L812 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><path d="M212 812 L812 812" stroke="#FFFFFF" stroke-width="12" opacity="0.16"/><g transform="translate(302 180.2) scale(4.2)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#FFFFFF"/>
+    <circle cx="50" cy="50" r="18.095238095238095" fill="#0077FF"/>
+  </g>
+</svg>

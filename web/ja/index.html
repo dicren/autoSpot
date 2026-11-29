@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AutoSpot — 駐車位置を自動で保存</title>
+    <meta name="description" content="AutoSpot は、車の Bluetooth が切れた瞬間に「どこに停めたか」を保存します。地図、履歴、カレンダー、統計。アカウント不要、広告なし、解析なし。Google Play で近日公開。">
+    <link rel="canonical" href="https://autospot.dicren.com/ja/">
+    <link rel="alternate" hreflang="es" href="https://autospot.dicren.com/">
+    <link rel="alternate" hreflang="en" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-US" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="en-GB" href="https://autospot.dicren.com/en/">
+    <link rel="alternate" hreflang="es-419" href="https://autospot.dicren.com/es-419/">
+    <link rel="alternate" hreflang="de" href="https://autospot.dicren.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://autospot.dicren.com/fr/">
+    <link rel="alternate" hreflang="it" href="https://autospot.dicren.com/it/">
+    <link rel="alternate" hreflang="ja" href="https://autospot.dicren.com/ja/">
+    <link rel="alternate" hreflang="ko" href="https://autospot.dicren.com/ko/">
+    <link rel="alternate" hreflang="ru" href="https://autospot.dicren.com/ru/">
+    <link rel="alternate" hreflang="zh" href="https://autospot.dicren.com/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://autospot.dicren.com/en/">
+
+    <meta name="theme-color" content="#0E1116">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoSpot">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://autospot.dicren.com/ja/">
+    <meta property="og:title" content="AutoSpot — 駐車位置は自動で保存">
+    <meta property="og:description" content="車の Bluetooth が切れたときに、停めた場所を保存します。アカウント不要、広告なし、自社サーバーなし。">
+    <meta property="og:image" content="https://autospot.dicren.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="グラファイト背景の AutoSpot ロゴ">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">本文へ</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/ja/" aria-label="AutoSpot、ホーム">
+          <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+          <span class="wordmark">Auto<span class="accent">Spot</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <a href="/ja/#how-it-works">使い方</a>
+          <a href="/ja/#features">機能</a>
+          <a href="/ja/#screenshots">スクリーンショット</a>
+          <a href="/ja/#privacy">プライバシー</a>
+          <a href="/ja/#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <details class="lang">
+            <summary aria-label="言語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>JA</span></summary>
+            <ul>
+              <li><a href="/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/en/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/es-419/" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a></li>
+              <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+              <li><a href="/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li>
+              <li><a href="/zh/" hreflang="zh" lang="zh">中文</a></li>
+            </ul>
+          </details>
+          <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+          <a class="soon soon--sm" href="/ja/#download"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16-9.5z"/></svg>近日公開</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Android 向けの自動駐車記録</p>
+            <h1>
+              停めて、忘れる。
+              <span class="accent">駐車位置は<br>自動で保存。</span>
+            </h1>
+            <p class="lead hero__lead">AutoSpot は車の Bluetooth が切れた瞬間をとらえ、正確な位置を通りの名前とともに保存します。ボタンも、アカウントも、サーバーもありません。アプリには登録するものが何もないからです。</p>
+
+            <div class="hero__actions">
+              <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+              <p class="soon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l16-9.5z"/>
+                </svg>
+                Google Play で近日公開
+              </p>
+              <a class="btn btn--ghost" href="/ja/#how-it-works">使い方を見る</a>
+            </div>
+
+            <p class="hero__note">Android 12 以降 · アカウント・登録不要 · オープンソース</p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="phone">
+              <img
+                src="/assets/img/screens/01-map.webp"
+                width="540" height="1170"
+                alt="マドリードの Calle Mayor で保存された駐車位置を示す AutoSpot の地図画面"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="container">
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> アカウント不要</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 広告なし</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 解析なし</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> オープンソース</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">使い方</p>
+            <h2>3 ステップで、もう探さない</h2>
+            <p>合図は車の Bluetooth が切れること。アプリを開くのを覚えておく必要も、何かを押す必要もありません。</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">01</span>
+              <h3>車をペアリング</h3>
+              <p>最初の一度だけ、アプリの中で車の Bluetooth を選び、名前を付ければ終わりです。</p>
+            </li>
+            <li class="step">
+              <span class="step__num">02</span>
+              <h3>停めて、エンジンを切る</h3>
+              <p>スマートフォンと車の接続が切れます。その瞬間が AutoSpot の待つ合図です。</p>
+            </li>
+            <li class="step">
+              <span class="step__num">03</span>
+              <h3>駐車位置が保存される</h3>
+              <p>位置を取得し、通り名を付け、停めてからの時間とともに地図に残します。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">機能</p>
+            <h2>駐車後に必要なものはすべて</h2>
+            <p>そして余計なものは何も。登録も、クラウドも、サブスクリプションもありません。</p>
+          </div>
+
+          <ul class="features">
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11-5.5 5.5v-22l5.5 5.5-11 11"/></svg>
+              </span>
+              <h3>自動保存</h3>
+              <p>Bluetooth の切断が合図。停めるのはあなた、あとはアプリがやります。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <h3>通り名つき</h3>
+              <p>数字の羅列ではなく「Calle Mayor 28, Madrid」。駐車位置が自分で名前を持ちます。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h3>履歴とカレンダー</h3>
+              <p>すべての駐車位置を日付ごとに。カレンダーでどの日にも移動できます。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/></svg>
+              </span>
+              <h3>すべてを 1 枚の地図に</h3>
+              <p>1 台の車でもすべての車でも、すべての駐車位置を 1 枚の地図に。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+              </span>
+              <h3>統計</h3>
+              <p>保存した駐車回数、連続記録、よく停める時間帯と曜日、そして戻ってくる場所。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              </span>
+              <h3>複数の車</h3>
+              <p>車両ごとに Bluetooth と履歴を持ち、ワンタップで切り替えられます。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></svg>
+              </span>
+              <h3>戻りルート</h3>
+              <p>ワンタップで Google マップが開き、車までの帰り道を表示します。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51 8.59 10.49"/></svg>
+              </span>
+              <h3>共有とショートカット</h3>
+              <p>車を取りに行く人に駐車位置を送ったり、ホーム画面にショートカットを置いたり。</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <h3>あなたの言語で</h3>
+              <p>英語（米国・英国）、スペイン語（スペイン・ラテンアメリカ）、ドイツ語、フランス語、イタリア語、日本語、韓国語、ロシア語、中国語。</p>
+            </li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat">
+              <p class="stat__value">12</p>
+              <p class="stat__label">言語とバリエーション</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">作成するアカウント</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">広告</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">0</p>
+              <p class="stat__label">トラッカー</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">スクリーンショット</p>
+            <h2>AutoSpot の画面</h2>
+            <p>アプリの実際の画面。マドリードを例にした履歴です。</p>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/01-map.webp" width="540" height="1170" loading="lazy"
+                     alt="駐車位置と住所（Calle Mayor 28, Madrid）を表示した地図">
+              </div>
+              <figcaption>
+                <strong>地図上の駐車位置</strong>
+                通り名と、停めてからの時間つき。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/02-history.webp" width="540" height="1170" loading="lazy"
+                     alt="保存した駐車位置を日付順に並べた履歴画面">
+              </div>
+              <figcaption>
+                <strong>履歴</strong>
+                すべての駐車位置を住所と時刻つきで。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/03-calendar.webp" width="540" height="1170" loading="lazy"
+                     alt="駐車した日が印されたカレンダー">
+              </div>
+              <figcaption>
+                <strong>カレンダー</strong>
+                2 週間前の日へワンタップで。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/04-stats.webp" width="540" height="1170" loading="lazy"
+                     alt="時間帯、曜日、よく行く場所のグラフを表示した統計ページ">
+              </div>
+              <figcaption>
+                <strong>統計</strong>
+                連続記録、よく停める時間帯、戻ってくる場所。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/05-vehicles.webp" width="540" height="1170" loading="lazy"
+                     alt="2 台の車とそれぞれの Bluetooth 機器を表示した車両リスト">
+              </div>
+              <figcaption>
+                <strong>複数の車</strong>
+                それぞれに Bluetooth と履歴を。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="/assets/img/screens/06-onboarding.webp" width="540" height="1170" loading="lazy"
+                     alt="AutoSpot のウェルカム画面">
+              </div>
+              <figcaption>
+                <strong>1 分で準備完了</strong>
+                車を選んで、停めるだけ。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy" id="privacy">
+        <div class="container">
+          <div class="privacy__panel">
+            <div>
+              <p class="eyebrow">プライバシー</p>
+              <h2>データはスマートフォンの中に</h2>
+              <p>AutoSpot にサーバーはありません。作るアカウントも、解析も、広告もありません。車、駐車位置、住所はアプリの非公開ストレージに保存され、Android のバックアップを有効にすると、システムが暗号化してあなた自身の Google アカウントに保存します。</p>
+              <ul>
+                <li>
+                  アプリが駐車位置ごとに送るのは、通り名を受け取るための座標だけです。
+                </li>
+                <li>
+                  地図はどの地図アプリと同じく Google が配信します。
+                </li>
+                <li>
+                  何か失敗すると、アプリはスマートフォンにレポートを残し、次回に提示します。自動で送信されることはありません。
+                </li>
+              </ul>
+              <p class="privacy__actions">
+                <a class="btn btn--ghost" href="/ja/privacy/">
+                  プライバシーポリシーを読む
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </p>
+            </div>
+
+            <div class="privacy__card">
+              <h3>ひと目で</h3>
+              <dl>
+                <div class="privacy__row"><dt>アカウント</dt><dd class="no">なし</dd></div>
+                <div class="privacy__row"><dt>広告</dt><dd class="no">なし</dd></div>
+                <div class="privacy__row"><dt>解析</dt><dd class="no">なし</dd></div>
+                <div class="privacy__row"><dt>自社サーバー</dt><dd class="no">なし</dd></div>
+                <div class="privacy__row"><dt>データの保存先</dt><dd>スマートフォン内</dd></div>
+                <div class="privacy__row"><dt>見られる人</dt><dd>あなただけ</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">よくある質問</p>
+            <h2>よく寄せられる質問</h2>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>オフラインでも動きますか？</summary>
+              <div class="faq__body">
+<p>駐車位置の保存は可能です。位置は GPS から取得し、ネットワークなしでスマートフォンに書き込みます。通り名はシステムのジオコーダーが付けるため通信が必要ですが、通信がなくても座標とともに保存され、住所は後で補完されます。</p>
+              </div>
+            </details>
+            <details>
+              <summary>バッテリーを消費しますか？</summary>
+              <div class="faq__body">
+<p>バックグラウンドで GPS を点けっぱなしにはしません。車の Bluetooth の切断を待ち受け、その瞬間に一度だけ位置を取得します。アプリを開いている間は、地図上の青い点がほかの地図と同じように更新されます。</p>
+              </div>
+            </details>
+            <details>
+              <summary>必要な権限とその理由は？</summary>
+              <div class="faq__body">
+<ul><li><strong>正確な位置情報：</strong>駐車位置の記録と青い点の表示のため。</li><li><strong>位置情報「常に許可」：</strong>アプリを閉じていても駐車位置を保存するため。</li><li><strong>付近のデバイス（Bluetooth）：</strong>ペアリングした車を読み取り、切断を検知するため。</li><li><strong>通知：</strong>駐車位置が保存されたこと、または失敗したことを知らせるため。拒否してもアプリは静かに動作します。</li></ul><p>アプリはマイク、カメラ、連絡先、ファイルを要求せず、広告 ID も読み取りません。</p>
+              </div>
+            </details>
+            <details>
+              <summary>データはどこかに送られますか？</summary>
+              <div class="faq__body">
+<p>いいえ。アカウントもサーバーもありません。車、駐車位置、住所、統計はアプリの非公開ストレージに残ります。Android のバックアップを有効にしている場合は、システムが暗号化してあなた自身の Google アカウントにコピーします。私たちはそのコピーにアクセスできません。</p><p>スマートフォンの外に出るのは、各駐車位置の座標（通り名を受け取るため）と、Google が配信する地図だけです。</p>
+              </div>
+            </details>
+            <details>
+              <summary>Google Play Services は必要ですか？</summary>
+              <div class="faq__body">
+<p>はい。地図と通り名は Google Play Services から取得します。Google Play Services のない端末では、地図を描画できず、住所も解決できません。</p>
+              </div>
+            </details>
+            <details>
+              <summary>どのスマートフォンで動きますか？</summary>
+              <div class="faq__body">
+<p>Android 12 以降、Bluetooth 付きの端末です。日常使いのスマートフォン向けですが、タブレットでも快適に動きます。</p>
+              </div>
+            </details>
+            <details>
+              <summary>オープンソースですか？</summary>
+              <div class="faq__body">
+<p>はい、MIT ライセンスです。コードは <a href="https://github.com/dicren/autoSpot">github.com/dicren/autoSpot</a> にあり、データの扱いを正確に確認できます。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="download">
+        <div class="container cta__inner">
+          <p class="eyebrow">近日公開</p>
+          <h2>駐車場をぐるぐる探さない</h2>
+          <p>AutoSpot はまもなく Google Play に登場します。それまでは、コードと最新情報は GitHub にあります。</p>
+          <div class="cta__actions">
+            <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->
+            <span class="soon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 2.5v19l16-9.5z"/>
+              </svg>
+              Google Play で近日公開
+            </span>
+            <a class="btn btn--ghost" href="https://github.com/dicren/autoSpot">
+              GitHub でコードを見る
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p class="hero__note">Android 12 以降 · アカウント不要 · 広告なし</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <a class="brand" href="/ja/">
+            <img src="/assets/img/mark.svg" alt="" width="36" height="36">
+            <span class="wordmark">Auto<span class="accent">Spot</span></span>
+          </a>
+          <p class="site-footer__tagline">車の Bluetooth が切れたときに、駐車位置を自動で保存します。</p>
+        </div>
+
+        <div>
+          <h3>アプリ</h3>
+          <ul>
+            <li><a href="/ja/#how-it-works">使い方</a></li>
+            <li><a href="/ja/#features">機能</a></li>
+            <li><a href="/ja/#screenshots">スクリーンショット</a></li>
+            <li><a href="/ja/#faq">よくある質問</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>その他</h3>
+          <ul>
+            <li><a href="/ja/privacy/">プライバシー</a></li>
+            <li><a href="https://github.com/dicren/autoSpot">GitHub</a></li>
+            <li><a href="https://github.com/dicren/autoSpot/issues">サポートと不具合</a></li>
+            <li><a href="mailto:me@dicren.com">me@dicren.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container site-footer__bottom">
+        <p>© 2026 Dicren · AutoSpot は MIT ライセンスの自由ソフトウェアです。</p>
+        <p>このサイトは Cookie、解析、第三者リソースを使用していません。</p>
+      </div>
+    </footer>
+  </body>
+</html>

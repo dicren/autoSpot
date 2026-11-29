@@ -1,0 +1,382 @@
+<section id="summary">
+  <div class="policy__intro">
+    <p>
+      AutoSpot は、どこに停めたかを保存します。アカウントも、サーバーも、解析もありません。
+      車、駐車履歴、通り名はスマートフォン上のアプリの非公開ストレージに保存され、私たちに
+      送信されることはありません。データを受け取る会社は存在しません。そもそも反対側に
+      会社がないからです。
+    </p>
+  </div>
+</section>
+
+<section id="stored">
+  <h2>アプリが端末に保存するもの</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">保存するもの</th>
+          <th scope="col">目的</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="保存するもの">車両：付けた名前、ペアリングした機器の Bluetooth アドレスと名前</td>
+          <td data-label="目的">車との接続が切れたことを検知するため</td>
+        </tr>
+        <tr>
+          <td data-label="保存するもの">駐車位置：座標、日付、時刻</td>
+          <td data-label="目的">これが駐車履歴です</td>
+        </tr>
+        <tr>
+          <td data-label="保存するもの">駐車位置の通りと市区町村</td>
+          <td data-label="目的">数字ではなく「Calle Mayor 12, Madrid」と表示するため</td>
+        </tr>
+        <tr>
+          <td data-label="保存するもの">カウンター：日ごと・時間ごとの駐車回数</td>
+          <td data-label="目的">駐車位置を削除しても合計を保持する統計ページのため</td>
+        </tr>
+        <tr>
+          <td data-label="保存するもの">設定：初回案内の完了、「常に許可」の説明を表示したかどうか</td>
+          <td data-label="目的">同じことを何度も尋ねないため</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    すべてアプリの非公開ストレージにあり、ほかのアプリからは読み取れません。バックアップを
+    有効にしている場合のみ、後述の Android バックアップに含まれます。
+  </p>
+</section>
+
+<section id="leaves">
+  <h2>端末の外に出るもの</h2>
+
+  <p>以下がすべてです。これ以外は送信されません。</p>
+
+  <ol>
+    <li>
+      <strong>駐車位置の座標（名前を付けるため）。</strong> 生の座標ではなく通りを表示する
+      ため、アプリはその 1 組の座標だけを端末のジオコーディングサービス（ほとんどの
+      Android 端末では Google Play Services）に送ります。駐車位置ごとに 1 回、バックグラウンド
+      で、保存が済んだ後に行います。失敗した場合（通信なし、ジオコーダー利用不可）は座標の
+      まま保存され、後で再試行されます。識別子、履歴、ほかの駐車位置は送信しません。
+    </li>
+    <li>
+      <strong>地図タイル（Google から）。</strong> 地図は Google Maps SDK で描画します。
+      どの地図アプリでも同じですが、読み込むと Google に表示範囲と IP アドレスが伝わります。
+      保存した駐車位置は送信されません。マーカーは端末上で描画されます。
+    </li>
+    <li>
+      <strong>目的地（ナビゲーション時）。</strong> 「車へ向かう」をタップすると、システムの
+      intent で座標が Google マップに渡されます。そこからは Google マップのプライバシー
+      ポリシーが適用されます。
+    </li>
+    <li>
+      <strong>駐車位置（共有したとき）。</strong> 共有ボタンは、送信できる地図リンクとともに
+      Android の共有シートを開きます。アプリと送信先はあなたが選びます。AutoSpot が自分で
+      送ることはありません。
+    </li>
+    <li>
+      <strong>診断レポート（あなたが送った場合のみ）。</strong>
+      <a href="#reports">エラーとクラッシュのレポート</a>で説明しています。
+    </li>
+  </ol>
+
+  <p>
+    これ以外の通信はありません。ログインも、同期も、テレメトリーも、広告もありません。
+  </p>
+</section>
+
+<section id="usage">
+  <h2>保存した情報の使い方</h2>
+
+  <ol>
+    <li>車の Bluetooth が切れたとき、またはあなたが求めたときに駐車位置を保存するため。</li>
+    <li>駐車位置を通りと経過時間とともに地図に表示するため。</li>
+    <li>車までの戻りルートを開くため。</li>
+    <li>履歴、カレンダー、統計を作るため。</li>
+    <li>「現在地」ボタンのために自分の位置を取得するため（保存はしません）。</li>
+  </ol>
+</section>
+
+<section id="permissions">
+  <h2>権限とその目的</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">権限</th>
+          <th scope="col">用途</th>
+          <th scope="col">拒否した場合</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="権限">正確な位置情報（<code>ACCESS_FINE_LOCATION</code>）</td>
+          <td data-label="用途">駐車位置の記録と青い点の表示</td>
+          <td data-label="拒否した場合">駐車位置を保存できません</td>
+        </tr>
+        <tr>
+          <td data-label="権限">バックグラウンドの位置情報（<code>ACCESS_BACKGROUND_LOCATION</code>、「常に許可」）</td>
+          <td data-label="用途">アプリを閉じていても、Bluetooth の切断時に駐車位置を保存</td>
+          <td data-label="拒否した場合">自動保存は止まります。アプリを開いている間は手動ボタンが使えます</td>
+        </tr>
+        <tr>
+          <td data-label="権限">付近のデバイス（<code>BLUETOOTH_CONNECT</code>）</td>
+          <td data-label="用途">ペアリングした車を読み取り、切断を検知</td>
+          <td data-label="拒否した場合">自動保存を設定できません</td>
+        </tr>
+        <tr>
+          <td data-label="権限">通知（<code>POST_NOTIFICATIONS</code>）</td>
+          <td data-label="用途">駐車位置が保存されたこと、または失敗したことを知らせる</td>
+          <td data-label="拒否した場合">アプリは動作しますが、通知は表示されません</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    アプリはマイク、カメラ、連絡先、ファイル、広告 ID を要求せず、読み取ることもありません。
+  </p>
+</section>
+
+<section id="backup">
+  <h2>Android のバックアップと機種変更</h2>
+
+  <p>
+    Android のバックアップを有効にすると、Android はアプリのデータベース（車両、駐車位置、
+    住所、カウンター）と設定を<strong>あなた自身の Google アカウント</strong>にコピーします。
+    暗号化はプラットフォームが行います。AutoSpot は何も受け取らず、そのコピーにアクセス
+    できません。スマートフォン同士の直接の転送も同じです。Google アカウントの設定から
+    バックアップを無効化または削除できます。
+  </p>
+
+  <p>
+    診断レポートは意図的にバックアップから<strong>除外</strong>しています。レポートは 1 つの
+    インストールを表すものだからです。
+  </p>
+</section>
+
+<section id="reports">
+  <h2>エラーとクラッシュのレポート</h2>
+
+  <p>
+    AutoSpot は、問題を修正できるように、何かが失敗したときに診断レポートを作成することが
+    あります。<strong>レポートが自動で送信されることはなく、背後に解析やクラッシュ報告の
+    サービスもありません。</strong>
+  </p>
+
+  <ul>
+    <li>
+      <strong>保存されるもの：</strong> アプリがクラッシュしたとき、または回復できない
+      エラーを検知したとき、非公開ストレージにレポートを書き、あなたが決めるまで保持します。
+    </li>
+    <li>
+      <strong>いつ尋ねられるか：</strong> 次にアプリを開いたときに、レポートを表示して
+      送信するかどうかを尋ねます。
+    </li>
+    <li>
+      <strong>含まれるもの：</strong> エラーの種類、メッセージ、スタックトレース、アプリと
+      Android のバージョン、端末の製造元とモデル、システム言語、アプリが行った直近の操作
+      （例：「車の Bluetooth が切断された」「保存を開始した」）。
+    </li>
+    <li>
+      <strong>決して含まれないもの：</strong> 位置情報、車両、Bluetooth アドレス、駐車履歴、
+      通り名、あなたや端末の識別子。表示する前に、エラー本文から座標、Bluetooth アドレス、
+      メールアドレスらしきものも取り除きます。
+    </li>
+    <li>
+      <strong>送信方法：</strong> あなた自身のメールアプリだけを通じ、送信前に読めるメッセージ
+      として、「レポートを送信」をタップした場合のみ送られます。コピーや破棄もできます。
+      送信・コピー・破棄のいずれでもファイルは削除されます。
+    </li>
+    <li>
+      <strong>自動アップロードなし：</strong> アプリはレポートを届けるために私たちのサーバーに
+      接続せず、第三者のクラッシュ／解析 SDK も含みません。
+    </li>
+  </ul>
+
+  <p>
+    これとは別に、Google Play 自体が、Google への利用状況と診断情報の送信に同意した端末から
+    クラッシュと ANR（応答しないアプリ）の情報を収集します。そのデータは Google が
+    <a href="https://policies.google.com/privacy">Google のプライバシー ポリシー</a>に従って
+    扱い、Play Console で集計されます。AutoSpot が個人データを受け取ることはありません。
+  </p>
+</section>
+
+<section id="third-parties">
+  <h2>第三者サービス</h2>
+
+  <h3>Google マップ（地図とナビゲーション）</h3>
+  <ul>
+    <li>地図、マーカー、「ナビゲーション」の操作は Google Maps SDK と Google マップアプリを使用します。</li>
+    <li>地図を表示すると、画面の範囲と IP アドレスが Google に伝わります。ナビゲーションをタップすると目的地が送られます。駐車履歴が送られることはありません。</li>
+    <li><a href="https://policies.google.com/privacy">Google のプライバシー ポリシー</a>が適用されます。</li>
+  </ul>
+
+  <h3>プラットフォームのジオコーディング（住所検索）</h3>
+  <ul>
+    <li>駐車位置の住所は端末のジオコーディングサービスから取得します。ほとんどの Android 端末では Google Play Services です。</li>
+    <li>各検索は、名前を付ける駐車位置の緯度と経度だけを、駐車位置ごとに 1 回送ります。返された住所は端末内のデータベースに残ります。</li>
+    <li><a href="https://policies.google.com/privacy">Google のプライバシー ポリシー</a>が適用されます。AutoSpot は住所だけを受け取ります。</li>
+  </ul>
+
+  <h3>Google Play Services の位置情報</h3>
+  <ul>
+    <li>位置は Google Play Services の一部である <code>FusedLocationProviderClient</code> から取得します。</li>
+    <li><a href="https://policies.google.com/privacy">Google のプライバシー ポリシー</a>が適用されます。</li>
+  </ul>
+
+  <p>
+    ほかの第三者の SDK は含まれていません。広告ネットワークも、解析も、アトリビューション
+    ライブラリもありません。
+  </p>
+</section>
+
+<section id="sharing">
+  <h2>データの共有</h2>
+
+  <p>次のことは<strong>しません</strong>。</p>
+
+  <ul>
+    <li>データを販売または貸与すること。</li>
+    <li>広告主やデータブローカーと共有すること。</li>
+    <li>私たちのサーバーに送信すること（存在しません）。</li>
+    <li>解析、プロファイリング、追跡に使うこと。</li>
+    <li>確認なしにエラーレポートをアップロードすること。</li>
+  </ul>
+
+  <p>
+    私たちがデータを受け取らないため、代わりにエクスポート、訂正、削除できるものはありません。
+    すべてはアプリの中にあり、アプリが以下の管理手段を提供します。
+  </p>
+</section>
+
+<section id="choices">
+  <h2>あなたの選択肢</h2>
+
+  <h3>表示と削除</h3>
+  <ul>
+    <li>保存したすべての駐車位置を履歴と地図で確認できます。</li>
+    <li>履歴から 1 件の駐車位置を削除できます。</li>
+    <li>車両の履歴をすべて削除できます（「すべて削除」）。累計カウンターは意図的に残ります。車両を削除するとカウンターも消えます。</li>
+    <li>車両を削除すると、その駐車位置、カウンター、Bluetooth 設定も削除されます。</li>
+    <li>アプリをアンインストールすると、設定を含めてすべて削除されます。</li>
+  </ul>
+
+  <h3>権限</h3>
+  <p>
+    権限はいつでも Android の設定 → アプリ → AutoSpot → 権限 で取り消せます。位置情報や
+    Bluetooth を取り消すと、上の表のとおりに機能が制限されます。アプリは黙って失敗せず、
+    何が足りないかを伝えます。
+  </p>
+
+  <h3>通知</h3>
+  <p>
+    常駐する「監視中」の通知と、保存・失敗の通知は、Android の設定でオフにできます。
+    保存自体には影響しません。
+  </p>
+</section>
+
+<section id="play-data-safety">
+  <h2>Play ストアのデータセーフティ宣言</h2>
+
+  <p>
+    Google Play の「データセーフティ」フォームでは、このアプリは<strong>収集するデータなし、
+    共有するデータなし</strong>と宣言しています。開発者が運営するサーバーに何も届かず、
+    第三者への販売や共有もないためです。アプリが Google のサービスに行う 2 つのリクエスト
+    （地図タイルと 1 件の駐車位置の住所検索）は端末上の Google Play Services が行うもので、
+    上に説明しています。アプリにアカウント機能はないため、提供すべきアカウント削除の
+    フローもありません。
+  </p>
+</section>
+
+<section id="children">
+  <h2>子どものプライバシー</h2>
+
+  <p>
+    AutoSpot は運転のためのツールであり、子ども向けではありません。子どもから情報を
+    意図的に収集することはありません。アカウントも、プロフィールも、収集するサーバーも
+    ありません。
+  </p>
+</section>
+
+<section id="changes">
+  <h2>このポリシーの変更</h2>
+
+  <p>
+    将来のバージョンでデータの扱いが変わる場合（たとえば同期サービスを追加する場合）、
+    そのバージョンの公開前にこの文書を更新し、上の「最終更新」の日付も変更します。
+  </p>
+</section>
+
+<section id="contact">
+  <h2>お問い合わせ</h2>
+
+  <p>このポリシーまたはアプリのデータの扱いについてのご質問：</p>
+  <p><strong>メール：</strong> <a href="mailto:me@dicren.com">me@dicren.com</a></p>
+</section>
+
+<section id="data-summary">
+  <h2>データのまとめ</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">データ</th>
+          <th scope="col">私たちが収集</th>
+          <th scope="col">保存場所</th>
+          <th scope="col">共有</th>
+          <th scope="col">目的</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="データ">正確な位置情報</td>
+          <td data-label="私たちが収集">いいえ</td>
+          <td data-label="保存場所">端末内。有効ならあなた自身の Android バックアップ内</td>
+          <td data-label="共有">名前を付ける駐車位置の座標のみ、プラットフォームのジオコーダーへ。目的地は Google マップへ。共有した場合はその駐車位置</td>
+          <td data-label="目的">駐車位置の保存と通り名の取得</td>
+        </tr>
+        <tr>
+          <td data-label="データ">Bluetooth 機器の名前とアドレス</td>
+          <td data-label="私たちが収集">いいえ</td>
+          <td data-label="保存場所">端末内。有効ならあなた自身の Android バックアップ内</td>
+          <td data-label="共有">いいえ</td>
+          <td data-label="目的">車との切断の検知</td>
+        </tr>
+        <tr>
+          <td data-label="データ">通り名</td>
+          <td data-label="私たちが収集">いいえ</td>
+          <td data-label="保存場所">端末内。有効ならあなた自身の Android バックアップ内</td>
+          <td data-label="共有">いいえ</td>
+          <td data-label="目的">座標の代わりに住所を表示</td>
+        </tr>
+        <tr>
+          <td data-label="データ">エラーレポート</td>
+          <td data-label="私たちが収集">いいえ</td>
+          <td data-label="保存場所">送信または破棄するまで端末内。バックアップには含まれません</td>
+          <td data-label="共有">あなたが送信を選んだ場合のみ、メールで</td>
+          <td data-label="目的">不具合の修正</td>
+        </tr>
+        <tr>
+          <td data-label="データ">広告 ID、解析、連絡先、ファイル</td>
+          <td data-label="私たちが収集">いいえ</td>
+          <td data-label="保存場所">—</td>
+          <td data-label="共有">—</td>
+          <td data-label="目的">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>AutoSpot はあなたのプライバシーを尊重します。データは端末とあなた自身の
+    アカウントのバックアップに残り、私たちのサーバーに置かれることはありません。</strong>
+  </p>
+</section>

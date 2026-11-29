@@ -1,0 +1,1 @@
+Speichert den Parkplatz automatisch beim Trennen der Auto-Bluetooth.

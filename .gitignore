@@ -1,0 +1,33 @@
+*.iml
+.gradle
+.kotlin/
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+.DS_Store
+**/build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+autospot-release.keystore
+keystore.properties
+
+# Android Studio local state
+/.idea/
+
+# Regenerable emulator captures behind the store screenshots
+/store/screenshots/raw/
+/store/screenshots/raw-tablet/
+
+# Python cache from the store tooling
+__pycache__/
+
+# Notas del proceso de publicación (no se versionan)
+/store/PUBLISH.local.md

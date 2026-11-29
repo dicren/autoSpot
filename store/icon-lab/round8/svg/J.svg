@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="r8-J">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1116"/>
+      <stop offset="1" stop-color="#242A33"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M280 820 L744 820 M280 780 L280 860 M744 780 L744 860" fill="none" stroke="#C6FF00" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="512" cy="730" rx="244.79999999999998" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <g transform="translate(172 407.16666666666663) scale(2.8333333333333335)">
+    <circle cx="64" cy="100" r="22" fill="#6B7F9C"/>
+    <circle cx="184" cy="100" r="22" fill="#6B7F9C"/>
+    <path d="M18 84 L26 56 Q32 38 52 36 L92 34 Q110 34 122 46 L146 68 L208 72 Q228 74 228 86 L228 90 Q228 96 220 96 L28 96 Q18 96 18 90 Z" fill="#6B7F9C"/>
+    <path d="M56 42 L90 40 L100 62 L48 64 Z" fill="#E6F0FF"/>
+    <path d="M108 40 L122 48 L134 64 L106 64 Z" fill="#E6F0FF"/>
+    <circle cx="64" cy="100" r="9" fill="#E6F0FF"/>
+    <circle cx="184" cy="100" r="9" fill="#E6F0FF"/>
+  </g>
+    <g transform="translate(457 274.1) scale(1.1)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#C6FF00"/>
+    <circle cx="50" cy="50" r="20" fill="#0E1116"/>
+  </g>
+</svg>

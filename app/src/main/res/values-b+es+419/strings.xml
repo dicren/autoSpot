@@ -1,0 +1,191 @@
+<resources>
+    <string name="app_name">AutoSpot</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Ubicación de estacionamiento</string>
+    <string name="notification_channel_description">Notificaciones al guardar la ubicación del carro</string>
+    <string name="notification_title">Guardando ubicación</string>
+    <string name="notification_text">Guardando la ubicación de tu carro…</string>
+    <string name="notification_save_failed_title">No se pudo guardar tu lugar</string>
+    <string name="notification_save_failed_text">Abre AutoSpot y guarda la ubicación manualmente.</string>
+    <string name="monitor_failed_title">El guardado automático está desactivado</string>
+    <string name="monitor_failed_text">AutoSpot no pudo iniciar el monitor Bluetooth. Abre la app para revisar los permisos.</string>
+
+    <!-- Parking Screen -->
+    <string name="marker_title">Tu carro</string>
+    <string name="parked_at">Estacionado</string>
+    <string name="navigate_button">Navegar con Google Maps</string>
+    <string name="go_to_my_car">Ir a mi carro</string>
+    <string name="go_to_my_location">Ir a mi ubicación</string>
+    <string name="reset_orientation">Restablecer orientación</string>
+    <string name="share_location">Compartir ubicación</string>
+    <string name="exit_overview">Salir de la vista general</string>
+    <string name="show_all_spots">Mostrar todos los puntos</string>
+    <string name="all_vehicles">Todos los vehículos</string>
+    <plurals name="saved_spots">
+        <item quantity="one">%d estacionamiento guardado</item>
+        <item quantity="many">%d estacionamientos guardados</item>
+        <item quantity="other">%d estacionamientos guardados</item>
+    </plurals>
+
+    <!-- No Location -->
+    <string name="no_location_title">Sin ubicación guardada</string>
+    <string name="no_location_description">La ubicación de tu carro se guardará automáticamente cuando te desconectes del Bluetooth del carro.</string>
+    <string name="save_location_button">Guardar ubicación actual</string>
+
+    <!-- Vehicle Configuration -->
+    <string name="no_vehicle_configured">Sin vehículo configurado</string>
+    <string name="vehicles_title">Vehículos</string>
+    <string name="add_vehicle">Añadir vehículo</string>
+    <string name="edit_vehicle">Editar vehículo</string>
+    <string name="delete_vehicle">Borrar vehículo</string>
+    <string name="vehicle_name">Nombre del vehículo</string>
+    <string name="vehicle_name_hint">ej. Mi Carro</string>
+    <string name="bluetooth_device">Dispositivo Bluetooth</string>
+    <string name="select_bluetooth_device">Seleccionar dispositivo Bluetooth</string>
+    <string name="no_paired_devices">No hay dispositivos emparejados. Empareja primero tu carro en Ajustes de Bluetooth.</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="no_vehicles">Aún no hay vehículos configurados</string>
+    <string name="active">Activo</string>
+
+    <!-- Bluetooth Monitor Service -->
+    <string name="bluetooth_monitor_channel_name">Monitoreo de Bluetooth</string>
+    <string name="bluetooth_monitor_channel_description">Detecta cuando te desconectas del Bluetooth del carro</string>
+    <string name="bluetooth_monitor_notification_title">AutoSpot</string>
+    <string name="bluetooth_monitor_notification_text">Monitoreando Bluetooth del carro</string>
+
+    <!-- History -->
+    <string name="history_title">Historial</string>
+    <string name="no_history">Sin historial de estacionamiento</string>
+    <string name="clear_all">Borrar todo</string>
+    <string name="delete">Eliminar</string>
+    <string name="back_to_latest">Volver al más reciente</string>
+    <string name="view_vehicle_on_map">Ver este vehículo en el mapa</string>
+    <string name="view_all_on_map">Ver todos los vehículos en el mapa</string>
+    <string name="clear_group">Borrar grupo</string>
+    <string name="clear_group_message">Se borrarán todos los estacionamientos guardados de este grupo (%1$d).</string>
+    <string name="history_calendar_view">Vista de calendario</string>
+    <string name="history_list_view">Vista de lista</string>
+    <string name="previous_month">Mes anterior</string>
+    <string name="next_month">Mes siguiente</string>
+    <string name="no_spots_this_month">No hay estacionamientos este mes</string>
+    <string name="no_spots_this_day">No hay estacionamientos este día</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_loading">Calculando…</string>
+    <string name="stats_back">Volver</string>
+    <string name="stats_scope_vehicle">Este vehículo</string>
+    <string name="stats_scope_all">Todos los vehículos</string>
+    <string name="stats_empty">Aún no hay estacionamientos guardados. Tus estadísticas aparecerán aquí en cuanto AutoSpot empiece a guardarlos.</string>
+    <string name="stats_total_saved">Estacionamientos guardados</string>
+    <string name="stats_since">Desde %1$s</string>
+    <string name="stats_this_month">Este mes</string>
+    <string name="stats_last_7_days">Últimos 7 días</string>
+    <string name="stats_per_week">Por semana</string>
+    <string name="stats_streak">Mejor racha (días)</string>
+    <string name="stats_all_time_note">Los totales incluyen todos los estacionamientos guardados, incluso los que ya no están en el historial.</string>
+    <string name="stats_by_hour">Por hora del día</string>
+    <string name="stats_by_weekday">Por día de la semana</string>
+    <string name="stats_heatmap">Día y hora</string>
+    <string name="stats_by_month">Últimos 12 meses</string>
+    <string name="stats_day_parts">Momento del día</string>
+    <string name="stats_morning">Mañana</string>
+    <string name="stats_afternoon">Tarde</string>
+    <string name="stats_evening">Noche</string>
+    <string name="stats_night">Madrugada</string>
+    <string name="stats_places">Sitios habituales</string>
+    <string name="stats_places_empty">Todavía se están resolviendo las direcciones.</string>
+    <string name="stats_recent_note">Los sitios salen del historial.</string>
+    <string name="stats_towns">Municipios</string>
+    <string name="stats_without_address">Sin dirección</string>
+    <string name="stats_repeated">Zona más repetida</string>
+    <string name="stats_repeated_note">Estacionamientos en un radio de 300 m, incluidas calles vecinas.</string>
+    <string name="stats_times">Veces</string>
+    <string name="stats_vehicles">Por vehículo</string>
+    <string name="stats_active_days">Días activos</string>
+    <string name="stats_distinct_places">Sitios distintos</string>
+    <string name="stats_repeat_rate">Tasa de repetición</string>
+    <string name="stats_farthest">El más lejano</string>
+    <string name="stats_farthest_note">Distancia desde el centro de tus estacionamientos.</string>
+    <string name="stats_distance_km">%1$s km</string>
+
+
+    <!-- Relative time -->
+    <string name="just_now">Ahora mismo</string>
+    <plurals name="minutes_ago">
+        <item quantity="one">Hace %d minuto</item>
+        <item quantity="many">Hace %d minutos</item>
+        <item quantity="other">Hace %d minutos</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">Hace %d hora</item>
+        <item quantity="many">Hace %d horas</item>
+        <item quantity="other">Hace %d horas</item>
+    </plurals>
+
+    <!-- Shortcut -->
+    <string name="shortcut_label">Encontrar carro</string>
+    <string name="shortcut_long_label">Navegar a mi carro</string>
+    <string name="shortcut_long_label_vehicle">Navegar a %s</string>
+    <string name="no_location_saved">No hay ubicación guardada</string>
+    <string name="maps_not_found">Google Maps no encontrado</string>
+    <string name="select_vehicle_shortcut">Seleccionar vehículo para acceso directo</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Omitir</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_welcome_title">Bienvenido a AutoSpot</string>
+    <string name="onboarding_welcome_description">No vuelvas a olvidar dónde estacionaste. Esta aplicación guarda automáticamente la ubicación de tu carro.</string>
+    <string name="onboarding_bluetooth_title">Conecta Tu Vehículo</string>
+    <string name="onboarding_bluetooth_description">Añade el dispositivo Bluetooth de tu carro. La app detectará cuando te desconectes de él para guardar tu ubicación.</string>
+    <string name="onboarding_auto_save_title">Guardado Automático</string>
+    <string name="onboarding_auto_save_description">Cuando te desconectes del Bluetooth de tu carro, la app guardará automáticamente dónde estacionaste. Sin acción manual.</string>
+    <string name="onboarding_navigate_title">Navega Hasta Tu Carro</string>
+    <string name="onboarding_navigate_description">Pulsa el botón de navegación para abrir Google Maps con las indicaciones hasta tu carro estacionado.</string>
+    <string name="onboarding_history_title">Historial de Estacionamientos</string>
+    <string name="onboarding_history_description">Consulta todas tus ubicaciones de estacionamiento anteriores. Toca cualquier entrada para verla en el mapa.</string>
+    <string name="onboarding_share_title">Comparte Tu Ubicación</string>
+    <string name="onboarding_share_description">Comparte la ubicación de tu carro con amigos o familiares para que puedan encontrar dónde estacionaste.</string>
+    <string name="onboarding_shortcut_title">Acceso Directo Rápido</string>
+    <string name="onboarding_shortcut_description">Añade un acceso directo en tu pantalla de inicio para navegar a tu carro con un solo toque. Mantén pulsado el icono de la app para crearlo.</string>
+
+    <!-- Permissions -->
+    <string name="permissions_required">Permisos necesarios</string>
+    <string name="permissions_required_description">Activa la ubicación como \"Siempre\" con ubicación precisa, y el permiso de Bluetooth.</string>
+    <string name="grant_permissions">Dar permisos</string>
+    <string name="precise_location_required">Se necesita ubicación precisa</string>
+    <string name="precise_location_required_description">AutoSpot necesita la ubicación precisa para recordar dónde has estacionado. Actívala en Ajustes.</string>
+    <string name="background_location_title">Permitir la ubicación siempre</string>
+    <string name="background_location_description">AutoSpot guarda tu lugar cuando te desconectas del Bluetooth del carro, incluso con la app cerrada. En la siguiente pantalla, elige «Permitir siempre».</string>
+    <string name="continue_label">Continuar</string>
+    <string name="not_now">Ahora no</string>
+    <string name="location_permission_missing">Falta el permiso de ubicación. Actívalo para guardar tu lugar.</string>
+
+    <!-- Feedback and dialogs -->
+    <string name="vehicle_duplicate">Ese dispositivo Bluetooth ya está configurado.</string>
+    <string name="vehicle_update_conflict">Otro vehículo ya usa ese dispositivo Bluetooth.</string>
+    <string name="operation_failed">Algo ha ido mal. Inténtalo de nuevo.</string>
+    <string name="delete_vehicle_message">Se borrará %1$s, incluido su historial de estacionamientos.</string>
+    <string name="clear_all_message">Se borrarán todas las ubicaciones guardadas de %1$s.</string>
+    <string name="bluetooth_permission_required">Permite el acceso a Bluetooth para ver tus dispositivos vinculados.</string>
+    <string name="location_services_disabled">Activa los servicios de ubicación para poder guardar tu lugar.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="location_saved">Lugar guardado.</string>
+    <string name="location_unavailable">No se pudo obtener tu ubicación.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostic_report_title">AutoSpot ha tenido un problema</string>
+    <string name="diagnostic_report_message">La última vez que se abrió la aplicación no pudo terminar lo que estaba haciendo. Enviar un informe ayuda a corregirlo. No se envía nada salvo que lo decidas tú.</string>
+    <string name="diagnostic_report_preview">Esto es exactamente lo que se enviará</string>
+    <string name="diagnostic_report_privacy">No incluye tu ubicación, tus vehículos, tu historial de estacionamientos ni ningún identificador: solo el error, las versiones de la aplicación y de Android, el modelo del dispositivo y las últimas acciones de la aplicación.</string>
+    <string name="diagnostic_report_send">Enviar informe</string>
+    <string name="diagnostic_report_copy">Copiar</string>
+    <string name="diagnostic_report_discard">No enviar</string>
+    <string name="diagnostic_report_subject">Informe de diagnóstico de AutoSpot</string>
+    <string name="diagnostic_report_copied">Informe copiado al portapapeles</string>
+    <string name="diagnostic_report_share_failed">Ninguna aplicación pudo enviar el informe. Se ha copiado al portapapeles.</string>
+</resources>

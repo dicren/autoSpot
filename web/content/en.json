@@ -1,0 +1,278 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "AutoSpot — Saves your parking spot automatically",
+    "description": "AutoSpot saves where you parked the moment your car's Bluetooth disconnects. Map, history, calendar and statistics, with no account, no ads and no analytics. Coming soon to Google Play.",
+    "ogTitle": "AutoSpot — Your spot saves itself",
+    "ogDescription": "Saves where you parked when your car's Bluetooth disconnects. No account, no ads and no server of our own.",
+    "ogImageAlt": "AutoSpot logo on a graphite background"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "brandAria": "AutoSpot, home",
+    "navAria": "Main",
+    "langAria": "Language",
+    "nav": {
+      "how": "How it works",
+      "features": "Features",
+      "screens": "Screenshots",
+      "privacy": "Privacy",
+      "faq": "FAQ",
+      "faqLong": "Frequently asked questions"
+    },
+    "soonShort": "Coming soon",
+    "soonFull": "Coming soon to Google Play",
+    "github": "GitHub",
+    "support": "Support and issues",
+    "back": "Home"
+  },
+  "hero": {
+    "eyebrow": "Automatic parking for Android",
+    "title": "Park and forget about it.",
+    "accent": "Your spot saves itself.",
+    "lead": "AutoSpot notices when your car's Bluetooth disconnects and saves the exact location, with the street name. No buttons, no accounts and no server: the app has nothing to sign up for.",
+    "secondary": "See how it works",
+    "note": "Android 12 or later · No account or sign-up · Open source",
+    "alt": "AutoSpot's map screen with the saved spot on Calle Mayor in Madrid"
+  },
+  "trust": [
+    "No account",
+    "No ads",
+    "No analytics",
+    "Open source"
+  ],
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Three steps and you never hunt for it again",
+    "intro": "The signal is the car's Bluetooth disconnecting. No need to remember to open the app or tap anything.",
+    "steps": [
+      {
+        "title": "Pair your car",
+        "text": "Once, inside the app: pick the car's Bluetooth, give it a name and that's it."
+      },
+      {
+        "title": "Park and switch off",
+        "text": "The phone disconnects from the car. That instant is the signal AutoSpot waits for."
+      },
+      {
+        "title": "The spot is saved",
+        "text": "It takes the location, names the street and drops it on the map with how long it has been there."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything you need after you park",
+    "intro": "And nothing you don't: no sign-up, no cloud, no subscription.",
+    "items": [
+      {
+        "icon": "bluetooth",
+        "title": "Automatic saving",
+        "text": "The Bluetooth disconnection is the signal. You park; the app does the rest."
+      },
+      {
+        "icon": "pin",
+        "title": "With a street name",
+        "text": "“Calle Mayor 28, Madrid” instead of two numbers. Every spot names itself."
+      },
+      {
+        "icon": "calendar",
+        "title": "History and calendar",
+        "text": "Every spot by day, with a calendar to jump to any date."
+      },
+      {
+        "icon": "map",
+        "title": "Every spot at once",
+        "text": "One map with all your spots, from one car or from all of them."
+      },
+      {
+        "icon": "chart",
+        "title": "Statistics",
+        "text": "Spots saved, streak, the hours and weekdays you park most, and the places you keep coming back to."
+      },
+      {
+        "icon": "car",
+        "title": "Several cars",
+        "text": "Each vehicle with its own Bluetooth and history, and you switch between them in one tap."
+      },
+      {
+        "icon": "route",
+        "title": "Route back",
+        "text": "One tap opens Google Maps with directions back to the car."
+      },
+      {
+        "icon": "share",
+        "title": "Share and shortcuts",
+        "text": "Send the spot to whoever is picking it up and add a home screen shortcut."
+      },
+      {
+        "icon": "globe",
+        "title": "In your language",
+        "text": "English (US and UK), Spanish (Spain and Latin America), German, French, Italian, Japanese, Korean, Russian and Chinese."
+      }
+    ],
+    "stats": [
+      {
+        "value": "12",
+        "label": "languages and variants"
+      },
+      {
+        "value": "0",
+        "label": "accounts to create"
+      },
+      {
+        "value": "0",
+        "label": "ads"
+      },
+      {
+        "value": "0",
+        "label": "trackers"
+      }
+    ]
+  },
+  "shots": {
+    "eyebrow": "Screenshots",
+    "title": "This is what AutoSpot looks like",
+    "intro": "Real captures of the app, with a sample history in Madrid.",
+    "items": [
+      {
+        "file": "01-map",
+        "title": "The spot, on the map",
+        "caption": "With its street and how long ago you parked.",
+        "alt": "Map with the saved spot and its address: Calle Mayor 28, Madrid"
+      },
+      {
+        "file": "02-history",
+        "title": "Full history",
+        "caption": "Every spot with its address and time.",
+        "alt": "History sheet with the saved spots sorted by date"
+      },
+      {
+        "file": "03-calendar",
+        "title": "Calendar",
+        "caption": "Back to that day two weeks ago in one tap.",
+        "alt": "Parking calendar with the days that hold a spot marked"
+      },
+      {
+        "file": "04-stats",
+        "title": "Statistics",
+        "caption": "Streak, peak hours and the places you return to.",
+        "alt": "Statistics page with charts by hour, weekday and frequent places"
+      },
+      {
+        "file": "05-vehicles",
+        "title": "Several cars",
+        "caption": "Each one with its Bluetooth and history.",
+        "alt": "Vehicle list with two cars, each with its Bluetooth device"
+      },
+      {
+        "file": "06-onboarding",
+        "title": "Up and running in a minute",
+        "caption": "Pick the car and go park.",
+        "alt": "AutoSpot welcome screen"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Your data stays on your phone",
+    "intro": "AutoSpot runs no server. There is no account to create, no analytics and no ads. Your cars, your spots and their addresses live in the app's private storage; if you turn on Android backup, they go to your own Google account, encrypted by the system.",
+    "bullets": [
+      "The only request the app makes per spot is its coordinate, to ask the device's geocoder for the street name.",
+      "The maps are served by Google, as in any map app.",
+      "If something fails, the app keeps a report on the phone and offers it next time. Nothing is sent on its own."
+    ],
+    "cta": "Read the privacy policy",
+    "cardTitle": "At a glance",
+    "rows": [
+      {
+        "label": "Accounts",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Ads",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Analytics",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Our own server",
+        "value": "No",
+        "ok": true
+      },
+      {
+        "label": "Where the data lives",
+        "value": "On your phone",
+        "ok": false
+      },
+      {
+        "label": "Who sees it",
+        "value": "Only you",
+        "ok": false
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "What people usually ask",
+    "items": [
+      {
+        "q": "Does it work offline?",
+        "a": "<p>Saving the spot, yes: the location comes from GPS and is written to the phone with no network. The street name comes from the system geocoder, which does need a connection; without one the spot is saved with its coordinates anyway and the address is filled in later.</p>"
+      },
+      {
+        "q": "Does it drain the battery?",
+        "a": "<p>It does not keep the GPS on in the background: it listens for the car's Bluetooth disconnecting and asks for a single location fix at that moment. While the app is open, the blue dot on the map updates like in any map.</p>"
+      },
+      {
+        "q": "Which permissions does it need, and why?",
+        "a": "<ul><li><strong>Precise location:</strong> to record the spot and show the blue dot.</li><li><strong>Location “all the time”:</strong> to save the spot even when the app is closed.</li><li><strong>Nearby devices (Bluetooth):</strong> to read the paired car and notice when it disconnects.</li><li><strong>Notifications:</strong> to tell you the spot was saved or that something failed. If you deny them, the app keeps working silently.</li></ul><p>The app does not ask for the microphone, camera, contacts or files, and it does not read the advertising ID.</p>"
+      },
+      {
+        "q": "Is my data uploaded anywhere?",
+        "a": "<p>No. There is no account and no server: cars, spots, addresses and statistics stay in the app's private storage. If you have Android backup enabled, they are copied to your own Google account, encrypted by the system; we have no access to that copy.</p><p>The only thing that leaves the phone is the coordinate of each spot, to ask the device's geocoder for its street, and the maps served by Google.</p>"
+      },
+      {
+        "q": "Do I need Google Play services?",
+        "a": "<p>Yes. The map and the street names come from Google Play services; on a phone without them the app cannot draw the map or resolve addresses.</p>"
+      },
+      {
+        "q": "Which phones does it run on?",
+        "a": "<p>Android 12 or later, with Bluetooth. It is designed for the everyday phone; it also works well on a tablet.</p>"
+      },
+      {
+        "q": "Is it open source?",
+        "a": "<p>Yes, under the MIT licence. The code is at <a href=\"https://github.com/dicren/autoSpot\">github.com/dicren/autoSpot</a>, so you can check exactly what it does with your data.</p>"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Coming soon",
+    "title": "Never circle the block again",
+    "text": "AutoSpot is about to land on Google Play. Until then, the code and the news are on GitHub.",
+    "github": "See the code on GitHub",
+    "note": "Android 12 or later · No account · No ads"
+  },
+  "footer": {
+    "tagline": "Saves your parking spot automatically when your car's Bluetooth disconnects.",
+    "appTitle": "The app",
+    "moreTitle": "More",
+    "copyright": "© 2026 Dicren · AutoSpot is free software under the MIT licence.",
+    "cookies": "This site uses no cookies, analytics or third-party resources."
+  },
+  "policy": {
+    "title": "AutoSpot Privacy Policy",
+    "description": "What AutoSpot stores on your phone, what leaves it and why. No accounts, no server, no analytics and no ads.",
+    "updatedLabel": "Last updated:",
+    "updated": "28 November 2026",
+    "appliesLabel": "Applies to:",
+    "applies": "AutoSpot for Android (<code>com.dicren.autospot</code>), all versions.",
+    "note": "This is the English version, and the reference text lives at <a href=\"https://github.com/dicren/autoSpot/blob/main/PRIVACY_POLICY.md\">PRIVACY_POLICY.md</a> in the repository. The page in Spanish is its translation: <a href=\"/privacidad/\">autospot.dicren.com/privacidad</a>.",
+    "tocTitle": "Contents"
+  }
+}

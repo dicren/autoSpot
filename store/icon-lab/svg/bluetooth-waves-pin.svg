@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="bluetooth-waves-pin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0057E7"/>
+      <stop offset="1" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M603.9 299.1 A230 230 0 0 1 603.9 640.9" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" opacity="0.9"/>
+      <path d="M665.8 261.6 A300 300 0 0 1 665.8 678.4" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" opacity="0.55"/>
+      <path d="M733.4 232.2 A370 370 0 0 1 733.4 707.8" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" opacity="0.3"/>
+      <g transform="translate(270 221.6) scale(3.6)">
+    <path d="M50 138C50 138 0 84 0 50A50 50 0 1 1 100 50C100 84 50 138 50 138Z" fill="#FFFFFF"/>
+    <circle cx="50" cy="50" r="17.77777777777778" fill="#0077FF"/>
+  </g>
+</svg>
