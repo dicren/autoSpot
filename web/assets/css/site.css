@@ -412,24 +412,35 @@ svg {
   flex: none;
 }
 
-.soon {
+.play {
   display: inline-flex;
   align-items: center;
   gap: 0.55em;
-  padding: 0.72rem 1.2rem;
-  border: 1px dashed var(--lime-line);
+  padding: 0.82rem 1.35rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--lime-soft);
-  color: var(--lime);
-  font-size: 0.93rem;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-size: 0.97rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
-.soon svg {
+.play:hover {
+  background: #d4ff3d;
+}
+
+.play:active {
+  transform: translateY(1px);
+}
+
+.play svg {
   flex: none;
 }
 
-.soon--sm {
+.play--sm {
   padding: 0.48rem 0.85rem;
   font-size: 0.8rem;
   letter-spacing: 0.01em;
@@ -1318,7 +1329,7 @@ code {
 /* Below this width a three-to-five column table is unreadable, so each row
  * becomes a card labelled with its column header (data-label in the HTML). */
 @media (max-width: 560px) {
-  .header-actions .soon--sm {
+  .header-actions .play--sm {
     display: none;
   }
 
@@ -1384,7 +1395,7 @@ code {
 
 @media (max-width: 460px) {
   .hero__actions .btn,
-  .hero__actions .soon {
+  .hero__actions .play {
     width: 100%;
   }
 

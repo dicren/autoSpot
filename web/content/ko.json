@@ -2,7 +2,7 @@
   "lang": "ko",
   "meta": {
     "title": "AutoSpot — 주차 위치를 자동으로 저장",
-    "description": "AutoSpot은 차량 블루투스가 끊기는 순간 주차한 위치를 저장합니다. 지도, 기록, 달력, 통계까지. 계정 없음, 광고 없음, 분석 없음. Google Play에 곧 출시.",
+    "description": "AutoSpot은 차량 블루투스가 끊기는 순간 주차한 위치를 저장합니다. 지도, 기록, 달력, 통계까지. 계정 없음, 광고 없음, 분석 없음. 지금 Google Play에서 만나보세요.",
     "ogTitle": "AutoSpot — 주차 위치는 자동으로 저장됩니다",
     "ogDescription": "차량 블루투스가 끊길 때 주차한 곳을 저장합니다. 계정 없음, 광고 없음, 자체 서버 없음.",
     "ogImageAlt": "그래파이트 배경의 AutoSpot 로고"
@@ -20,8 +20,8 @@
       "faq": "FAQ",
       "faqLong": "자주 묻는 질문"
     },
-    "soonShort": "곧 출시",
-    "soonFull": "Google Play에 곧 출시",
+    "playShort": "Google Play",
+    "playFull": "Google Play에서 다운로드",
     "github": "GitHub",
     "support": "지원 및 문제",
     "back": "홈"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "곧 출시",
+    "eyebrow": "지금 이용 가능",
     "title": "주차 자리를 찾아 다시 돌지 마세요",
-    "text": "AutoSpot이 곧 Google Play에 출시됩니다. 그동안 코드와 소식은 GitHub에 있습니다.",
+    "text": "AutoSpot이 이제 Google Play에 있습니다. 코드와 소식은 계속 GitHub에 있습니다.",
     "github": "GitHub에서 코드 보기",
     "note": "Android 12 이상 · 계정 없음 · 광고 없음"
   },

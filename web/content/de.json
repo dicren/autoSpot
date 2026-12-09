@@ -2,7 +2,7 @@
   "lang": "de",
   "meta": {
     "title": "AutoSpot — Parkplatz automatisch speichern",
-    "description": "AutoSpot speichert, wo du geparkt hast, sobald die Bluetooth-Verbindung zum Auto endet. Karte, Verlauf, Kalender und Statistik – ohne Konto, ohne Werbung und ohne Analyse. Demnächst bei Google Play.",
+    "description": "AutoSpot speichert, wo du geparkt hast, sobald die Bluetooth-Verbindung zum Auto endet. Karte, Verlauf, Kalender und Statistik – ohne Konto, ohne Werbung und ohne Analyse. Jetzt bei Google Play.",
     "ogTitle": "AutoSpot — Dein Parkplatz speichert sich von selbst",
     "ogDescription": "Speichert, wo du geparkt hast, wenn die Bluetooth-Verbindung zum Auto endet. Ohne Konto, ohne Werbung und ohne eigenen Server.",
     "ogImageAlt": "AutoSpot-Logo auf grafitgrauem Hintergrund"
@@ -20,8 +20,8 @@
       "faq": "FAQ",
       "faqLong": "Häufige Fragen"
     },
-    "soonShort": "Demnächst",
-    "soonFull": "Demnächst bei Google Play",
+    "playShort": "Google Play",
+    "playFull": "Jetzt bei Google Play",
     "github": "GitHub",
     "support": "Support und Fehler",
     "back": "Startseite"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "Demnächst",
+    "eyebrow": "Jetzt erhältlich",
     "title": "Nie wieder um den Block fahren",
-    "text": "AutoSpot kommt bald zu Google Play. Bis dahin findest du Code und Neuigkeiten auf GitHub.",
+    "text": "AutoSpot ist jetzt bei Google Play. Code und Neuigkeiten findest du weiterhin auf GitHub.",
     "github": "Code auf GitHub ansehen",
     "note": "Android 12 oder neuer · Kein Konto · Keine Werbung"
   },

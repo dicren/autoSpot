@@ -550,6 +550,11 @@ Caddy block in `~/Proyectos/NibblersLab/vps/edge/`. It is **not** part of the Gr
   the pages and `sitemap.xml` from `web/tools/templates/`. The output is committed, so a
   deployment is still a plain copy of `web/`. Edit the content, rebuild, never edit the
   generated HTML.
+- **The app is on Google Play.** The listing (`play.google.com/store/apps/details?id=com.dicren.autospot`)
+  is linked from the header badge, the hero, the download section and the footer. The URL lives
+  once, as `PLAY_URL` in `build_site.py`; the badge is the site's own lime pill with an inline
+  Play triangle, because loading Google's badge image would be exactly the third-party request
+  the page promises not to make.
 - **Deployment is CI.** `.github/workflows/website.yml` rebuilds and rsyncs `web/` to
   `/srv/autospot` on every push to `master` that touches `web/` and on every `v*` tag, so the
   site ships with the release. It fails when content was changed without rebuilding. It

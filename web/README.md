@@ -31,6 +31,16 @@ It writes the landing and policy of each locale plus `sitemap.xml`, and refuses 
 page with a missing placeholder. The generated HTML is committed, so **edit the content, not
 the HTML**: the next build overwrites it.
 
+## Google Play
+
+The published listing is <https://play.google.com/store/apps/details?id=com.dicren.autospot>.
+The header badge, the hero button, the download section and the footer all read it from
+`PLAY_URL` in `build_site.py`: change it there, never in the generated pages.
+
+The badge is not an image: it is the site's own lime pill with the Play triangle as inline SVG,
+like every other icon. A Google-hosted badge would add a third-party request, which the footer
+promises does not exist.
+
 ## Locales
 
 | Code | Landing | Policy | Notes |

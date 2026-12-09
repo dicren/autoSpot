@@ -2,7 +2,7 @@
   "lang": "fr",
   "meta": {
     "title": "AutoSpot — Enregistrez votre place de parking automatiquement",
-    "description": "AutoSpot enregistre où vous vous êtes garé à l'instant où le Bluetooth de la voiture se déconnecte. Carte, historique, calendrier et statistiques, sans compte, sans publicité et sans analyse. Bientôt sur Google Play.",
+    "description": "AutoSpot enregistre où vous vous êtes garé à l'instant où le Bluetooth de la voiture se déconnecte. Carte, historique, calendrier et statistiques, sans compte, sans publicité et sans analyse. Maintenant sur Google Play.",
     "ogTitle": "AutoSpot — Votre place s'enregistre toute seule",
     "ogDescription": "Enregistre où vous vous êtes garé quand le Bluetooth de la voiture se déconnecte. Sans compte, sans publicité et sans serveur de notre part.",
     "ogImageAlt": "Logo AutoSpot sur fond graphite"
@@ -20,8 +20,8 @@
       "faq": "FAQ",
       "faqLong": "Questions fréquentes"
     },
-    "soonShort": "Bientôt",
-    "soonFull": "Bientôt sur Google Play",
+    "playShort": "Google Play",
+    "playFull": "Disponible sur Google Play",
     "github": "GitHub",
     "support": "Assistance et problèmes",
     "back": "Accueil"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "Bientôt",
+    "eyebrow": "Disponible maintenant",
     "title": "Ne tournez plus pour trouver une place",
-    "text": "AutoSpot arrive bientôt sur Google Play. En attendant, le code et les nouveautés sont sur GitHub.",
+    "text": "AutoSpot est maintenant sur Google Play. Le code et les nouveautés restent sur GitHub.",
     "github": "Voir le code sur GitHub",
     "note": "Android 12 ou version ultérieure · Sans compte · Sans publicité"
   },

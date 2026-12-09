@@ -2,7 +2,7 @@
   "lang": "es-419",
   "meta": {
     "title": "AutoSpot — Guarda tu lugar de estacionamiento automáticamente",
-    "description": "AutoSpot guarda dónde estacionaste en el momento en que se desconecta el Bluetooth del carro. Mapa, historial, calendario y estadísticas, sin cuenta, sin anuncios y sin analítica. Próximamente en Google Play.",
+    "description": "AutoSpot guarda dónde estacionaste en el momento en que se desconecta el Bluetooth del carro. Mapa, historial, calendario y estadísticas, sin cuenta, sin anuncios y sin analítica. Ya disponible en Google Play.",
     "ogTitle": "AutoSpot — Tu lugar se guarda solo",
     "ogDescription": "Guarda dónde estacionaste al desconectarte del Bluetooth del carro. Sin cuenta, sin anuncios y sin servidor propio.",
     "ogImageAlt": "Logotipo de AutoSpot sobre fondo grafito"
@@ -20,8 +20,8 @@
       "faq": "Preguntas",
       "faqLong": "Preguntas frecuentes"
     },
-    "soonShort": "Próximamente",
-    "soonFull": "Próximamente en Google Play",
+    "playShort": "Google Play",
+    "playFull": "Consíguelo en Google Play",
     "github": "GitHub",
     "support": "Soporte e incidencias",
     "back": "Inicio"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "Próximamente",
+    "eyebrow": "Ya disponible",
     "title": "No vuelvas a dar vueltas a la cuadra",
-    "text": "AutoSpot está a punto de llegar a Google Play. Mientras tanto, el código y las novedades están en GitHub.",
+    "text": "AutoSpot ya está en Google Play. El código y las novedades siguen en GitHub.",
     "github": "Ver el código en GitHub",
     "note": "Android 12 o superior · Sin cuenta · Sin anuncios"
   },

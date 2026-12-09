@@ -28,7 +28,15 @@ WEB = Path(__file__).resolve().parents[1]
 CONTENT = WEB / "content"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 BASE = "https://autospot.dicren.com"
-LASTMOD = "2026-11-28"
+LASTMOD = "2026-12-09"
+
+# The published listing. One place to change it: the header pill, the hero and
+# the download section all link here.
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.dicren.autospot"
+PLAY_GLYPH = (
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+    '<path d="M4 2.5v19l16-9.5z"/></svg>'
+)
 
 # code: content folder; lang: <html lang>; og: og:locale; alt: extra hreflang
 # codes that point at the same page (the app ships en-US/en-GB but the site
@@ -168,16 +176,14 @@ def header(loc: dict, page: str, data: dict) -> str:
             ("https://github.com/dicren/autoSpot", ui["github"]),
         ]
     nav_html = "\n".join(f'          <a href="{href}">{esc(text)}</a>' for href, text in links)
-    soon = ""
+    play = ""
     if page == "landing":
-        soon = (
-            '\n          <!-- Not on Play yet: swap this pill for the store link when the listing is live. -->'
-            f'\n          <a class="soon soon--sm" href="{loc["landing"]}#download">'
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
-            f'<path d="M4 2.5v19l16-9.5z"/></svg>{esc(ui["soonShort"])}</a>'
+        play = (
+            f'\n          <a class="play play--sm" href="{PLAY_URL}">'
+            f'{PLAY_GLYPH}{esc(ui["playShort"])}</a>'
         )
     else:
-        soon = ""
+        play = ""
     return (
         '    <header class="site-header">\n'
         '      <div class="container site-header__inner">\n'
@@ -189,7 +195,7 @@ def header(loc: dict, page: str, data: dict) -> str:
         f'{nav_html}\n'
         '        </nav>\n\n'
         '        <div class="header-actions">\n'
-        f'{indent(language_menu(loc, page, ui["langAria"]), 10)}{soon}\n'
+        f'{indent(language_menu(loc, page, ui["langAria"]), 10)}{play}\n'
         '        </div>\n'
         '      </div>\n'
         '    </header>'
@@ -201,6 +207,7 @@ def footer(loc: dict, data: dict) -> str:
     nav = ui["nav"]
     f = data["footer"]
     app_links = [
+        (PLAY_URL, ui["playShort"]),
         (f'{loc["landing"]}#how-it-works', nav["how"]),
         (f'{loc["landing"]}#features', nav["features"]),
         (f'{loc["landing"]}#screenshots', nav["screens"]),
@@ -335,7 +342,10 @@ def render_landing(loc: dict, data: dict) -> str:
         "heroSecondary": esc(hero["secondary"]),
         "heroNote": esc(hero["note"]),
         "heroAlt": esc(hero["alt"]),
-        "soonFull": esc(data["ui"]["soonFull"]),
+        "playButton": (
+            f'<a class="play" href="{PLAY_URL}">'
+            f'{PLAY_GLYPH}{esc(data["ui"]["playFull"])}</a>'
+        ),
         "trust": trust,
         "howEyebrow": esc(how["eyebrow"]),
         "howTitle": esc(how["title"]),

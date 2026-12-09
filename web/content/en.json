@@ -2,7 +2,7 @@
   "lang": "en",
   "meta": {
     "title": "AutoSpot — Saves your parking spot automatically",
-    "description": "AutoSpot saves where you parked the moment your car's Bluetooth disconnects. Map, history, calendar and statistics, with no account, no ads and no analytics. Coming soon to Google Play.",
+    "description": "AutoSpot saves where you parked the moment your car's Bluetooth disconnects. Map, history, calendar and statistics, with no account, no ads and no analytics. Available now on Google Play.",
     "ogTitle": "AutoSpot — Your spot saves itself",
     "ogDescription": "Saves where you parked when your car's Bluetooth disconnects. No account, no ads and no server of our own.",
     "ogImageAlt": "AutoSpot logo on a graphite background"
@@ -20,8 +20,8 @@
       "faq": "FAQ",
       "faqLong": "Frequently asked questions"
     },
-    "soonShort": "Coming soon",
-    "soonFull": "Coming soon to Google Play",
+    "playShort": "Google Play",
+    "playFull": "Get it on Google Play",
     "github": "GitHub",
     "support": "Support and issues",
     "back": "Home"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "Coming soon",
+    "eyebrow": "Available now",
     "title": "Never circle the block again",
-    "text": "AutoSpot is about to land on Google Play. Until then, the code and the news are on GitHub.",
+    "text": "AutoSpot is on Google Play now. The code and the news are still on GitHub.",
     "github": "See the code on GitHub",
     "note": "Android 12 or later · No account · No ads"
   },

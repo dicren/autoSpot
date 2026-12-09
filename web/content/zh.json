@@ -2,7 +2,7 @@
   "lang": "zh",
   "meta": {
     "title": "AutoSpot — 自动保存停车位置",
-    "description": "AutoSpot 会在车辆蓝牙断开的那一刻保存你停车的位置。地图、历史、日历和统计，无需账号、无广告、无数据分析。即将登陆 Google Play。",
+    "description": "AutoSpot 会在车辆蓝牙断开的那一刻保存你停车的位置。地图、历史、日历和统计，无需账号、无广告、无数据分析。现已登陆 Google Play。",
     "ogTitle": "AutoSpot — 车位会自动保存",
     "ogDescription": "车辆蓝牙断开时保存你停车的位置。无需账号、无广告、没有自己的服务器。",
     "ogImageAlt": "石墨色背景上的 AutoSpot 标志"
@@ -20,8 +20,8 @@
       "faq": "常见问题",
       "faqLong": "常见问题"
     },
-    "soonShort": "即将推出",
-    "soonFull": "即将登陆 Google Play",
+    "playShort": "Google Play",
+    "playFull": "在 Google Play 上获取",
     "github": "GitHub",
     "support": "支持与问题",
     "back": "首页"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "即将推出",
+    "eyebrow": "现已上线",
     "title": "再也不用绕着停车场找车位",
-    "text": "AutoSpot 即将登陆 Google Play。在此之前，代码和消息都在 GitHub。",
+    "text": "AutoSpot 现已登陆 Google Play。代码和最新消息仍在 GitHub。",
     "github": "在 GitHub 查看代码",
     "note": "Android 12 或更高版本 · 无需账号 · 无广告"
   },

@@ -2,7 +2,7 @@
   "lang": "ja",
   "meta": {
     "title": "AutoSpot — 駐車位置を自動で保存",
-    "description": "AutoSpot は、車の Bluetooth が切れた瞬間に「どこに停めたか」を保存します。地図、履歴、カレンダー、統計。アカウント不要、広告なし、解析なし。Google Play で近日公開。",
+    "description": "AutoSpot は、車の Bluetooth が切れた瞬間に「どこに停めたか」を保存します。地図、履歴、カレンダー、統計。アカウント不要、広告なし、解析なし。Google Play で配信中。",
     "ogTitle": "AutoSpot — 駐車位置は自動で保存",
     "ogDescription": "車の Bluetooth が切れたときに、停めた場所を保存します。アカウント不要、広告なし、自社サーバーなし。",
     "ogImageAlt": "グラファイト背景の AutoSpot ロゴ"
@@ -20,8 +20,8 @@
       "faq": "FAQ",
       "faqLong": "よくある質問"
     },
-    "soonShort": "近日公開",
-    "soonFull": "Google Play で近日公開",
+    "playShort": "Google Play",
+    "playFull": "Google Play で手に入れよう",
     "github": "GitHub",
     "support": "サポートと不具合",
     "back": "ホーム"
@@ -252,9 +252,9 @@
     ]
   },
   "cta": {
-    "eyebrow": "近日公開",
+    "eyebrow": "配信中",
     "title": "駐車場をぐるぐる探さない",
-    "text": "AutoSpot はまもなく Google Play に登場します。それまでは、コードと最新情報は GitHub にあります。",
+    "text": "AutoSpot は Google Play で配信中です。コードと最新情報は引き続き GitHub にあります。",
     "github": "GitHub でコードを見る",
     "note": "Android 12 以降 · アカウント不要 · 広告なし"
   },
