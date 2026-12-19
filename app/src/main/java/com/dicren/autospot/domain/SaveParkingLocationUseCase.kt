@@ -7,6 +7,11 @@ import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.dicren.autospot.location.LocationFix
 import com.dicren.autospot.location.LocationSource
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.math.asin
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * Obtains a location and stores it for a vehicle.
@@ -18,6 +23,8 @@ import kotlin.coroutines.cancellation.CancellationException
  *   younger than [maxFixAgeMillis]: a ten-minute-old fix can be many kilometres away.
  * - A fix whose reported accuracy is worse than [maxAccuracyMeters] is discarded. Saving a
  *   two-kilometre cell-tower fix as "where the car is" is worse than reporting a failure.
+ * - A fix at the same spot as the latest save within [duplicateWindowMillis] is skipped as a
+ *   duplicate, so repeated Bluetooth disconnections do not store two spots for one parking event.
  * - Each source is asked independently. A failure while requesting the fresh fix must not skip
  *   the last known one: Play Services can reject the request while still holding a usable fix.
  * - The whole operation is total: any storage or permission-check failure becomes
@@ -38,6 +45,8 @@ class SaveParkingLocationUseCase(
     private val hasLocationPermission: () -> Boolean,
     private val maxFixAgeMillis: Long = DEFAULT_MAX_FIX_AGE_MILLIS,
     private val maxAccuracyMeters: Float = DEFAULT_MAX_ACCURACY_METERS,
+    private val duplicateWindowMillis: Long = DEFAULT_DUPLICATE_WINDOW_MILLIS,
+    private val duplicateRadiusMeters: Double = DEFAULT_DUPLICATE_RADIUS_METERS,
     private val onEvent: (DiagnosticEvent) -> Unit = {},
 ) : SaveParkingLocation {
     override suspend fun save(vehicleId: Long?): SaveResult =
@@ -82,6 +91,10 @@ class SaveParkingLocationUseCase(
             }
 
             if (currentFix == null) onEvent(DiagnosticEvent.FIX_LAST_USED)
+            if (isDuplicate(vehicle.id, fix.latitude, fix.longitude, now)) {
+                onEvent(DiagnosticEvent.SAVE_SKIPPED_DUPLICATE)
+                return SaveResult.Duplicate
+            }
             parkingRepository.saveLocation(vehicle.id, fix.latitude, fix.longitude)
             onEvent(DiagnosticEvent.SAVE_SUCCEEDED)
             SaveResult.Saved(
@@ -152,10 +165,39 @@ class SaveParkingLocationUseCase(
         return fix
     }
 
+    private suspend fun isDuplicate(
+        vehicleId: Long,
+        latitude: Double,
+        longitude: Double,
+        now: Long,
+    ): Boolean {
+        val latest = parkingRepository.latestLocationOnce(vehicleId) ?: return false
+        val ageMillis = now - latest.timestamp
+        if (ageMillis < 0L || ageMillis > duplicateWindowMillis) return false
+        return distanceMeters(latest.latitude, latest.longitude, latitude, longitude) <= duplicateRadiusMeters
+    }
+
+    private fun distanceMeters(
+        lat1: Double,
+        lon1: Double,
+        lat2: Double,
+        lon2: Double,
+    ): Double {
+        val phi1 = Math.toRadians(lat1)
+        val phi2 = Math.toRadians(lat2)
+        val deltaPhi = Math.toRadians(lat2 - lat1)
+        val deltaLambda = Math.toRadians(lon2 - lon1)
+        val a = sin(deltaPhi / 2).pow(2) + cos(phi1) * cos(phi2) * sin(deltaLambda / 2).pow(2)
+        return 2 * EARTH_RADIUS_METERS * asin(sqrt(a.coerceIn(0.0, 1.0)))
+    }
+
     private enum class FixSource { CURRENT, LAST }
 
     companion object {
         const val DEFAULT_MAX_FIX_AGE_MILLIS = 5 * 60_000L
         const val DEFAULT_MAX_ACCURACY_METERS = 100f
+        const val DEFAULT_DUPLICATE_WINDOW_MILLIS = 5 * 60_000L
+        const val DEFAULT_DUPLICATE_RADIUS_METERS = 100.0
+        private const val EARTH_RADIUS_METERS = 6_371_000.0
     }
 }

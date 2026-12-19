@@ -161,8 +161,12 @@ The old secrets Gradle plugin was removed: it did not populate the unit-test man
   `BluetoothA2dp`/`BluetoothHeadset` connection-state changes, and adapter state changes.
   `bluetooth/BluetoothIntents` reduces the broadcast to a `BluetoothEvent`; the service then looks
   the MAC up in Room and, if it belongs to a vehicle, starts `LocationSaveService` with that id.
-  Events pass through `DisconnectionDebouncer` (10 s per vehicle, `Mutex` + injected clock), so
-  there is no concurrent access to shared state. It calls `stopSelf()` when
+  Events pass through `DisconnectionGate` first: a device disconnection is handled once and then
+  ignored until the device connects again, because car head units emit several disconnect
+  broadcasts (ACL, A2DP, headset, adapter) spread over minutes as they power off. A fresh gate
+  starts armed so a monitor started while the car is already connected still saves the first
+  disconnection. `DisconnectionDebouncer` (10 s per vehicle, `Mutex` + injected clock) still
+  absorbs bursts inside that window. It calls `stopSelf()` when
   `Permissions.canMonitor` is false at start **and again before every disconnection**, because
   permissions can be revoked while it runs; in the second case it posts the "auto-save is
   disabled" notification, since nothing was being saved. It catches `Exception` from
@@ -222,7 +226,8 @@ The app ships no crash or analytics SDK. `diagnostics/` is the whole system:
   formats `yyyy-MM-dd HH:mm:ss.SSS XXX`), keeping the newest half when it exceeds 256 KiB. The log
   survives process death and restarts; `discard()` only deletes the pending report.
 - **What is instrumented:** app start, boot/update checks and skipped starts, monitor lifecycle,
-  Bluetooth connect/disconnect decisions (`not a configured vehicle`, `debounce`, no device),
+  Bluetooth connect/disconnect decisions (`not a configured vehicle`, `debounce`, repeated until
+  reconnect, no device),
   save service start/foreground/permission failures, and the full save use case: every
   `SAVE_*` outcome plus fix-source reasons (`FIX_CURRENT_TIMEOUT/ERROR/EMPTY/STALE/INACCURATE`,
   `FIX_LAST_*`, `FIX_LAST_USED`). `FusedLocationSource` reports timeout/error/empty through an
@@ -527,7 +532,11 @@ The map is edge-to-edge; the cards apply `WindowInsets.safeDrawing` themselves.
   `ioDispatcher`, which the services and `BootReceiver` use for their scopes, so tests can replace
   it with a deterministic dispatcher. `SaveParkingLocationUseCase`
   is total: every non-cancellation failure becomes `SaveResult.Error` instead of escaping to a
-  service or view-model coroutine. `addVehicle` uses
+  service or view-model coroutine. It also skips a save when the latest spot of the vehicle is at
+  most 5 minutes old and within 100 m (returns `SaveResult.Duplicate` and logs
+  `SAVE_SKIPPED_DUPLICATE`), the safety net behind `DisconnectionGate`; the thresholds are
+  constructor defaults (`DEFAULT_DUPLICATE_WINDOW_MILLIS`, `DEFAULT_DUPLICATE_RADIUS_METERS`).
+  `addVehicle` uses
   `INSERT OR IGNORE` on the unique Bluetooth address and returns `Added`/`Duplicate` without
   depending on a driver-specific exception; deleting the active vehicle activates another; the
   history is capped at `ParkingRepository.MAX_LOCATIONS_PER_VEHICLE` (50 000, about 27 years at five

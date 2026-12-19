@@ -90,6 +90,17 @@ class BluetoothMonitorServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
+    @Suppress("DEPRECATION")
+    private fun sendConnect(address: String = ADDRESS) {
+        val device = BluetoothAdapter.getDefaultAdapter().getRemoteDevice(address)
+        val intent =
+            Intent(BluetoothDevice.ACTION_ACL_CONNECTED).apply {
+                putExtra(BluetoothDevice.EXTRA_DEVICE, device)
+            }
+        app.sendBroadcast(intent)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
     private fun awaitStartedService(): Intent? =
         runBlocking {
             withTimeoutOrNull(3_000) {
@@ -143,6 +154,40 @@ class BluetoothMonitorServiceTest {
         runBlocking { delay(300) }
 
         assertNull(shadowOf(app).peekNextStartedService())
+        controller.destroy()
+    }
+
+    @Test
+    fun `a late disconnection after the debounce is still ignored until the car reconnects`() {
+        addVehicle()
+        val controller = startMonitor()
+
+        sendDisconnect()
+        assertNotNull(awaitStartedService())
+        shadowOf(app).clearStartedServices()
+
+        clock.now += 120_000
+        sendDisconnect()
+        runBlocking { delay(300) }
+
+        assertNull(shadowOf(app).peekNextStartedService())
+        controller.destroy()
+    }
+
+    @Test
+    fun `reconnecting arms the next disconnection again`() {
+        addVehicle()
+        val controller = startMonitor()
+
+        sendDisconnect()
+        assertNotNull(awaitStartedService())
+        shadowOf(app).clearStartedServices()
+
+        clock.now += 120_000
+        sendConnect()
+        sendDisconnect()
+
+        assertNotNull(awaitStartedService())
         controller.destroy()
     }
 

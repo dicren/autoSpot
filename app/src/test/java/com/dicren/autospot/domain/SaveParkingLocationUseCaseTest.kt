@@ -12,6 +12,7 @@ import com.dicren.autospot.data.RoomParkingRepository
 import com.dicren.autospot.data.RoomVehicleRepository
 import com.dicren.autospot.data.VehicleEntity
 import com.dicren.autospot.data.VehicleRepository
+import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.dicren.autospot.location.LocationFix
 import com.dicren.autospot.location.LocationSource
 import kotlinx.coroutines.flow.first
@@ -425,6 +426,90 @@ class SaveParkingLocationUseCaseTest {
             val locations = db.parkingLocationDao().getLocationsByVehicle(id).first()
             assertEquals(2, locations.size)
             assertEquals(11.0, locations.first().latitude, 0.0)
+        }
+
+    @Test
+    fun `a repeat save at the same spot within the window is skipped`() =
+        runTest {
+            val id = addVehicle()
+            source.current = fix(latitude = 42.0, longitude = -5.0)
+            assertTrue(useCase().save(id) is SaveResult.Saved)
+
+            clock.now = NOW + 60_000
+            source.current = fix(latitude = 42.0001, longitude = -5.0, time = clock.now - 1_000L)
+            val events = mutableListOf<DiagnosticEvent>()
+            val result = useCase(events = events).save(id)
+
+            assertEquals(SaveResult.Duplicate, result)
+            assertEquals(listOf(DiagnosticEvent.SAVE_STARTED, DiagnosticEvent.SAVE_SKIPPED_DUPLICATE), events)
+            assertEquals(
+                1,
+                db
+                    .parkingLocationDao()
+                    .getLocationsByVehicle(id)
+                    .first()
+                    .size,
+            )
+            assertEquals(
+                1,
+                db
+                    .parkingLocationDao()
+                    .getDayCounts()
+                    .first()
+                    .sumOf { it.count },
+            )
+        }
+
+    @Test
+    fun `a save at a different place within the window is stored`() =
+        runTest {
+            val id = addVehicle()
+            source.current = fix(latitude = 42.0, longitude = -5.0)
+            useCase().save(id)
+
+            clock.now = NOW + 60_000
+            source.current = fix(latitude = 42.002, longitude = -5.0, time = clock.now - 1_000L)
+            val result = useCase().save(id)
+
+            assertTrue(result is SaveResult.Saved)
+            assertEquals(
+                2,
+                db
+                    .parkingLocationDao()
+                    .getLocationsByVehicle(id)
+                    .first()
+                    .size,
+            )
+        }
+
+    @Test
+    fun `a save at the same spot after the window is stored`() =
+        runTest {
+            val id = addVehicle()
+            source.current = fix(latitude = 42.0, longitude = -5.0)
+            useCase().save(id)
+
+            clock.now = NOW + SaveParkingLocationUseCase.DEFAULT_DUPLICATE_WINDOW_MILLIS + 1
+            source.current = fix(latitude = 42.0, longitude = -5.0, time = clock.now - 1_000L)
+            val result = useCase().save(id)
+
+            assertTrue(result is SaveResult.Saved)
+            assertEquals(
+                2,
+                db
+                    .parkingLocationDao()
+                    .getLocationsByVehicle(id)
+                    .first()
+                    .size,
+            )
+            assertEquals(
+                2,
+                db
+                    .parkingLocationDao()
+                    .getDayCounts()
+                    .first()
+                    .sumOf { it.count },
+            )
         }
 
     private companion object {

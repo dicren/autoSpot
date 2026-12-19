@@ -28,11 +28,13 @@ enum class DiagnosticEvent(
     DISCONNECTION_DETECTED("car Bluetooth disconnected"),
     DISCONNECTION_IGNORED_NOT_VEHICLE("disconnection ignored: not a configured vehicle"),
     DISCONNECTION_IGNORED_DEBOUNCE("disconnection ignored (debounce)"),
+    DISCONNECTION_IGNORED_REPEATED("disconnection ignored: already handled until reconnect"),
     DISCONNECTION_IGNORED_NO_DEVICE("disconnection ignored: no device"),
     SAVE_SERVICE_START_FAILED("could not start the save service"),
 
     SAVE_STARTED("save started"),
     SAVE_SUCCEEDED("save succeeded"),
+    SAVE_SKIPPED_DUPLICATE("save skipped: same spot saved recently"),
     SAVE_FAILED("save failed"),
     SAVE_NO_FIX("save skipped: no usable location fix"),
     SAVE_NO_VEHICLE("save skipped: no vehicle configured"),

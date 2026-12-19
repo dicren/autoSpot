@@ -95,6 +95,10 @@ class LocationSaveService : Service() {
                         )
                     }
 
+                    SaveResult.Duplicate -> {
+                        Log.d(TAG, "Same spot was saved recently; skipping duplicate")
+                    }
+
                     SaveResult.NoPermission -> {
                         Log.w(TAG, "Location permission disappeared")
                         notifications.notifySaveFailed()

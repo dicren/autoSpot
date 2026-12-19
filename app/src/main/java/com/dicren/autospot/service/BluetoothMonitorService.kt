@@ -19,6 +19,7 @@ import androidx.core.content.IntentCompat
 import com.dicren.autospot.bluetooth.BluetoothEvent
 import com.dicren.autospot.bluetooth.BluetoothIntents
 import com.dicren.autospot.bluetooth.DisconnectionDebouncer
+import com.dicren.autospot.bluetooth.DisconnectionGate
 import com.dicren.autospot.data.VehicleRepository
 import com.dicren.autospot.di.appContainer
 import com.dicren.autospot.diagnostics.CrashReporter
@@ -46,6 +47,7 @@ class BluetoothMonitorService : Service() {
         // Use the container clock so tests can control the debounce window.
         DisconnectionDebouncer(DEBOUNCE_TIME_MS, applicationContext.appContainer.clock)
     }
+    private val disconnectionGate = DisconnectionGate()
     private val crashReporter: CrashReporter by lazy {
         applicationContext.appContainer.crashReporter
     }
@@ -104,6 +106,7 @@ class BluetoothMonitorService : Service() {
                     }
 
                     is BluetoothEvent.DeviceConnected -> {
+                        disconnectionGate.onConnected(event.deviceAddress)
                         crashReporter.event(DiagnosticEvent.BLUETOOTH_DEVICE_CONNECTED)
                     }
 
@@ -117,6 +120,11 @@ class BluetoothMonitorService : Service() {
     private fun handleDisconnection(deviceAddress: String?) {
         if (deviceAddress == null) {
             crashReporter.event(DiagnosticEvent.DISCONNECTION_IGNORED_NO_DEVICE)
+            return
+        }
+        if (!disconnectionGate.tryHandleDisconnection(deviceAddress)) {
+            Log.d(TAG, "Ignoring repeated disconnection for $deviceAddress until it reconnects")
+            crashReporter.event(DiagnosticEvent.DISCONNECTION_IGNORED_REPEATED)
             return
         }
 

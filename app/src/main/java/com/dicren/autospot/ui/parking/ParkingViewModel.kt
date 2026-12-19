@@ -340,7 +340,7 @@ class ParkingViewModel(
                 val result = saveParkingLocation.save(null)
                 eventsFlow.emit(
                     when (result) {
-                        is SaveResult.Saved -> ParkingEvent.LocationSaved
+                        is SaveResult.Saved, SaveResult.Duplicate -> ParkingEvent.LocationSaved
                         SaveResult.NoVehicle -> ParkingEvent.NoVehicle
                         SaveResult.NoPermission -> ParkingEvent.PermissionMissing
                         SaveResult.NoFix, is SaveResult.Error -> ParkingEvent.SaveFailed

@@ -9,6 +9,9 @@ sealed interface SaveResult {
         val accuracyMeters: Float?,
     ) : SaveResult
 
+    /** Same spot was saved within the duplicate window; nothing new was stored. */
+    data object Duplicate : SaveResult
+
     data object NoPermission : SaveResult
 
     data object NoVehicle : SaveResult
