@@ -81,6 +81,7 @@ class AppNotifications(
             id = SAVE_FAILED_NOTIFICATION_ID,
             title = context.getString(R.string.notification_save_failed_title),
             text = context.getString(R.string.notification_save_failed_text),
+            openDiagnosticLog = true,
         )
     }
 
@@ -90,6 +91,7 @@ class AppNotifications(
             id = MONITOR_FAILED_NOTIFICATION_ID,
             title = context.getString(R.string.monitor_failed_title),
             text = context.getString(R.string.monitor_failed_text),
+            openDiagnosticLog = false,
         )
     }
 
@@ -97,7 +99,17 @@ class AppNotifications(
         id: Int,
         title: String,
         text: String,
+        openDiagnosticLog: Boolean,
     ) {
+        val intent =
+            Intent(context, MainActivity::class.java).apply {
+                if (openDiagnosticLog) {
+                    putExtra(MainActivity.EXTRA_OPEN_DIAGNOSTIC_LOG, true)
+                }
+            }
+        // A distinct request code keeps this PendingIntent separate from the monitor's: extras
+        // are not part of PendingIntent equality, so sharing one would drop the extra.
+        val requestCode = if (openDiagnosticLog) SAVE_FAILED_PENDING_INTENT_REQUEST_CODE else 0
         val notification =
             NotificationCompat
                 .Builder(context, SAVE_CHANNEL_ID)
@@ -109,9 +121,9 @@ class AppNotifications(
                 .setContentIntent(
                     PendingIntent.getActivity(
                         context,
-                        0,
-                        Intent(context, MainActivity::class.java),
-                        PendingIntent.FLAG_IMMUTABLE,
+                        requestCode,
+                        intent,
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                     ),
                 ).build()
 
@@ -127,6 +139,7 @@ class AppNotifications(
         const val SAVE_NOTIFICATION_ID = 1
         private const val SAVE_FAILED_NOTIFICATION_ID = 2
         private const val MONITOR_FAILED_NOTIFICATION_ID = 4
+        private const val SAVE_FAILED_PENDING_INTENT_REQUEST_CODE = 2
 
         private const val MONITOR_CHANNEL_ID = "bluetooth_monitor_channel_v2"
         private const val LEGACY_MONITOR_CHANNEL_ID = "bluetooth_monitor_channel"

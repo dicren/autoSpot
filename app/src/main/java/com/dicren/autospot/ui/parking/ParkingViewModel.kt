@@ -17,6 +17,8 @@ import com.dicren.autospot.data.SettingsRepository
 import com.dicren.autospot.data.VehicleEntity
 import com.dicren.autospot.data.VehicleRepository
 import com.dicren.autospot.di.appContainer
+import com.dicren.autospot.diagnostics.CrashReporter
+import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.dicren.autospot.domain.AddressLookupOutcome
 import com.dicren.autospot.domain.LocateSelf
 import com.dicren.autospot.domain.ResolveLocationAddress
@@ -55,6 +57,7 @@ class ParkingViewModel(
     private val locationAccuracy: () -> LocationAccuracy,
     private val hasBackgroundLocationPermission: () -> Boolean,
     private val isLocationEnabled: () -> Boolean,
+    private val crashReporter: CrashReporter? = null,
 ) : ViewModel() {
     private data class Content(
         val vehicles: List<VehicleEntity>,
@@ -221,6 +224,7 @@ class ParkingViewModel(
                 } catch (e: Exception) {
                     // A storage failure must not kill the worker for the whole session.
                     Log.e(TAG, "Address lookup failed", e)
+                    crashReporter?.recordFailure("address-lookup", e)
                 }
             }
         }
@@ -347,6 +351,8 @@ class ParkingViewModel(
             } catch (e: Exception) {
                 // The use case is total, but never let an unexpected failure take the process down.
                 Log.e(TAG, "Manual location save failed", e)
+                crashReporter?.event(DiagnosticEvent.SAVE_UNEXPECTED_ERROR)
+                crashReporter?.recordFailure("manual-save", e)
                 eventsFlow.emit(ParkingEvent.SaveFailed)
             } finally {
                 // Also runs when the view model is cleared mid-save.
@@ -432,6 +438,7 @@ class ParkingViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Parking action failed", e)
+                crashReporter?.recordFailure("parking-action", e)
                 eventsFlow.emit(ParkingEvent.OperationFailed)
             }
         }
@@ -464,6 +471,7 @@ class ParkingViewModel(
                         locationAccuracy = { Permissions.locationAccuracy(appContext) },
                         hasBackgroundLocationPermission = { Permissions.hasBackgroundLocation(appContext) },
                         isLocationEnabled = { isLocationEnabled(appContext) },
+                        crashReporter = container.crashReporter,
                     )
                 }
             }

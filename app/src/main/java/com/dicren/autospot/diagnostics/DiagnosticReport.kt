@@ -69,7 +69,9 @@ data class DiagnosticReport(
         const val MAX_CHARS = 24_000
 
         private val TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z")
-        private val TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss")
+
+        // The trail can span days now that it comes from the persistent log.
+        private val TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
     }
 }
 

@@ -185,4 +185,11 @@
     <string name="diagnostic_report_subject">AutoSpot-Diagnosebericht</string>
     <string name="diagnostic_report_copied">Bericht in die Zwischenablage kopiert</string>
     <string name="diagnostic_report_share_failed">Keine App konnte den Bericht senden. Er wurde stattdessen in die Zwischenablage kopiert.</string>
+    <string name="diagnostic_log_title">Diagnoseprotokoll</string>
+    <string name="diagnostic_log_message">Letzte Aktionen und Fehler der App, auf diesem Gerät gespeichert. Kopieren Sie es zum Teilen; es wird nichts gesendet, solange Sie nicht zustimmen.</string>
+    <string name="diagnostic_log_empty">Noch keine Ereignisse aufgezeichnet.</string>
+    <string name="diagnostic_log_privacy">Es enthält weder Ihren Standort noch Ihre Fahrzeuge, Ihren Parkverlauf oder Kennungen: nur App-Aktionen und Fehler mit ihrer Uhrzeit.</string>
+    <string name="diagnostic_log_copy">Kopieren</string>
+    <string name="diagnostic_log_close">Schließen</string>
+    <string name="diagnostic_log_copied">Protokoll in die Zwischenablage kopiert</string>
 </resources>

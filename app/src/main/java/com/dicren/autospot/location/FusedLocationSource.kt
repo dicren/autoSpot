@@ -3,6 +3,7 @@ package com.dicren.autospot.location
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
+import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
@@ -25,6 +26,7 @@ import kotlin.coroutines.cancellation.CancellationException
 class FusedLocationSource(
     context: Context,
     private val timeoutMillis: Long = DEFAULT_TIMEOUT_MILLIS,
+    private val onEvent: (DiagnosticEvent) -> Unit = {},
 ) : LocationSource {
     private val client = LocationServices.getFusedLocationProviderClient(context.applicationContext)
 
@@ -33,17 +35,25 @@ class FusedLocationSource(
         val cancellation = CancellationTokenSource()
         return try {
             withTimeout(timeoutMillis) {
-                client
-                    .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cancellation.token)
-                    .await()
-                    ?.toFix()
+                val location =
+                    client
+                        .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cancellation.token)
+                        .await()
+                if (location == null) {
+                    onEvent(DiagnosticEvent.FIX_CURRENT_EMPTY)
+                    null
+                } else {
+                    location.toFix()
+                }
             }
         } catch (e: TimeoutCancellationException) {
             cancellation.cancel()
+            onEvent(DiagnosticEvent.FIX_CURRENT_TIMEOUT)
             null
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            onEvent(DiagnosticEvent.FIX_CURRENT_ERROR)
             null
         } finally {
             cancellation.cancel()
@@ -53,10 +63,17 @@ class FusedLocationSource(
     @SuppressLint("MissingPermission")
     override suspend fun lastLocation(): LocationFix? =
         try {
-            client.lastLocation.await()?.toFix()
+            val location = client.lastLocation.await()
+            if (location == null) {
+                onEvent(DiagnosticEvent.FIX_LAST_EMPTY)
+                null
+            } else {
+                location.toFix()
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            onEvent(DiagnosticEvent.FIX_LAST_ERROR)
             null
         }
 

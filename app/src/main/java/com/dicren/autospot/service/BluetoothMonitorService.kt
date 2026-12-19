@@ -99,14 +99,26 @@ class BluetoothMonitorService : Service() {
                 Log.d(TAG, "Event: $action, $deviceName ($deviceAddress), state: $previousState -> $state")
 
                 when (val event = BluetoothIntents.toEvent(action, deviceAddress, state, previousState)) {
-                    is BluetoothEvent.DeviceDisconnected -> handleDisconnection(event.deviceAddress)
-                    is BluetoothEvent.DeviceConnected, null -> Unit
+                    is BluetoothEvent.DeviceDisconnected -> {
+                        handleDisconnection(event.deviceAddress)
+                    }
+
+                    is BluetoothEvent.DeviceConnected -> {
+                        crashReporter.event(DiagnosticEvent.BLUETOOTH_DEVICE_CONNECTED)
+                    }
+
+                    null -> {
+                        return@onReceive
+                    }
                 }
             }
         }
 
     private fun handleDisconnection(deviceAddress: String?) {
-        if (deviceAddress == null) return
+        if (deviceAddress == null) {
+            crashReporter.event(DiagnosticEvent.DISCONNECTION_IGNORED_NO_DEVICE)
+            return
+        }
 
         serviceScope.launch {
             try {
@@ -126,6 +138,7 @@ class BluetoothMonitorService : Service() {
                 if (vehicle != null) {
                     if (!debouncer.tryAcquire(vehicle.id)) {
                         Log.d(TAG, "Ignoring disconnection event for '${vehicle.name}' (debounce)")
+                        crashReporter.event(DiagnosticEvent.DISCONNECTION_IGNORED_DEBOUNCE)
                         return@launch
                     }
 
@@ -139,6 +152,7 @@ class BluetoothMonitorService : Service() {
                     startForegroundService(serviceIntent)
                 } else {
                     Log.d(TAG, "Disconnected device $deviceAddress is not a configured vehicle")
+                    crashReporter.event(DiagnosticEvent.DISCONNECTION_IGNORED_NOT_VEHICLE)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -146,6 +160,7 @@ class BluetoothMonitorService : Service() {
                 // Android can refuse a foreground-service start from the background. Tell the
                 // user instead of losing the save without a trace.
                 Log.e(TAG, "Error handling disconnection", e)
+                crashReporter.event(DiagnosticEvent.SAVE_SERVICE_START_FAILED)
                 crashReporter.recordFailure("handle-disconnection", e)
                 notifications.notifySaveFailed()
             }
@@ -202,7 +217,7 @@ class BluetoothMonitorService : Service() {
 
         if (!Permissions.canMonitor(this)) {
             Log.w(TAG, "Location or Bluetooth permission missing, stopping monitor")
-            crashReporter.event(DiagnosticEvent.MONITOR_PERMISSIONS_LOST)
+            crashReporter.event(DiagnosticEvent.MONITOR_PERMISSIONS_MISSING)
             notifications.notifyMonitorFailed()
             stopSelf()
             return START_NOT_STICKY

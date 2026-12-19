@@ -7,6 +7,7 @@ import android.content.Intent
 import android.util.Log
 import com.dicren.autospot.data.VehicleEntity
 import com.dicren.autospot.di.appContainer
+import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.dicren.autospot.service.BluetoothMonitorService
 import com.dicren.autospot.util.Permissions
 import kotlinx.coroutines.CancellationException
@@ -25,6 +26,7 @@ class BootReceiver : BroadcastReceiver() {
         if (!isRelevantAction(intent.action)) return
 
         Log.d(TAG, "Device booted or app updated, checking if any vehicle is configured")
+        context.appContainer.crashReporter.event(DiagnosticEvent.BOOT_CHECK)
 
         val pendingResult = goAsync()
         val scope = CoroutineScope(SupervisorJob() + context.appContainer.ioDispatcher)
@@ -40,6 +42,7 @@ class BootReceiver : BroadcastReceiver() {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Error checking vehicle config", e)
+                context.appContainer.crashReporter.recordFailure("boot-check", e)
             } finally {
                 pendingResult.finish()
                 scope.cancel()
@@ -68,6 +71,12 @@ internal fun startMonitorIfNeeded(
 ): Boolean {
     if (vehicles.isEmpty() || !canMonitor) {
         Log.d(TAG, "No vehicles configured or permissions missing, not starting service")
+        if (vehicles.isEmpty()) {
+            context.appContainer.crashReporter.event(DiagnosticEvent.BOOT_NO_VEHICLES)
+        }
+        if (!canMonitor) {
+            context.appContainer.crashReporter.event(DiagnosticEvent.BOOT_NO_PERMISSIONS)
+        }
         return false
     }
 
@@ -81,9 +90,13 @@ internal fun startMonitorIfNeeded(
         // Android 12+ can refuse a background foreground-service start. The monitor will be
         // started again the next time the app is opened.
         Log.w(TAG, "System refused to start the monitor after boot", e)
+        context.appContainer.crashReporter.event(DiagnosticEvent.BOOT_START_REFUSED)
+        context.appContainer.crashReporter.recordFailure("boot-start-monitor", e)
         false
     } catch (e: SecurityException) {
         Log.w(TAG, "Missing permission to start the monitor after boot", e)
+        context.appContainer.crashReporter.event(DiagnosticEvent.BOOT_START_REFUSED)
+        context.appContainer.crashReporter.recordFailure("boot-start-monitor", e)
         false
     }
 }

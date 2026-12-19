@@ -11,7 +11,7 @@ interface CrashReporter {
     /** Installs the uncaught-exception hook. Idempotent; call it from `Application.onCreate`. */
     fun install()
 
-    /** Records an app action for the next report. Must stay free of user data. */
+    /** Records an app action in the in-memory trail and the persistent event log. */
     fun event(event: DiagnosticEvent)
 
     /** Remembers an error the app survived, so it can be reported on the next launch. */
@@ -25,4 +25,7 @@ interface CrashReporter {
 
     /** Deletes the pending report, whether the user sent it or chose not to. */
     suspend fun discard()
+
+    /** The persisted event log, formatted for reading and copying. Empty when nothing was logged. */
+    suspend fun diagnosticLog(): String
 }

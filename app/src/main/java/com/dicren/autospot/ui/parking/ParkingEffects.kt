@@ -16,6 +16,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.dicren.autospot.data.ParkingLocationEntity
+import com.dicren.autospot.di.appContainer
+import com.dicren.autospot.diagnostics.DiagnosticEvent
 import com.dicren.autospot.location.LocationFix
 import com.dicren.autospot.service.BluetoothMonitorService
 import com.dicren.autospot.util.Permissions
@@ -67,6 +69,11 @@ internal fun ParkingMonitorEffect(
                 )
             } catch (e: Exception) {
                 Log.w(TAG, "Could not start the Bluetooth monitor", e)
+                context.applicationContext.appContainer.crashReporter.event(
+                    DiagnosticEvent.MONITOR_START_FAILED,
+                )
+                context.applicationContext.appContainer.crashReporter
+                    .recordFailure("start-monitor", e)
                 currentOnStartFailed()
             }
         } else {

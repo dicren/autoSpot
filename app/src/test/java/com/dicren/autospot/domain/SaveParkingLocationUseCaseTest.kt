@@ -98,6 +98,7 @@ class SaveParkingLocationUseCaseTest {
     private fun useCase(
         repository: ParkingRepository = parking,
         vehicleRepository: VehicleRepository = vehicles,
+        events: MutableList<com.dicren.autospot.diagnostics.DiagnosticEvent>? = null,
     ) = SaveParkingLocationUseCase(
         vehicleRepository = vehicleRepository,
         parkingRepository = repository,
@@ -105,6 +106,7 @@ class SaveParkingLocationUseCaseTest {
         clock = clock,
         hasLocationPermission = { permission },
         maxFixAgeMillis = 5 * 60_000L,
+        onEvent = { event -> events?.add(event) },
     )
 
     private var vehicleCount = 0
@@ -345,6 +347,68 @@ class SaveParkingLocationUseCaseTest {
                     .save(id)
 
             assertTrue(result is SaveResult.Error)
+        }
+
+    @Test
+    fun `the log explains each rejected fix and the fallback to the last one`() =
+        runTest {
+            val id = addVehicle()
+            val events = mutableListOf<com.dicren.autospot.diagnostics.DiagnosticEvent>()
+            source.current = fix(time = NOW - 10 * 60_000L)
+            source.last = fix(latitude = 46.0, accuracy = 10f)
+
+            val result = useCase(events = events).save(id)
+
+            assertTrue(result is SaveResult.Saved)
+            assertEquals(
+                listOf(
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_STARTED,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.FIX_CURRENT_STALE,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.FIX_LAST_USED,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_SUCCEEDED,
+                ),
+                events,
+            )
+        }
+
+    @Test
+    fun `the log explains why both fixes were rejected`() =
+        runTest {
+            val id = addVehicle()
+            val events = mutableListOf<com.dicren.autospot.diagnostics.DiagnosticEvent>()
+            source.current = fix(time = NOW - 10 * 60_000L)
+            source.last = fix(accuracy = 200f)
+
+            val result = useCase(events = events).save(id)
+
+            assertEquals(SaveResult.NoFix, result)
+            assertEquals(
+                listOf(
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_STARTED,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.FIX_CURRENT_STALE,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.FIX_LAST_INACCURATE,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_NO_FIX,
+                ),
+                events,
+            )
+        }
+
+    @Test
+    fun `a save without permission logs the reason`() =
+        runTest {
+            val id = addVehicle()
+            permission = false
+            val events = mutableListOf<com.dicren.autospot.diagnostics.DiagnosticEvent>()
+
+            useCase(events = events).save(id)
+
+            assertEquals(
+                listOf(
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_STARTED,
+                    com.dicren.autospot.diagnostics.DiagnosticEvent.SAVE_PERMISSIONS_MISSING,
+                ),
+                events,
+            )
         }
 
     @Test

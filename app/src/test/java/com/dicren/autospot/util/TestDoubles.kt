@@ -211,6 +211,7 @@ class FakeSettingsRepository(
 /** In-memory [CrashReporter]: enough to assert that a screen offers a pending report. */
 class FakeCrashReporter(
     var pending: String? = null,
+    var logText: String = "",
 ) : CrashReporter {
     val events = mutableListOf<DiagnosticEvent>()
     val failures = mutableListOf<Pair<String, Throwable>>()
@@ -236,6 +237,8 @@ class FakeCrashReporter(
     override suspend fun discard() {
         pending = null
     }
+
+    override suspend fun diagnosticLog(): String = logText
 }
 
 class FakeLocationSource(
@@ -283,6 +286,7 @@ class TestAppContainer(
             locationSource = locationSource,
             clock = clock,
             hasLocationPermission = { true },
+            onEvent = crashReporter::event,
         )
 
     override val locateSelf: LocateSelf =

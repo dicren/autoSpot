@@ -182,4 +182,11 @@
     <string name="diagnostic_report_subject">AutoSpot 诊断报告</string>
     <string name="diagnostic_report_copied">报告已复制到剪贴板</string>
     <string name="diagnostic_report_share_failed">没有应用能发送报告，已改为复制到剪贴板。</string>
+    <string name="diagnostic_log_title">诊断日志</string>
+    <string name="diagnostic_log_message">保存在此设备上的近期应用操作和错误。复制后即可分享；除非你选择发送，否则不会发送任何内容。</string>
+    <string name="diagnostic_log_empty">尚未记录任何事件。</string>
+    <string name="diagnostic_log_privacy">不包含你的位置、车辆、停车历史或任何标识符：只包含应用操作及带时间的错误。</string>
+    <string name="diagnostic_log_copy">复制</string>
+    <string name="diagnostic_log_close">关闭</string>
+    <string name="diagnostic_log_copied">日志已复制到剪贴板</string>
 </resources>

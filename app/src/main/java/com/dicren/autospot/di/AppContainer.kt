@@ -58,7 +58,7 @@ class DefaultAppContainer(
     }
 
     override val locationSource: LocationSource by lazy {
-        FusedLocationSource(appContext)
+        FusedLocationSource(appContext, onEvent = { crashReporter.event(it) })
     }
 
     override val vehicleRepository: VehicleRepository by lazy {
@@ -80,6 +80,7 @@ class DefaultAppContainer(
             locationSource = locationSource,
             clock = clock,
             hasLocationPermission = { Permissions.hasLocation(appContext) },
+            onEvent = { crashReporter.event(it) },
         )
     }
 

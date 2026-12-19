@@ -14,29 +14,23 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class FileCrashReporterTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
+    private val diagnosticsDir = File(context.filesDir, "diagnostics")
     private lateinit var reporter: FileCrashReporter
 
     @Before
     fun setUp() {
+        diagnosticsDir.deleteRecursively()
         reporter =
             FileCrashReporter(
                 context = context,
                 ioDispatcher = Dispatchers.Unconfined,
-                environment =
-                    DiagnosticsEnvironment(
-                        appVersionName = "1.1",
-                        appVersionCode = 2,
-                        androidRelease = "16",
-                        sdkInt = 36,
-                        manufacturer = "Google",
-                        model = "Pixel 7 Pro",
-                        languageTag = "en-US",
-                    ),
+                environment = environment,
                 now = { 1_700_000_000_000 },
             )
         runBlocking { reporter.discard() }
@@ -45,7 +39,27 @@ class FileCrashReporterTest {
     @After
     fun tearDown() {
         runBlocking { reporter.discard() }
+        diagnosticsDir.deleteRecursively()
     }
+
+    private val environment =
+        DiagnosticsEnvironment(
+            appVersionName = "1.1",
+            appVersionCode = 2,
+            androidRelease = "16",
+            sdkInt = 36,
+            manufacturer = "Google",
+            model = "Pixel 7 Pro",
+            languageTag = "en-US",
+        )
+
+    private fun newReporter(now: Long = 1_700_000_000_000): FileCrashReporter =
+        FileCrashReporter(
+            context = context,
+            ioDispatcher = Dispatchers.Unconfined,
+            environment = environment,
+            now = { now },
+        )
 
     @Test
     fun `a crash is offered on the next launch and survives until it is handled`() =
@@ -98,6 +112,60 @@ class FileCrashReporterTest {
             assertTrue(report.contains("Kind: handled error"))
             assertTrue(report.contains("Where: save-location"))
             assertTrue(report.contains("Thread: worker"))
+        }
+
+    @Test
+    fun `events are persisted and survive a new reporter instance`() =
+        runBlocking {
+            reporter.event(DiagnosticEvent.SAVE_STARTED)
+            reporter.event(DiagnosticEvent.FIX_LAST_USED)
+
+            val log = newReporter().diagnosticLog()
+
+            assertTrue(log.contains("save started"))
+            assertTrue(log.contains("saved from last known location"))
+        }
+
+    @Test
+    fun `a report includes events logged by a previous process`() =
+        runBlocking {
+            reporter.event(DiagnosticEvent.DISCONNECTION_DETECTED)
+
+            val next = newReporter()
+            next.capture("main", IllegalStateException("boom"), fatal = true)
+            val report = next.pendingReport()!!
+
+            assertTrue(report.contains("car Bluetooth disconnected"))
+        }
+
+    @Test
+    fun `a handled error is logged even when an unseen crash keeps the pending report`() =
+        runBlocking {
+            reporter.capture("main", RuntimeException("the crash"), fatal = true)
+            reporter.capture(
+                "worker",
+                RuntimeException("the handled error"),
+                fatal = false,
+                origin = "save-location",
+            )
+
+            val log = reporter.diagnosticLog()
+
+            assertTrue(log.contains("crash: java.lang.RuntimeException"))
+            assertTrue(log.contains("failure (save-location): java.lang.RuntimeException"))
+            assertFalse(reporter.pendingReport()!!.contains("the handled error"))
+        }
+
+    @Test
+    fun `discarding the report keeps the persistent log`() =
+        runBlocking {
+            reporter.event(DiagnosticEvent.SAVE_NO_FIX)
+            reporter.capture("main", IllegalStateException("boom"), fatal = true)
+
+            reporter.discard()
+
+            assertNull(reporter.pendingReport())
+            assertTrue(reporter.diagnosticLog().contains("save skipped: no usable location fix"))
         }
 
     @Test

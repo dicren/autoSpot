@@ -64,6 +64,8 @@ class LocationSaveService : Service() {
             // The system refuses a location-typed foreground service without permission, or when
             // started from the background without background location access.
             Log.e(TAG, "Cannot start foreground location service", e)
+            crashReporter.event(DiagnosticEvent.SAVE_FOREGROUND_FAILED)
+            crashReporter.recordFailure("save-foreground", e)
             notifications.notifySaveFailed()
             stopSelf(startId)
             return START_NOT_STICKY
@@ -71,6 +73,7 @@ class LocationSaveService : Service() {
 
         if (!Permissions.hasLocation(this)) {
             Log.w(TAG, "Location permission not granted, not saving")
+            crashReporter.event(DiagnosticEvent.SAVE_PERMISSIONS_MISSING)
             notifications.notifySaveFailed()
             stopSelf(startId)
             return START_NOT_STICKY
@@ -79,14 +82,12 @@ class LocationSaveService : Service() {
         // Absent or non-positive means "the active vehicle".
         val vehicleId = intent?.getLongExtra(EXTRA_VEHICLE_ID, -1L)?.takeIf { it > 0 }
 
-        crashReporter.event(DiagnosticEvent.SAVE_STARTED)
         serviceScope.launch {
             try {
                 val result = saveMutex.withLock { useCase.save(vehicleId) }
 
                 when (result) {
                     is SaveResult.Saved -> {
-                        crashReporter.event(DiagnosticEvent.SAVE_SUCCEEDED)
                         Log.d(
                             TAG,
                             "Location saved for vehicle ${result.vehicleId}: " +
@@ -105,13 +106,11 @@ class LocationSaveService : Service() {
 
                     SaveResult.NoFix -> {
                         Log.w(TAG, "No usable location fix")
-                        crashReporter.event(DiagnosticEvent.SAVE_NO_FIX)
                         notifications.notifySaveFailed()
                     }
 
                     is SaveResult.Error -> {
                         Log.e(TAG, "Could not save the location", result.cause)
-                        crashReporter.event(DiagnosticEvent.SAVE_FAILED)
                         crashReporter.recordFailure("save-location", result.cause)
                         notifications.notifySaveFailed()
                     }
@@ -122,6 +121,7 @@ class LocationSaveService : Service() {
                 // The use case is total, but a future regression must never leave the foreground
                 // service (and its "saving" notification) alive forever.
                 Log.e(TAG, "Unexpected error while saving the location", e)
+                crashReporter.event(DiagnosticEvent.SAVE_UNEXPECTED_ERROR)
                 crashReporter.recordFailure("save-location-unexpected", e)
                 notifications.notifySaveFailed()
             } finally {

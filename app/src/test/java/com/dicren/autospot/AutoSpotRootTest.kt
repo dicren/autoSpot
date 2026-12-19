@@ -119,4 +119,33 @@ class AutoSpotRootTest {
 
         composeRule.onNodeWithText("AutoSpot ran into a problem").assertDoesNotExist()
     }
+
+    @Test
+    fun `the diagnostic log is shown when the failure notification asks for it`() {
+        val log = "2026-12-18 14:33:18.517 +01:00  disconnection ignored (debounce)"
+        val reporter = FakeCrashReporter(logText = log)
+        val container =
+            TestAppContainer(
+                settingsRepository = FakeSettingsRepository(onboardingCompleted = true),
+                crashReporter = reporter,
+            )
+        app.containerOverride = container
+        var dismissed = false
+
+        composeRule.setContent {
+            AutoSpotTheme {
+                AutoSpotRoot(
+                    container = container,
+                    onRequestPermissions = {},
+                    showDiagnosticLog = true,
+                    onDismissDiagnosticLog = { dismissed = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Diagnostic log").assertIsDisplayed()
+        composeRule.onNodeWithText(log).assertIsDisplayed()
+        composeRule.onNodeWithText("Close").performClick()
+        assertTrue(dismissed)
+    }
 }

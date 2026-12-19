@@ -191,4 +191,11 @@
     <string name="diagnostic_report_subject">Отчёт диагностики AutoSpot</string>
     <string name="diagnostic_report_copied">Отчёт скопирован в буфер обмена</string>
     <string name="diagnostic_report_share_failed">Ни одно приложение не смогло отправить отчёт. Он скопирован в буфер обмена.</string>
+    <string name="diagnostic_log_title">Журнал диагностики</string>
+    <string name="diagnostic_log_message">Последние действия и ошибки приложения, сохранённые на этом устройстве. Скопируйте, чтобы поделиться; ничего не отправляется без вашего согласия.</string>
+    <string name="diagnostic_log_empty">События пока не записаны.</string>
+    <string name="diagnostic_log_privacy">Он не содержит ваше местоположение, автомобили, историю парковок или какие-либо идентификаторы: только действия приложения и ошибки с указанием времени.</string>
+    <string name="diagnostic_log_copy">Копировать</string>
+    <string name="diagnostic_log_close">Закрыть</string>
+    <string name="diagnostic_log_copied">Журнал скопирован в буфер обмена</string>
 </resources>

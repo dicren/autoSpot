@@ -182,4 +182,11 @@
     <string name="diagnostic_report_subject">AutoSpot 診断レポート</string>
     <string name="diagnostic_report_copied">レポートをクリップボードにコピーしました</string>
     <string name="diagnostic_report_share_failed">レポートを送信できるアプリがありませんでした。代わりにクリップボードにコピーしました。</string>
+    <string name="diagnostic_log_title">診断ログ</string>
+    <string name="diagnostic_log_message">この端末に保存された最近のアプリ操作とエラーです。共有するにはコピーしてください。あなたが選ばない限り何も送信されません。</string>
+    <string name="diagnostic_log_empty">記録されたイベントはまだありません。</string>
+    <string name="diagnostic_log_privacy">位置情報、車両、駐車履歴、識別子は含まれません。含まれるのはアプリの操作とエラーの時刻のみです。</string>
+    <string name="diagnostic_log_copy">コピー</string>
+    <string name="diagnostic_log_close">閉じる</string>
+    <string name="diagnostic_log_copied">ログをクリップボードにコピーしました</string>
 </resources>

@@ -92,4 +92,29 @@ class AppNotificationsTest {
 
         notifications.notifySaveFailed()
     }
+
+    @Test
+    fun `the save failure notification opens the diagnostic log`() {
+        notifications.createChannels()
+
+        notifications.notifySaveFailed()
+
+        val posted = shadowOf(manager).allNotifications.single()
+        val intent = shadowOf(posted.contentIntent).savedIntent
+        assertTrue(intent.getBooleanExtra(com.dicren.autospot.MainActivity.EXTRA_OPEN_DIAGNOSTIC_LOG, false))
+    }
+
+    @Test
+    fun `the monitor failure notification just opens the app`() {
+        notifications.createChannels()
+
+        notifications.notifyMonitorFailed()
+
+        val posted = shadowOf(manager).allNotifications.single()
+        val intent = shadowOf(posted.contentIntent).savedIntent
+        assertEquals(
+            false,
+            intent.getBooleanExtra(com.dicren.autospot.MainActivity.EXTRA_OPEN_DIAGNOSTIC_LOG, false),
+        )
+    }
 }

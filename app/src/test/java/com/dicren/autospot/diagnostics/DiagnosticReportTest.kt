@@ -74,8 +74,8 @@ class DiagnosticReportTest {
             true,
             text.indexOf("monitor started") < text.indexOf("save failed"),
         )
-        assertTrue(text.contains("22:13:20  monitor started"))
-        assertTrue(text.contains("22:13:21  save failed"))
+        assertTrue(text.contains("2023-11-14 22:13:20  monitor started"))
+        assertTrue(text.contains("2023-11-14 22:13:21  save failed"))
     }
 
     @Test

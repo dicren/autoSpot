@@ -184,4 +184,11 @@
     <string name="diagnostic_report_subject">AutoSpot diagnostic report</string>
     <string name="diagnostic_report_copied">Report copied to clipboard</string>
     <string name="diagnostic_report_share_failed">No app could send the report. It was copied to the clipboard instead.</string>
+    <string name="diagnostic_log_title">Diagnostic log</string>
+    <string name="diagnostic_log_message">Recent app actions and errors, stored on this device. Copy it to share it; nothing is sent unless you choose to.</string>
+    <string name="diagnostic_log_empty">No events recorded yet.</string>
+    <string name="diagnostic_log_privacy">It does not include your location, your vehicles, your parking history or any identifier: only app actions and errors with their time.</string>
+    <string name="diagnostic_log_copy">Copy</string>
+    <string name="diagnostic_log_close">Close</string>
+    <string name="diagnostic_log_copied">Log copied to clipboard</string>
 </resources>

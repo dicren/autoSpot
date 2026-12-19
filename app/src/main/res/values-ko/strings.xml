@@ -182,4 +182,11 @@
     <string name="diagnostic_report_subject">AutoSpot 진단 보고서</string>
     <string name="diagnostic_report_copied">보고서를 클립보드에 복사했습니다</string>
     <string name="diagnostic_report_share_failed">보고서를 보낼 수 있는 앱이 없습니다. 대신 클립보드에 복사했습니다.</string>
+    <string name="diagnostic_log_title">진단 로그</string>
+    <string name="diagnostic_log_message">이 기기에 저장된 최근 앱 동작과 오류입니다. 공유하려면 복사하세요. 선택하지 않으면 아무것도 전송되지 않습니다.</string>
+    <string name="diagnostic_log_empty">아직 기록된 이벤트가 없습니다.</string>
+    <string name="diagnostic_log_privacy">위치, 차량, 주차 기록 또는 식별자는 포함되지 않습니다. 앱 동작과 오류 및 시간만 포함됩니다.</string>
+    <string name="diagnostic_log_copy">복사</string>
+    <string name="diagnostic_log_close">닫기</string>
+    <string name="diagnostic_log_copied">로그를 클립보드에 복사했습니다</string>
 </resources>

@@ -188,4 +188,11 @@
     <string name="diagnostic_report_subject">Rapporto di diagnostica AutoSpot</string>
     <string name="diagnostic_report_copied">Rapporto copiato negli appunti</string>
     <string name="diagnostic_report_share_failed">Nessuna app ha potuto inviare il rapporto. È stato copiato negli appunti.</string>
+    <string name="diagnostic_log_title">Registro di diagnostica</string>
+    <string name="diagnostic_log_message">Azioni ed errori recenti dell’app, salvati su questo dispositivo. Copialo per condividerlo; non viene inviato nulla se non decidi tu.</string>
+    <string name="diagnostic_log_empty">Nessun evento registrato finora.</string>
+    <string name="diagnostic_log_privacy">Non include la tua posizione, i tuoi veicoli, la cronologia dei parcheggi né alcun identificatore: solo azioni dell’app ed errori con l’orario.</string>
+    <string name="diagnostic_log_copy">Copia</string>
+    <string name="diagnostic_log_close">Chiudi</string>
+    <string name="diagnostic_log_copied">Registro copiato negli appunti</string>
 </resources>

@@ -203,8 +203,8 @@ A dialog that never reached the user is shown again; "Not now" is persisted so i
 The app ships no crash or analytics SDK. `diagnostics/` is the whole system:
 
 - **`CrashReporter`** (built by `di/AppContainer`) is the only entry point: `install()`,
-  `event(DiagnosticEvent)`, `recordFailure(origin, throwable)`, `pendingReport()` and `discard()`.
-  `FileCrashReporter` is the implementation.
+  `event(DiagnosticEvent)`, `recordFailure(origin, throwable)`, `pendingReport()`, `discard()` and
+  `diagnosticLog()`. `FileCrashReporter` is the implementation.
 - **Crashes** are captured by a `Thread.setDefaultUncaughtExceptionHandler` installed in
   `AutoSpotApp.onCreate`, before anything else can fail. It writes the report to
   `filesDir/diagnostics/pending-report.txt` and **chains to the previous handler**: the process
@@ -212,22 +212,45 @@ The app ships no crash or analytics SDK. `diagnostics/` is the whole system:
 - **Handled errors** (`recordFailure`) come from the service catches that would otherwise be a
   silent `Log.e` (a failed save, a disconnection that could not start the save service). They are
   written on a short-lived thread, because one caller can be on the main thread, and they never
-  replace a crash the user has not been offered yet: one pending report is the contract.
-- **`DiagnosticEvent`** is a closed enum of labels ("monitor started", "save succeeded"…). It is
-  the only breadcrumb source, so a report cannot carry a location, a vehicle name or a MAC address
-  by accident. `DiagnosticsTrail` keeps the last 24 in memory; they are never written anywhere on
-  their own.
+  replace a crash the user has not been offered yet: one pending report is the contract. The
+  failure is still appended to the persistent log even when an unseen crash keeps the report.
+- **`DiagnosticEvent`** is a closed enum of labels ("monitor started", "save succeeded"…) and the
+  only breadcrumb source, so neither a report nor the log can carry a location, a vehicle name or
+  a MAC address by accident. `DiagnosticsTrail` keeps the last 24 in memory as a fallback for the
+  report. `DiagnosticsLog` writes every event to the bounded, append-only
+  `filesDir/diagnostics/events.log` (`.log` lines: epoch millis + separator + label; text rendering
+  formats `yyyy-MM-dd HH:mm:ss.SSS XXX`), keeping the newest half when it exceeds 256 KiB. The log
+  survives process death and restarts; `discard()` only deletes the pending report.
+- **What is instrumented:** app start, boot/update checks and skipped starts, monitor lifecycle,
+  Bluetooth connect/disconnect decisions (`not a configured vehicle`, `debounce`, no device),
+  save service start/foreground/permission failures, and the full save use case: every
+  `SAVE_*` outcome plus fix-source reasons (`FIX_CURRENT_TIMEOUT/ERROR/EMPTY/STALE/INACCURATE`,
+  `FIX_LAST_*`, `FIX_LAST_USED`). `FusedLocationSource` reports timeout/error/empty through an
+  optional `onEvent` callback; the use case reports stale/inaccurate and fallback; manual saves
+  share the same events. Failures/crashes also append fixed lines like
+  `failure (save-location): java.lang.IllegalStateException` before the report is built, without
+  exception messages or coordinates.
 - **`DiagnosticReport.toText`** is exactly what the user reads and mails: kind, timestamp,
-  app/Android version, device, language, thread, error, trail and stack trace. `ReportScrubber`
-  redacts Bluetooth addresses, email addresses and coordinate-looking numbers before the text
-  exists, and the result is capped at 24 000 characters.
+  app/Android version, device, language, thread, error, recent events and stack trace. The recent
+  events are the last 80 entries of the persistent log (falling back to the in-memory trail if the
+  file cannot be read), with full date and time. `ReportScrubber` redacts Bluetooth addresses,
+  email addresses and coordinate-looking numbers before the text exists, and the result is capped
+  at 24 000 characters.
 - **`AutoSpotRoot`** reads `pendingReport()` on every launch and shows `DiagnosticReportDialog`
   over whichever screen is up (onboarding included), with the full text in a monospace preview and
   three actions: "Send report" (`ACTION_SEND` + `message/rfc822` chooser to `me@dicren.com`),
   "Copy" (clipboard) and "Don't send". **Send, copy and discard all delete the file.** The user has
   seen the text, and keeping it would make the app ask again on every launch.
+- **Failure notifications open the log.** `notifySaveFailed()` builds its `PendingIntent` with
+  `MainActivity.EXTRA_OPEN_DIAGNOSTIC_LOG` and a request code distinct from the monitor notification
+  (PendingIntent equality ignores extras). `MainActivity` is `singleTop`, consumes the extra in
+  `onCreate`/`onNewIntent` (not after rotation), and `AutoSpotRoot` shows `DiagnosticLogDialog`
+  with the persisted log, Copy and Close. `notifyMonitorFailed()` keeps the plain app intent.
+  For adb diagnosis on the debug build: `adb exec-out run-as com.dicren.autospot.debug cat
+  files/diagnostics/events.log`.
 - The `diagnostics` directory is deliberately outside `backup_rules.xml` and
-  `data_extraction_rules.xml`: a report describes one install, not the user's account.
+  `data_extraction_rules.xml`: a report and its event log describe one install, not the user's
+  account.
 
 **The privacy contract is the feature.** Nothing is uploaded: there is no endpoint, no DSN and no
 SDK, and the report leaves only as an email the user writes with their own app. `PRIVACY_POLICY.md`
@@ -588,7 +611,7 @@ Caddy block in `~/Proyectos/NibblersLab/vps/edge/`. It is **not** part of the Gr
   `stringResource` / `getString`. Twelve locale resources exist: `values` (generic English),
   `values-en-rUS`, `values-en-rGB`, `values-de`, `values-es`, `values-b+es+419` (Latin American
   Spanish), `values-fr`, `values-it`, `values-ja`, `values-ko`, `values-ru`, `values-zh`. All
-  currently carry the same 147 strings plus 3 plurals (150 entries). `values-en-rUS`,
+  currently carry the same 154 strings plus 3 plurals (157 entries). `values-en-rUS`,
   `values-en-rGB` and `values-b+es+419` are generated by `store/locales/generate-variants.py`;
   edit the base locale and rerun instead of patching the copies. `xml/locales_config.xml` lists
   all twelve.
@@ -763,13 +786,21 @@ Traps and limitations verified in the current tree. Fix them deliberately, not a
     seeing the crash, which is the one automatic source of error data the app has.
 22. **The scrubber is a safety net, not a licence.** `ReportScrubber` removes MAC addresses,
     emails and coordinate-looking numbers from the text, and `DiagnosticEvent` is a closed enum
-    with no parameters precisely so a breadcrumb cannot carry user data. Neither makes it fine to
-    start logging locations, vehicle names or street names "because the report is scrubbed": a
-    future format change would ship them. Keep the report to what the dialog promises.
+    with no parameters precisely so a breadcrumb or log line cannot carry user data. Neither makes
+    it fine to start logging locations, vehicle names or street names "because the report is
+    scrubbed": a future format change would ship them. Keep the report and the persistent log to
+    what the dialog and log dialog promise.
 23. **Sending, copying and discarding all delete the pending report.** There is no "ask me later"
     state on purpose: a report that survives its dialog would reappear on every launch. If the
     user abandons the mail draft, the report is gone — the preview and the Copy button are what
-    make that acceptable. Do not add a "keep" path without a way to stop it nagging.
+    make that acceptable. Do not add a "keep" path without a way to stop it nagging. Note that the
+    persistent event log is deliberately *not* deleted with the report: it is what explains the
+    next failure.
+24. **A failure notification's PendingIntent needs its own request code.** `PendingIntent` equality
+    ignores extras, so reusing the monitor notification's request code would return the monitor's
+    intent without `EXTRA_OPEN_DIAGNOSTIC_LOG`. `MainActivity` is `singleTop` and handles the
+    extra in `onNewIntent`; the extra is cleared after being consumed so a rotation does not
+    reopen the log.
 
 ## Working rules for agents
 
